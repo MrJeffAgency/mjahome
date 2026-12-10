@@ -1,0 +1,247 @@
+package dev.mjahome
+
+import android.content.Context
+
+/** User settings, persisted in private SharedPreferences. */
+class Config(ctx: Context) {
+    private val prefs = ctx.getSharedPreferences("config", Context.MODE_PRIVATE)
+    /** Tokens and passwords, encrypted with a keystore key (older plaintext values move over on read). */
+    private val secrets = SecretStore(prefs)
+
+    /**
+     * App language: [LocaleCore.SYSTEM] follows the phone, [LocaleCore.ENGLISH] and
+     * [LocaleCore.PORTUGUESE_BRAZIL] and [LocaleCore.ARABIC] pin it. Read by [MobileActivity] before the screen is built.
+     */
+    var language: String
+        get() = LocaleCore.normalize(prefs.getString("language", LocaleCore.DEFAULT))
+        set(v) = prefs.edit().putString("language", LocaleCore.normalize(v)).apply()
+
+    /** Native phone interface only: system, light, dark or oled (true black for OLED screens). */
+    var appearance: String
+        get() = prefs.getString("appearance", "system")!!
+        set(v) = prefs.edit().putString("appearance", v).apply()
+
+    /** Native phone interface only: colours from the wallpaper on Android 12+. */
+    var dynamicColor: Boolean
+        get() = prefs.getBoolean("dynamic_color", true)
+        set(v) = prefs.edit().putBoolean("dynamic_color", v).apply()
+
+    /** Overview only: hold the screen on, for a phone used as a status display. Off lets it time out. */
+    var keepScreenOn: Boolean
+        get() = prefs.getBoolean("keep_screen_on", false)
+        set(v) = prefs.edit().putBoolean("keep_screen_on", v).apply()
+
+    /** Switch an untouched Overview to a dim, drifting standby view (see [BurnIn]). */
+    var burnInProtection: Boolean
+        get() = prefs.getBoolean("burn_in", true)
+        set(v) = prefs.edit().putBoolean("burn_in", v).apply()
+
+    /** Minutes without a touch before the standby view. */
+    var standbyMinutes: Int
+        get() = prefs.getInt("standby_minutes", BurnIn.DEFAULT_MINUTES).coerceIn(1, 60)
+        set(v) = prefs.edit().putInt("standby_minutes", v.coerceIn(1, 60)).apply()
+
+    var cameraEnabled: Boolean
+        get() = prefs.getBoolean("camera", false)
+        set(v) = prefs.edit().putBoolean("camera", v).apply()
+
+    var wolEnabled: Boolean
+        get() = prefs.getBoolean("wol", false)
+        set(v) = prefs.edit().putBoolean("wol", v).apply()
+
+    /** Battery guard (see [BatteryGuard]): switches a smart plug to keep the battery between two levels. */
+    var batteryGuardEnabled: Boolean
+        get() = prefs.getBoolean("battery_guard", false)
+        set(v) = prefs.edit().putBoolean("battery_guard", v).apply()
+
+    var batteryGuardLow: Int
+        get() = prefs.getInt("battery_guard_low", BatteryGuardCore.DEFAULT_LOW)
+        set(v) = prefs.edit().putInt("battery_guard_low", v).apply()
+
+    var batteryGuardHigh: Int
+        get() = prefs.getInt("battery_guard_high", BatteryGuardCore.DEFAULT_HIGH)
+        set(v) = prefs.edit().putInt("battery_guard_high", v).apply()
+
+    var batteryGuardMethod: String
+        get() = prefs.getString("battery_guard_method", "GET")!!
+        set(v) = prefs.edit().putString("battery_guard_method", v).apply()
+
+    /** The plug's addresses can carry a token (a Home Assistant webhook id), so they are kept with the secrets. */
+    var batteryGuardOnUrl: String
+        get() = secrets.get("battery_guard_on").orEmpty()
+        set(v) = secrets.put("battery_guard_on", v)
+
+    var batteryGuardOffUrl: String
+        get() = secrets.get("battery_guard_off").orEmpty()
+        set(v) = secrets.put("battery_guard_off", v)
+
+    /** The Cloudflare solver (see [Solver]): a FlareSolverr-compatible service for Prowlarr, on this phone only. */
+    var solverEnabled: Boolean
+        get() = prefs.getBoolean("solver", false)
+        set(v) = prefs.edit().putBoolean("solver", v).apply()
+
+    /** The Wi-Fi repeater (see [WifiRepeater]); it starts and stops with the server while this is on. */
+    var repeaterEnabled: Boolean
+        get() = prefs.getBoolean("repeater", false)
+        set(v) = prefs.edit().putBoolean("repeater", v).apply()
+
+    var repeaterName: String
+        get() = RepeaterCore.networkName(prefs.getString("repeater_name", "").orEmpty())
+        set(v) = prefs.edit().putString("repeater_name", RepeaterCore.networkName(v)).apply()
+
+    /** The group's WPA2 passphrase, made on first use. */
+    var repeaterPassphrase: String
+        get() = secrets.get("repeater_passphrase")?.takeIf(RepeaterCore::validPassphrase)
+            ?: RepeaterCore.newPassphrase().also { secrets.put("repeater_passphrase", it) }
+        set(v) = secrets.put("repeater_passphrase", v)
+
+    /** "auto", "2.4" or "5". */
+    var repeaterBand: String
+        get() = prefs.getString("repeater_band", "auto")!!.let { RepeaterCore.bandName(RepeaterCore.bandCode(it) ?: 0) }
+        set(v) = prefs.edit().putString("repeater_band", RepeaterCore.bandName(RepeaterCore.bandCode(v) ?: 0)).apply()
+
+    /** Whether repeater clients may also reach devices on the home network (they only reach the internet otherwise). */
+    var repeaterAllowLan: Boolean
+        get() = prefs.getBoolean("repeater_lan", false)
+        set(v) = prefs.edit().putBoolean("repeater_lan", v).apply()
+
+    /** Set while an update from the dashboard installs, so the server comes back afterwards. */
+    var resumeAfterUpdate: Boolean
+        get() = prefs.getBoolean("resume_after_update", false)
+        // commit(), not apply(): the process is killed as soon as the update installs.
+        set(v) { prefs.edit().putBoolean("resume_after_update", v).commit() }
+
+    var autostart: Boolean
+        get() = prefs.getBoolean("autostart", true)
+        set(v) = prefs.edit().putBoolean("autostart", v).apply()
+
+    var sshEnabled: Boolean
+        get() = prefs.getBoolean("ssh", true)
+        set(v) = prefs.edit().putBoolean("ssh", v).apply()
+
+    var webEnabled: Boolean
+        get() = prefs.getBoolean("web", true)
+        set(v) = prefs.edit().putBoolean("web", v).apply()
+
+    var tunnelToken: String
+        get() = secrets.get("tunnel_token").orEmpty()
+        set(v) = secrets.put("tunnel_token", v)
+
+    var tailscaleEnabled: Boolean
+        get() = prefs.getBoolean("tailscale", false)
+        set(v) = prefs.edit().putBoolean("tailscale", v).apply()
+
+    /** Optional; without one, the dashboard shows a login link instead. */
+    var tailscaleAuthKey: String
+        get() = secrets.get("tailscale_authkey").orEmpty()
+        set(v) = secrets.put("tailscale_authkey", v)
+
+    var tailscaleHostname: String
+        get() = prefs.getString("tailscale_hostname", null) ?: "mjahome"
+        set(v) = prefs.edit().putString("tailscale_hostname", v).apply()
+
+    var tailscaleExitNode: Boolean
+        get() = prefs.getBoolean("tailscale_exit_node", false)
+        set(v) = prefs.edit().putBoolean("tailscale_exit_node", v).apply()
+
+    /** Subnets to advertise, comma-separated CIDRs, e.g. the home LAN. */
+    var tailscaleRoutes: String
+        get() = prefs.getString("tailscale_routes", "")!!
+        set(v) = prefs.edit().putString("tailscale_routes", v).apply()
+
+    var tailscaleTags: String
+        get() = prefs.getString("tailscale_tags", "")!!
+        set(v) = prefs.edit().putString("tailscale_tags", v).apply()
+
+    /** How the dashboard is published over HTTPS: "off", "tailnet" (Serve) or "funnel". */
+    var tailscaleServe: String
+        get() = prefs.getString("tailscale_serve", "off")!!
+        set(v) = prefs.edit().putString("tailscale_serve", v).apply()
+
+    /** A SOCKS5 and HTTP proxy on localhost so programs on the phone can reach the tailnet. */
+    var tailscaleProxy: Boolean
+        get() = prefs.getBoolean("tailscale_proxy", false)
+        set(v) = prefs.edit().putBoolean("tailscale_proxy", v).apply()
+
+    /** Per-app Serve/Funnel routes as JSON ({appId: {mode, port, listen}}); see TailscaleServeCore. */
+    var tailscaleAppRoutes: String
+        get() = prefs.getString("tailscale_app_routes", "{}")!!
+        set(v) = prefs.edit().putString("tailscale_app_routes", v).apply()
+
+    /** Host folder for an app's bulk data, or null to keep it inside Alpine. */
+    fun storageDir(app: AppDef): String? = prefs.getString("storage.${app.storageKey}", null)
+
+    fun setStorageDir(app: AppDef, dir: String?) =
+        prefs.edit().apply {
+            if (dir == null) remove("storage.${app.storageKey}") else putString("storage.${app.storageKey}", dir)
+        }.apply()
+
+    /** Installed apps the user switched off; they stay installed but don't run. */
+    fun isDisabled(id: String) = prefs.getBoolean("disabled.$id", false)
+
+    fun setDisabled(id: String, off: Boolean) = prefs.edit().putBoolean("disabled.$id", off).apply()
+
+    /** Password for the web dashboard, generated on first use. */
+    var dashboardPassword: String
+        // An unreadable one is not replaced: no password matches "" until the keystore recovers
+        // or the user sets a new password on the phone.
+        get() = secrets.get("dashboard_password")
+            ?: if (secrets.unreadable("dashboard_password")) "" else randomPassword().also { secrets.put("dashboard_password", it) }
+        set(value) = secrets.put("dashboard_password", value)
+
+    private fun randomPassword(): String {
+        val alphabet = "abcdefghijkmnpqrstuvwxyz23456789"
+        val rnd = java.security.SecureRandom()
+        return (1..12).map { alphabet[rnd.nextInt(alphabet.length)] }.chunked(4)
+            .joinToString("-") { it.joinToString("") }
+    }
+
+    /** Expiring hashed sessions and failed-password counters. Legacy sessions require a new login. */
+    var dashboardAuth: String
+        get() = prefs.getString("dashboard_auth_v2", "{}")!!
+        set(v) {
+            // Persist before accepting a new session or another attempt, including across process death.
+            check(prefs.edit().remove("dashboard_sessions").putString("dashboard_auth_v2", v).commit()) {
+                "Could not persist authentication state"
+            }
+        }
+
+    /** The built-in MCP server (see [Mcp]); off until the user turns it on. */
+    var mcpEnabled: Boolean
+        get() = prefs.getBoolean("mcp", false)
+        set(v) = prefs.edit().putBoolean("mcp", v).apply()
+
+    /** Lets MCP clients use tools that change things (restarts, redeploys, wake on LAN). */
+    var mcpAllowWrite: Boolean
+        get() = prefs.getBoolean("mcp_write", false)
+        set(v) = prefs.edit().putBoolean("mcp_write", v).apply()
+
+    /** The MCP clients' bearer token, made on first use. */
+    var mcpToken: String
+        get() = secrets.get("mcp_token")
+            ?: if (secrets.unreadable("mcp_token")) "" else McpCore.newToken().also { secrets.put("mcp_token", it) }
+        set(v) = secrets.put("mcp_token", v)
+
+    val dashboardPort: Int get() = 8800
+
+    /** DNS servers for Alpine and apps, comma-separated; empty uses the network's (see [DnsConfig]). */
+    var appsDns: String
+        get() = prefs.getString("apps_dns", "")!!
+        set(v) = prefs.edit().putString("apps_dns", v).apply()
+
+    /** Another SSH server on the phone (Termux's, for one) may already hold 8022. */
+    var sshPort: Int
+        get() = prefs.getInt("ssh_port", DEFAULT_SSH_PORT).takeIf { validPort(it) } ?: DEFAULT_SSH_PORT
+        set(v) {
+            require(validPort(v)) { "port must be between 1024 and 65535" }
+            prefs.edit().putInt("ssh_port", v).apply()
+        }
+    val webPort: Int get() = 8080
+
+    companion object {
+        const val DEFAULT_SSH_PORT = 8022
+
+        /** Ports an app may listen on, minus the ones MjaHome itself uses. */
+        fun validPort(port: Int) = port in 1024..65535 && port != 8800 && port != 8801 && port != 8080
+    }
+}

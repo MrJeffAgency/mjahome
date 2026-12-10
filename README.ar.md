@@ -17,7 +17,7 @@
 
 **[العربية](README.ar.md) | [English](README.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
-**[الموقع الإلكتروني](https://mjahome.vercel.app/)** **·** **[شروحات الفيديو](https://mjahome.vercel.app/guides/)** **·** **[تنزيل 1.1.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.1.0)** **·** **[التطبيق المرافق للحاسوب](#mjahome-desktop)** **·** **[إرسال ملاحظات](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
+**[الموقع الإلكتروني](https://mjahome-site.vercel.app/)** **·** **[شروحات الفيديو](https://mjahome-site.vercel.app/guides/)** **·** **[تنزيل 1.1.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.1.0)** **·** **[التطبيق المرافق للحاسوب](#mjahome-desktop)** **·** **[إرسال ملاحظات](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
 
 ما زال الهاتف الموجود في درجك يحتوي على معالج وكاميرا وWi-Fi ومساحة تخزين. ويمكنه أن يفعل أكثر من مجرد الاحتفاظ بشحنة ضعيفة. **يحوّل MjaHome هاتف أندرويد قديمًا إلى خادم منزلي تستضيفه بنفسك**:
 Jellyfin، ووحدة تخزين شبكية NAS لأقراص USB وبطاقات microSD، ونسخ احتياطي للصور، وتطبيقات ويب، وذكاء اصطناعي محلي، وأتمتة منزلية. ثبّت ملف APK واحدًا، وشغّل الخادم، وافتح لوحة الويب. **من دون صلاحيات الجذر أو Termux.**
@@ -113,7 +113,7 @@ ssh -p 8022 <phone-ip> torrent 'magnet:?…' # download into Media/Downloads
 ssh -p 8022 <phone-ip> torrent list        # progress
 ```
 
-لتشغيل أدوات Linux غير المتوفرة ضمن الوحدات المدمجة، راجع [دليل حزم Alpine](https://mjahome.vercel.app/guides/alpine-packages/).
+لتشغيل أدوات Linux غير المتوفرة ضمن الوحدات المدمجة، راجع [دليل حزم Alpine](https://mjahome-site.vercel.app/guides/alpine-packages/).
 
 إذا فشل تثبيت وحدة بعد فك Alpine، افتح جلسة Terminal أو SSH جديدة ونفّذ
 `PROOT_VERBOSE=2 alpine` لمعرفة موضع إخفاق PRoot عند بدء صدفة Alpine.
@@ -231,7 +231,7 @@ Tunnel** مع اسم مضيف يشير إلى المنفذ المحلي للخد
   <img src="docs/screenshots/dashboard-desktop-dark.png" width="440" alt="صفحة MjaHome Desktop وMacroPads مع محرر لوحة الأزرار">
 </p>
 
-[شاهد التسجيلات القصيرة الحالية للهاتف ولوحة التحكم](https://mjahome.vercel.app/#tour).
+[شاهد التسجيلات القصيرة الحالية للهاتف ولوحة التحكم](https://mjahome-site.vercel.app/#tour).
 ما يزال [الشرح الأقدم للإصدار 0.9.4](https://github.com/MrJeffAgency/mjahome/releases/download/v0.9.4-beta/mjahome-walkthrough.mp4)
 يعرض الوسائط والتخزين والذكاء الاصطناعي والعناقيد، لكن واجهته تسبق هذا الإصدار.
 
@@ -243,7 +243,7 @@ Tunnel** مع اسم مضيف يشير إلى المنفذ المحلي للخد
 استخدم الوضع الليلي الأحمر بجانب السرير، أو افتحه عند توصيل الشاحن، أو عيّنه شاشة توقف لأندرويد.
 
 تشمل العناية بشاشات OLED تحريك البكسلات وتبديل الساعة والبطاقات والتعتيم وساعات إطفاء الشاشة. تقلل هذه الميزات التعرض للصورة الثابتة، لكنها لا تضمن منع احتراق الشاشة. تتوفر أداة الحالة المعاد تصميمها بأربعة أحجام، وتفتح أداة ساعة منفصلة وضع Dock.
-[وضع Dock والعناية بالبطارية](https://mjahome.vercel.app/dock/).
+[وضع Dock والعناية بالبطارية](https://mjahome-site.vercel.app/dock/).
 
 ## MacroPads: أزرار مخصصة لحاسوبك
 
@@ -410,7 +410,7 @@ Settings → General → Public address**. إلى أن تعيّنه، يستخد
 * يعمل الوصول عن بُعد داخل userspace: يستخدم Tailscale الخيار `--tun=userspace-networking`، فلا يحتاج إلى root ولا إلى شريحة VPN ولا إلى جهاز TUN. ولا يستطيع ZeroTier العمل بالطريقة نفسها، لأنه يعرض الشبكة كواجهة TUN/TAP، وأندرويد لا يمنح جهاز TUN إلا لتطبيق يشغل شريحة VPN عبر `VpnService`، وهو ما لا يفعله MjaHome. كذلك لم تعد Alpine تحزم `zerotier-one` بعد الإصدار 3.17، ويشغّل MjaHome الإصدار 3.24. استخدم Tailscale أو Cloudflare Tunnel.
 
 يفيد الهاتف للملفات والوسائط والخدمات الصغيرة. أما Raspberry Pi فهو أنسب لـ GPIO وأجهزة الراديو المتصلة عبر USB ونظام Linux غير المقيّد.
-[الهاتف القديم مقارنةً بـ Raspberry Pi](https://mjahome.vercel.app/compare/).
+[الهاتف القديم مقارنةً بـ Raspberry Pi](https://mjahome-site.vercel.app/compare/).
 
 ## آلية العمل
 
@@ -465,7 +465,7 @@ cargo test
 ```
 
 موقع التسويق ملفات HTML/CSS/JS ثابتة في [`site/`](site/)، وتنشره
-[GitHub Pages](.github/workflows/pages.yml) على <https://mjahome.vercel.app/>.
+[GitHub Pages](.github/workflows/pages.yml) على <https://mjahome-site.vercel.app/>.
 [التحقق من الموقع والتقاط الوسائط](tools/marketing/README.md) لا يحتاج إلى اعتمادات npm.
 
 ## المساهمة والملاحظات

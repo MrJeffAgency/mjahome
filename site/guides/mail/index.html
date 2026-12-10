@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to run a mail server on an old Android phone | MjaHome</title>
 <meta name="description" content="Run a mail server on an old Android phone with MjaHome and Stalwart. Install, copy DNS records, check delivery and add mailboxes, with port-25 limits explained.">
-<link rel="canonical" href="https://mjahome.vercel.app/guides/mail/">
+<link rel="canonical" href="https://mjahome-site.vercel.app/guides/mail/">
 <meta name="theme-color" content="#0a100f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MjaHome">
 <meta property="og:title" content="How to run a mail server on an old Android phone | MjaHome">
 <meta property="og:description" content="Run a mail server on an old Android phone with MjaHome and Stalwart. Install, copy DNS records, check delivery and add mailboxes, with port-25 limits explained.">
-<meta property="og:url" content="https://mjahome.vercel.app/guides/mail/">
-<meta property="og:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta property="og:url" content="https://mjahome-site.vercel.app/guides/mail/">
+<meta property="og:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="MjaHome 1.1.0: an old Android phone running a home server and web dashboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to run a mail server on an old Android phone | MjaHome">
 <meta name="twitter:description" content="Run a mail server on an old Android phone with MjaHome and Stalwart. Install, copy DNS records, check delivery and add mailboxes, with port-25 limits explained.">
-<meta name="twitter:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta name="twitter:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta name="twitter:image:alt" content="MjaHome phone app and web dashboard">
 <link rel="icon" type="image/svg+xml" href="/img/mjahome-mark.svg">
 <link rel="icon" sizes="32x32" href="/img/favicon-32.png">
@@ -35,46 +35,46 @@
   "@type": "HowTo",
   "name": "How to run a mail server on an old Android phone",
   "description": "Run a mail server on an old Android phone with MjaHome and Stalwart. Install the app, answer the Mail setup questions, copy the DNS records and add a mailbox. Check your internet provider’s port-25 restrictions before choosing how mail reaches you.",
-  "url": "https://mjahome.vercel.app/guides/mail/",
+  "url": "https://mjahome-site.vercel.app/guides/mail/",
   "video": {
-    "@id": "https://mjahome.vercel.app/guides/mail/#video"
+    "@id": "https://mjahome-site.vercel.app/guides/mail/#video"
   },
   "step": [
     {
       "@type": "HowToStep",
       "name": "Install Stalwart",
       "text": "Open Modules → Mail server (Stalwart) → Install. The download is about 70 MB and installation needs about 230 MB of disk space before your mail. Setup must finish before it runs.",
-      "url": "https://mjahome.vercel.app/guides/mail/#step-1"
+      "url": "https://mjahome-site.vercel.app/guides/mail/#step-1"
     },
     {
       "@type": "HowToStep",
       "name": "Answer the Mail setup questions",
       "text": "Open Mail. Enter Domain, Hostname and how mail reaches the phone. Use your public address or the VPS address as appropriate. For a relay, enter its server, port, credentials and SPF include value. Save and allow a few minutes for first startup.",
-      "url": "https://mjahome.vercel.app/guides/mail/#step-2"
+      "url": "https://mjahome-site.vercel.app/guides/mail/#step-2"
     },
     {
       "@type": "HowToStep",
       "name": "Arrange incoming delivery",
       "text": "For direct or relay sending setups that receive at home, forward public port 25 to the phone’s 2525. If using a VPS, arrange its private forwarding link instead. A sending relay alone does not solve blocked inbound port 25.",
-      "url": "https://mjahome.vercel.app/guides/mail/#step-3"
+      "url": "https://mjahome-site.vercel.app/guides/mail/#step-3"
     },
     {
       "@type": "HowToStep",
       "name": "Copy the DNS records",
       "text": "Use the Mail page’s copy buttons to add its exact A or CNAME, MX, SPF, DKIM and DMARC values at your DNS provider. Wait for records to propagate; DKIM may be pending until Stalwart starts.",
-      "url": "https://mjahome.vercel.app/guides/mail/#step-4"
+      "url": "https://mjahome-site.vercel.app/guides/mail/#step-4"
     },
     {
       "@type": "HowToStep",
       "name": "Check the configuration",
       "text": "Select Check. Review DNS, ports, certificate and delivery checks. The check runs from the phone, so also send a message from an outside provider to test incoming delivery.",
-      "url": "https://mjahome.vercel.app/guides/mail/#step-5"
+      "url": "https://mjahome-site.vercel.app/guides/mail/#step-5"
     },
     {
       "@type": "HowToStep",
       "name": "Add a mailbox and connect a mail app",
       "text": "Add an account on Mail and save its password. Use the client settings the page shows. At home, IMAP uses 9930 with TLS; SMTP submission uses 4650 with TLS or 2587 with STARTTLS. Test sending a reply.",
-      "url": "https://mjahome.vercel.app/guides/mail/#step-6"
+      "url": "https://mjahome-site.vercel.app/guides/mail/#step-6"
     }
   ]
 }
@@ -83,13 +83,13 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "@id": "https://mjahome.vercel.app/guides/mail/#video",
+  "@id": "https://mjahome-site.vercel.app/guides/mail/#video",
   "name": "Run your own mail server",
   "description": "Install Stalwart, follow the setup, copy the DNS records it shows, and add mailboxes.",
-  "thumbnailUrl": "https://mjahome.vercel.app/media/guide-mail.webp",
-  "contentUrl": "https://mjahome.vercel.app/media/guide-mail.webm",
+  "thumbnailUrl": "https://mjahome-site.vercel.app/media/guide-mail.webp",
+  "contentUrl": "https://mjahome-site.vercel.app/media/guide-mail.webm",
   "uploadDate": "2026-11-26T00:00:00+06:00",
-  "embedUrl": "https://mjahome.vercel.app/guides/mail/#video"
+  "embedUrl": "https://mjahome-site.vercel.app/guides/mail/#video"
 }
 </script>
 </head>

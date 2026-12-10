@@ -1,6 +1,6 @@
 # Your own mail server
 
-**Video:** [Watch the setup on the MjaHome website](https://mjahome.vercel.app/guides/mail/)
+**Video:** [Watch the setup on the MjaHome website](https://mjahome-site.vercel.app/guides/mail/)
 
 MjaHome can run [Stalwart](https://stalw.art), a mail server with SMTP (sending and
 receiving between servers), IMAP and JMAP (for your mail apps) and a web admin. Install it

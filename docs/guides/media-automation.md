@@ -1,6 +1,6 @@
 # Media automation: Prowlarr, Radarr, Sonarr and Seerr
 
-**Video:** [Watch the setup on the MjaHome website](https://mjahome.vercel.app/guides/media-automation/)
+**Video:** [Watch the setup on the MjaHome website](https://mjahome-site.vercel.app/guides/media-automation/)
 
 MjaHome already runs Jellyfin and qBittorrent. Add these four apps and the phone looks after
 your movie and TV library for you:

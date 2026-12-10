@@ -15,7 +15,7 @@
 
 **[English](README.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
-**[Website](https://mjahome.vercel.app/) · [Video guides](https://mjahome.vercel.app/guides/) · [Download 1.1.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.1.0) · [Desktop companion](#mjahome-desktop) · [Send feedback](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
+**[Website](https://mjahome-site.vercel.app/) · [Video guides](https://mjahome-site.vercel.app/guides/) · [Download 1.1.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.1.0) · [Desktop companion](#mjahome-desktop) · [Send feedback](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
 
 That phone in your drawer still has a CPU, a camera, Wi-Fi and storage. It can do more than
 hold a charge badly. **MjaHome turns an old Android phone into a self-hosted home server**:
@@ -147,7 +147,7 @@ ssh -p 8022 <phone-ip> torrent 'magnet:?…' # download into Media/Downloads
 ssh -p 8022 <phone-ip> torrent list        # progress
 ```
 
-To run Linux tools beyond the built-in modules, see the [Alpine package guide](https://mjahome.vercel.app/guides/alpine-packages/).
+To run Linux tools beyond the built-in modules, see the [Alpine package guide](https://mjahome-site.vercel.app/guides/alpine-packages/).
 
 If a module install fails after Alpine is unpacked, open a new Terminal or SSH session and
 run `PROOT_VERBOSE=2 alpine` to see where PRoot fails while starting the Alpine shell.
@@ -308,7 +308,7 @@ The dashboard has pages for Domains, Databases, MCP, Mail and Desktop & MacroPad
   <img src="docs/screenshots/dashboard-desktop-dark.png" width="440" alt="MjaHome Desktop and MacroPads page with the deck editor">
 </p>
 
-[Watch the current short phone and dashboard recordings](https://mjahome.vercel.app/#tour).
+[Watch the current short phone and dashboard recordings](https://mjahome-site.vercel.app/#tour).
 The [older 0.9.4 walkthrough](https://github.com/MrJeffAgency/mjahome/releases/download/v0.9.4-beta/mjahome-walkthrough.mp4)
 still demonstrates media, storage, AI and clusters, but its interface predates this release.
 
@@ -323,7 +323,7 @@ Use the red night mode at the bedside, open it when charging, or set it as Andro
 OLED care includes pixel shifts, clock/tile swaps, dimming and screen-off hours. It reduces
 static exposure; it is not a guarantee against burn-in. The redesigned status widget has four
 sizes, and a separate clock widget opens Dock mode.
-[Dock mode and battery care](https://mjahome.vercel.app/dock/).
+[Dock mode and battery care](https://mjahome-site.vercel.app/dock/).
 
 ## MacroPads: custom buttons for your computer
 
@@ -631,7 +631,7 @@ every dashboard. General app failover is not automatic.
 
 A phone is useful for files, media and small services. A Raspberry Pi is a better fit for
 GPIO, USB radios and an unrestricted Linux system.
-[Old phone vs Raspberry Pi](https://mjahome.vercel.app/compare/).
+[Old phone vs Raspberry Pi](https://mjahome-site.vercel.app/compare/).
 
 ### Dashboard HTTPS
 
@@ -729,7 +729,7 @@ cargo test
 ```
 
 The marketing site is static HTML/CSS/JS in [`site/`](site/), published by
-[GitHub Pages](.github/workflows/pages.yml) at <https://mjahome.vercel.app/>.
+[GitHub Pages](.github/workflows/pages.yml) at <https://mjahome-site.vercel.app/>.
 [Site validation and media capture](tools/marketing/README.md) needs no npm dependencies.
 
 ## Contributing and feedback

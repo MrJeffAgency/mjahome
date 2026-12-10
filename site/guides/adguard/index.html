@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to run AdGuard Home on an Android phone without root | MjaHome</title>
 <meta name="description" content="Run AdGuard Home on an Android phone without root. Filter DNS through Tailscale or a router with a custom port, and test that requests reach the phone.">
-<link rel="canonical" href="https://mjahome.vercel.app/guides/adguard/">
+<link rel="canonical" href="https://mjahome-site.vercel.app/guides/adguard/">
 <meta name="theme-color" content="#0a100f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MjaHome">
 <meta property="og:title" content="How to run AdGuard Home on an Android phone without root | MjaHome">
 <meta property="og:description" content="Run AdGuard Home on an Android phone without root. Filter DNS through Tailscale or a router with a custom port, and test that requests reach the phone.">
-<meta property="og:url" content="https://mjahome.vercel.app/guides/adguard/">
-<meta property="og:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta property="og:url" content="https://mjahome-site.vercel.app/guides/adguard/">
+<meta property="og:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="MjaHome 1.1.0: an old Android phone running a home server and web dashboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to run AdGuard Home on an Android phone without root | MjaHome">
 <meta name="twitter:description" content="Run AdGuard Home on an Android phone without root. Filter DNS through Tailscale or a router with a custom port, and test that requests reach the phone.">
-<meta name="twitter:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta name="twitter:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta name="twitter:image:alt" content="MjaHome phone app and web dashboard">
 <link rel="icon" type="image/svg+xml" href="/img/mjahome-mark.svg">
 <link rel="icon" sizes="32x32" href="/img/favicon-32.png">
@@ -35,40 +35,40 @@
   "@type": "HowTo",
   "name": "How to run AdGuard Home on an Android phone without root",
   "description": "Run AdGuard Home on an Android phone with MjaHome to filter DNS requests from your devices. It listens on port 1053 without root; Tailscale or a router with a custom DNS port can send devices’ requests to it.",
-  "url": "https://mjahome.vercel.app/guides/adguard/",
+  "url": "https://mjahome-site.vercel.app/guides/adguard/",
   "video": {
-    "@id": "https://mjahome.vercel.app/guides/adguard/#video"
+    "@id": "https://mjahome-site.vercel.app/guides/adguard/#video"
   },
   "step": [
     {
       "@type": "HowToStep",
       "name": "Install AdGuard Home",
       "text": "Open Modules and select Install on AdGuard Home. Wait for it to run, then select Open. Its web interface is on port 3000; use the login shown on the card.",
-      "url": "https://mjahome.vercel.app/guides/adguard/#step-1"
+      "url": "https://mjahome-site.vercel.app/guides/adguard/#step-1"
     },
     {
       "@type": "HowToStep",
       "name": "Check the filter",
       "text": "In AdGuard Home, review the blocklists and query log. From a computer with dig installed, try dig @<phone-ip> -p 1053 doubleclick.net. A blocked result should return 0.0.0.0 with the configured blocking mode.",
-      "url": "https://mjahome.vercel.app/guides/adguard/#step-2"
+      "url": "https://mjahome-site.vercel.app/guides/adguard/#step-2"
     },
     {
       "@type": "HowToStep",
       "name": "Connect Tailscale clients",
       "text": "Enable and connect the phone’s Tailscale module. In Tailscale’s DNS admin page, add a custom nameserver using the phone’s 100.x.y.z address, then enable Override DNS servers. MjaHome forwards tailnet DNS port 53 to AdGuard’s 1053.",
-      "url": "https://mjahome.vercel.app/guides/adguard/#step-3"
+      "url": "https://mjahome-site.vercel.app/guides/adguard/#step-3"
     },
     {
       "@type": "HowToStep",
       "name": "Or configure a compatible router",
       "text": "If using your LAN instead, set your router’s upstream DNS to the phone’s address and port 1053. Give the phone a DHCP reservation so its address stays fixed. This requires a router that supports the port as well as the address.",
-      "url": "https://mjahome.vercel.app/guides/adguard/#step-4"
+      "url": "https://mjahome-site.vercel.app/guides/adguard/#step-4"
     },
     {
       "@type": "HowToStep",
       "name": "Confirm requests arrive",
       "text": "Browse from a configured client and check AdGuard Home’s query log. Tailnet requests appear as 127.0.0.1. Adjust blocklists or add an exception if a needed domain is blocked.",
-      "url": "https://mjahome.vercel.app/guides/adguard/#step-5"
+      "url": "https://mjahome-site.vercel.app/guides/adguard/#step-5"
     }
   ]
 }
@@ -77,13 +77,13 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "@id": "https://mjahome.vercel.app/guides/adguard/#video",
+  "@id": "https://mjahome-site.vercel.app/guides/adguard/#video",
   "name": "Block ads on every device with AdGuard Home",
   "description": "Install AdGuard Home, sign in, and point your devices or tailnet at the phone for DNS.",
-  "thumbnailUrl": "https://mjahome.vercel.app/media/guide-adguard.webp",
-  "contentUrl": "https://mjahome.vercel.app/media/guide-adguard.webm",
+  "thumbnailUrl": "https://mjahome-site.vercel.app/media/guide-adguard.webp",
+  "contentUrl": "https://mjahome-site.vercel.app/media/guide-adguard.webm",
   "uploadDate": "2026-11-26T00:00:00+06:00",
-  "embedUrl": "https://mjahome.vercel.app/guides/adguard/#video"
+  "embedUrl": "https://mjahome-site.vercel.app/guides/adguard/#video"
 }
 </script>
 </head>

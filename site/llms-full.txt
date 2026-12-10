@@ -3,7 +3,7 @@
 Version: 1.1.0
 Last updated: 2026-12-08
 Author: Sudipta Goswami
-Website: https://mjahome.vercel.app/
+Website: https://mjahome-site.vercel.app/
 Source: https://github.com/MrJeffAgency/mjahome
 License: https://github.com/MrJeffAgency/mjahome/blob/main/LICENSE (GPL-3.0)
 Downloads: https://github.com/MrJeffAgency/mjahome/releases/tag/v1.1.0
@@ -69,7 +69,7 @@ Typical memory while running and CPU while busy (idle figures measured on an emu
 - Fireshare: memory 200–400 MB, CPU medium. About 200 MB idle; making thumbnails and transcoded previews after an upload keeps a core busy for a while.
 
 ## Installing other Linux software
-MjaHome includes Alpine Linux. In the dashboard, open Terminal, choose Alpine Linux and install packages with apk (for example apk add python3 git); over SSH, run alpine first. Packages persist across restarts and MjaHome updates. Video: https://mjahome.vercel.app/#packages
+MjaHome includes Alpine Linux. In the dashboard, open Terminal, choose Alpine Linux and install packages with apk (for example apk add python3 git); over SSH, run alpine first. Packages persist across restarts and MjaHome updates. Video: https://mjahome-site.vercel.app/#packages
 
 ## Services and ports
 Dashboard, IPCam and MCP: 8800 (MCP at /mcp).
@@ -154,12 +154,12 @@ Yes, with caveats. Install Mail server (Stalwart) from the app catalog and follo
 Partly. The Wi-Fi repeater creates a Wi-Fi Direct network and runs a built-in proxy: HTTP and HTTPS on port 8282, SOCKS5 on 8284 and a PAC file on 8283. Join by scanning a QR code, then point the device's proxy setting at the phone. It is proxy-based, so browsers and many apps work, but games, calls, VPN clients and apps that ignore proxy settings do not. Speed is a fraction of your line speed.
 
 ## Guides and sources
-https://mjahome.vercel.app/desktop/
-https://mjahome.vercel.app/macropads/
-https://mjahome.vercel.app/dock/
-https://mjahome.vercel.app/mail/
-https://mjahome.vercel.app/compare/
-https://mjahome.vercel.app/faq/
+https://mjahome-site.vercel.app/desktop/
+https://mjahome-site.vercel.app/macropads/
+https://mjahome-site.vercel.app/dock/
+https://mjahome-site.vercel.app/mail/
+https://mjahome-site.vercel.app/compare/
+https://mjahome-site.vercel.app/faq/
 https://github.com/MrJeffAgency/mjahome/blob/main/docs/guides/deploy-hooks.md
 https://github.com/MrJeffAgency/mjahome/blob/main/docs/guides/macropads.md
 https://github.com/MrJeffAgency/mjahome/blob/main/docs/guides/mcp.md
@@ -173,19 +173,19 @@ Screenshots: phone captures from an emulator and actual dashboard UI with mock A
 
 ## Video guides
 
-- [All video guides](https://mjahome.vercel.app/guides/): Browse setup videos by task, with written steps and requirements.
-- [Set up MjaHome on an old phone](https://mjahome.vercel.app/guides/getting-started/): Install the APK, start the server, and open the dashboard from your computer.
-- [Install apps and choose where their data lives](https://mjahome.vercel.app/guides/apps/): Install Jellyfin or any app from the library, see what it needs in memory and CPU, and move its library to an SD card or USB drive.
-- [Reach your server from anywhere](https://mjahome.vercel.app/guides/remote-access/): Private access with Tailscale, or publish a site to the internet with a Cloudflare Tunnel, without opening ports on your router.
-- [Automate movies and TV with Radarr, Sonarr and Jellyseerr](https://mjahome.vercel.app/guides/media-automation/): Install the media apps, request a movie in Jellyseerr, and watch it reach Radarr, qBittorrent and Jellyfin.
-- [Use the phone as a NAS](https://mjahome.vercel.app/guides/files/): Browse, upload, download and share files in the browser, and reach them over SFTP.
-- [Install other Linux software with apk](https://mjahome.vercel.app/guides/alpine-packages/): Open the terminal, choose Alpine Linux and install packages such as git, Python or ffmpeg.
-- [Deploy a website or app from GitHub](https://mjahome.vercel.app/guides/deploy/): Point a deployment at a repository, watch the build pipeline, and redeploy on every push with a deploy hook.
-- [Use your own domain](https://mjahome.vercel.app/guides/domains/): Add a domain and prove you own it, keep dynamic DNS up to date, and limit who can reach your sites with the firewall.
-- [Run your own mail server](https://mjahome.vercel.app/guides/mail/): Install Stalwart, follow the setup, copy the DNS records it shows, and add mailboxes.
-- [Run a local AI model on the phone](https://mjahome.vercel.app/guides/ai/): Download a model, chat with it, and use the OpenAI-compatible API from your other apps.
-- [Customize the dashboard: layouts, themes and fonts](https://mjahome.vercel.app/guides/customize/): all six layouts, 13 themes, fonts and presets, in two videos.
-- [Let Claude, Cursor or VS Code manage the server](https://mjahome.vercel.app/guides/mcp/): Turn on the MCP server, copy the connection settings, and decide which tools assistants may use.
-- [Pair MjaHome Desktop: MacroPads and the phone webcam](https://mjahome.vercel.app/guides/desktop/): Pair your computer with a six-digit code, build a button deck, and use the phone as a webcam.
-- [Share the phone's internet with a Wi-Fi repeater](https://mjahome.vercel.app/guides/wifi-repeater/): Start the repeater network, then join it from a laptop or phone with the QR code and proxy settings.
-- [Block ads on every device with AdGuard Home](https://mjahome.vercel.app/guides/adguard/): Install AdGuard Home, sign in, and point your devices or tailnet at the phone for DNS.
+- [All video guides](https://mjahome-site.vercel.app/guides/): Browse setup videos by task, with written steps and requirements.
+- [Set up MjaHome on an old phone](https://mjahome-site.vercel.app/guides/getting-started/): Install the APK, start the server, and open the dashboard from your computer.
+- [Install apps and choose where their data lives](https://mjahome-site.vercel.app/guides/apps/): Install Jellyfin or any app from the library, see what it needs in memory and CPU, and move its library to an SD card or USB drive.
+- [Reach your server from anywhere](https://mjahome-site.vercel.app/guides/remote-access/): Private access with Tailscale, or publish a site to the internet with a Cloudflare Tunnel, without opening ports on your router.
+- [Automate movies and TV with Radarr, Sonarr and Jellyseerr](https://mjahome-site.vercel.app/guides/media-automation/): Install the media apps, request a movie in Jellyseerr, and watch it reach Radarr, qBittorrent and Jellyfin.
+- [Use the phone as a NAS](https://mjahome-site.vercel.app/guides/files/): Browse, upload, download and share files in the browser, and reach them over SFTP.
+- [Install other Linux software with apk](https://mjahome-site.vercel.app/guides/alpine-packages/): Open the terminal, choose Alpine Linux and install packages such as git, Python or ffmpeg.
+- [Deploy a website or app from GitHub](https://mjahome-site.vercel.app/guides/deploy/): Point a deployment at a repository, watch the build pipeline, and redeploy on every push with a deploy hook.
+- [Use your own domain](https://mjahome-site.vercel.app/guides/domains/): Add a domain and prove you own it, keep dynamic DNS up to date, and limit who can reach your sites with the firewall.
+- [Run your own mail server](https://mjahome-site.vercel.app/guides/mail/): Install Stalwart, follow the setup, copy the DNS records it shows, and add mailboxes.
+- [Run a local AI model on the phone](https://mjahome-site.vercel.app/guides/ai/): Download a model, chat with it, and use the OpenAI-compatible API from your other apps.
+- [Customize the dashboard: layouts, themes and fonts](https://mjahome-site.vercel.app/guides/customize/): all six layouts, 13 themes, fonts and presets, in two videos.
+- [Let Claude, Cursor or VS Code manage the server](https://mjahome-site.vercel.app/guides/mcp/): Turn on the MCP server, copy the connection settings, and decide which tools assistants may use.
+- [Pair MjaHome Desktop: MacroPads and the phone webcam](https://mjahome-site.vercel.app/guides/desktop/): Pair your computer with a six-digit code, build a button deck, and use the phone as a webcam.
+- [Share the phone's internet with a Wi-Fi repeater](https://mjahome-site.vercel.app/guides/wifi-repeater/): Start the repeater network, then join it from a laptop or phone with the QR code and proxy settings.
+- [Block ads on every device with AdGuard Home](https://mjahome-site.vercel.app/guides/adguard/): Install AdGuard Home, sign in, and point your devices or tailnet at the phone for DNS.

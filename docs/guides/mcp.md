@@ -1,6 +1,6 @@
 # Connecting AI assistants (MCP)
 
-**Video:** [Watch the setup on the MjaHome website](https://mjahome.vercel.app/guides/mcp/)
+**Video:** [Watch the setup on the MjaHome website](https://mjahome-site.vercel.app/guides/mcp/)
 
 MjaHome has a built-in [Model Context Protocol](https://modelcontextprotocol.io) server, so
 assistants such as Claude, Cursor and VS Code can check on the phone and, if you allow it,

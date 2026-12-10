@@ -28,4 +28,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://mjahome.vercel.app/sitemap.xml
+Sitemap: https://mjahome-site.vercel.app/sitemap.xml

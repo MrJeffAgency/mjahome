@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to use a custom domain with an Android home server | MjaHome</title>
 <meta name="description" content="Use a custom domain with an Android home server. Set up routing, verify the hostname, keep dynamic DNS current and review MjaHome firewall rules.">
-<link rel="canonical" href="https://mjahome.vercel.app/guides/domains/">
+<link rel="canonical" href="https://mjahome-site.vercel.app/guides/domains/">
 <meta name="theme-color" content="#0a100f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MjaHome">
 <meta property="og:title" content="How to use a custom domain with an Android home server | MjaHome">
 <meta property="og:description" content="Use a custom domain with an Android home server. Set up routing, verify the hostname, keep dynamic DNS current and review MjaHome firewall rules.">
-<meta property="og:url" content="https://mjahome.vercel.app/guides/domains/">
-<meta property="og:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta property="og:url" content="https://mjahome-site.vercel.app/guides/domains/">
+<meta property="og:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="MjaHome 1.1.0: an old Android phone running a home server and web dashboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to use a custom domain with an Android home server | MjaHome">
 <meta name="twitter:description" content="Use a custom domain with an Android home server. Set up routing, verify the hostname, keep dynamic DNS current and review MjaHome firewall rules.">
-<meta name="twitter:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta name="twitter:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta name="twitter:image:alt" content="MjaHome phone app and web dashboard">
 <link rel="icon" type="image/svg+xml" href="/img/mjahome-mark.svg">
 <link rel="icon" sizes="32x32" href="/img/favicon-32.png">
@@ -35,40 +35,40 @@
   "@type": "HowTo",
   "name": "How to use a custom domain with an Android home server",
   "description": "Point your own domain at a website on your Android home server. MjaHome’s Domains page routes names to apps or deployments and checks that the name reaches the phone; Dynamic DNS and Firewall handle address updates and access rules.",
-  "url": "https://mjahome.vercel.app/guides/domains/",
+  "url": "https://mjahome-site.vercel.app/guides/domains/",
   "video": {
-    "@id": "https://mjahome.vercel.app/guides/domains/#video"
+    "@id": "https://mjahome-site.vercel.app/guides/domains/#video"
   },
   "step": [
     {
       "@type": "HowToStep",
       "name": "Choose how the name reaches the phone",
       "text": "For Cloudflare Tunnel, enable it and add your hostname with service http://localhost:8080. For direct access, point an A record at your public IP and forward router port 80 to phone port 8080.",
-      "url": "https://mjahome.vercel.app/guides/domains/#step-1"
+      "url": "https://mjahome-site.vercel.app/guides/domains/#step-1"
     },
     {
       "@type": "HowToStep",
       "name": "Add the domain",
       "text": "Open Domains → Add a domain. Enter the full Domain, such as blog.example.com. Under Send visitors to, choose the deployment, app, folder or port, then select Add domain.",
-      "url": "https://mjahome.vercel.app/guides/domains/#step-2"
+      "url": "https://mjahome-site.vercel.app/guides/domains/#step-2"
     },
     {
       "@type": "HowToStep",
       "name": "Verify the route",
       "text": "Select Verify on the domain card and follow the verification dialog, then Check now. If it fails, check the DNS or tunnel route and the selected destination before trying again.",
-      "url": "https://mjahome.vercel.app/guides/domains/#step-3"
+      "url": "https://mjahome-site.vercel.app/guides/domains/#step-3"
     },
     {
       "@type": "HowToStep",
       "name": "Keep a changing public IP current",
       "text": "If using direct DNS with a changing address, open Dynamic DNS and add a DuckDNS or Cloudflare entry. Enter the domain or record and the provider token. Check its update result.",
-      "url": "https://mjahome.vercel.app/guides/domains/#step-4"
+      "url": "https://mjahome-site.vercel.app/guides/domains/#step-4"
     },
     {
       "@type": "HowToStep",
       "name": "Set access rules if needed",
       "text": "In Firewall, add Allow or Deny rules for the intended addresses and scope. Test an address before saving. Keep your own dashboard address allowed; the page flags rules that would lock you out.",
-      "url": "https://mjahome.vercel.app/guides/domains/#step-5"
+      "url": "https://mjahome-site.vercel.app/guides/domains/#step-5"
     }
   ]
 }
@@ -77,13 +77,13 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "@id": "https://mjahome.vercel.app/guides/domains/#video",
+  "@id": "https://mjahome-site.vercel.app/guides/domains/#video",
   "name": "Use your own domain",
   "description": "Add a domain and prove you own it, keep dynamic DNS up to date, and limit who can reach your sites with the firewall.",
-  "thumbnailUrl": "https://mjahome.vercel.app/media/guide-domains.webp",
-  "contentUrl": "https://mjahome.vercel.app/media/guide-domains.webm",
+  "thumbnailUrl": "https://mjahome-site.vercel.app/media/guide-domains.webp",
+  "contentUrl": "https://mjahome-site.vercel.app/media/guide-domains.webm",
   "uploadDate": "2026-11-26T00:00:00+06:00",
-  "embedUrl": "https://mjahome.vercel.app/guides/domains/#video"
+  "embedUrl": "https://mjahome-site.vercel.app/guides/domains/#video"
 }
 </script>
 </head>

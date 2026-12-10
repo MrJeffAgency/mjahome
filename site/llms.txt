@@ -5,14 +5,14 @@
 Requires Android 8+. 64-bit recommended; Immich and local llama.cpp need 64-bit. Dashboard: port 8800. MjaHome Desktop is a separate Rust companion for webcam and MacroPads actions on Linux, Windows and macOS.
 
 ## Website
-- [Home](https://mjahome.vercel.app/): features, download links and setup.
-- [Desktop webcam](https://mjahome.vercel.app/desktop/): Linux v4l2loopback, experimental Windows 11 camera, OBS on all platforms.
-- [MacroPads](https://mjahome.vercel.app/macropads/): Android stream deck alternative and pairing.
-- [Dock mode](https://mjahome.vercel.app/dock/): five-face standby clock and server tiles.
-- [Mail server](https://mjahome.vercel.app/mail/): Stalwart on the phone, DNS records, and the port 25 caveat.
-- [FAQ](https://mjahome.vercel.app/faq/): requirements, ports, privacy and limitations.
-- [Phone vs Raspberry Pi](https://mjahome.vercel.app/compare/): hardware trade-offs.
-- [Full project facts](https://mjahome.vercel.app/llms-full.txt): features, setup and FAQ in plain text.
+- [Home](https://mjahome-site.vercel.app/): features, download links and setup.
+- [Desktop webcam](https://mjahome-site.vercel.app/desktop/): Linux v4l2loopback, experimental Windows 11 camera, OBS on all platforms.
+- [MacroPads](https://mjahome-site.vercel.app/macropads/): Android stream deck alternative and pairing.
+- [Dock mode](https://mjahome-site.vercel.app/dock/): five-face standby clock and server tiles.
+- [Mail server](https://mjahome-site.vercel.app/mail/): Stalwart on the phone, DNS records, and the port 25 caveat.
+- [FAQ](https://mjahome-site.vercel.app/faq/): requirements, ports, privacy and limitations.
+- [Phone vs Raspberry Pi](https://mjahome-site.vercel.app/compare/): hardware trade-offs.
+- [Full project facts](https://mjahome-site.vercel.app/llms-full.txt): features, setup and FAQ in plain text.
 
 ## Authoritative project sources
 - [Source and README](https://github.com/MrJeffAgency/mjahome): code and build instructions.
@@ -32,19 +32,19 @@ Dashboard images contain demo data, not device benchmarks. New in 0.9.6.5: local
 
 ## Video guides
 
-- [All video guides](https://mjahome.vercel.app/guides/): Browse setup videos by task, with written steps and requirements.
-- [Set up MjaHome on an old phone](https://mjahome.vercel.app/guides/getting-started/): Install the APK, start the server, and open the dashboard from your computer.
-- [Install apps and choose where their data lives](https://mjahome.vercel.app/guides/apps/): Install Jellyfin or any app from the library, see what it needs in memory and CPU, and move its library to an SD card or USB drive.
-- [Reach your server from anywhere](https://mjahome.vercel.app/guides/remote-access/): Private access with Tailscale, or publish a site to the internet with a Cloudflare Tunnel, without opening ports on your router.
-- [Automate movies and TV with Radarr, Sonarr and Jellyseerr](https://mjahome.vercel.app/guides/media-automation/): Install the media apps, request a movie in Jellyseerr, and watch it reach Radarr, qBittorrent and Jellyfin.
-- [Use the phone as a NAS](https://mjahome.vercel.app/guides/files/): Browse, upload, download and share files in the browser, and reach them over SFTP.
-- [Install other Linux software with apk](https://mjahome.vercel.app/guides/alpine-packages/): Open the terminal, choose Alpine Linux and install packages such as git, Python or ffmpeg.
-- [Deploy a website or app from GitHub](https://mjahome.vercel.app/guides/deploy/): Point a deployment at a repository, watch the build pipeline, and redeploy on every push with a deploy hook.
-- [Use your own domain](https://mjahome.vercel.app/guides/domains/): Add a domain and prove you own it, keep dynamic DNS up to date, and limit who can reach your sites with the firewall.
-- [Run your own mail server](https://mjahome.vercel.app/guides/mail/): Install Stalwart, follow the setup, copy the DNS records it shows, and add mailboxes.
-- [Run a local AI model on the phone](https://mjahome.vercel.app/guides/ai/): Download a model, chat with it, and use the OpenAI-compatible API from your other apps.
-- [Customize the dashboard: layouts, themes and fonts](https://mjahome.vercel.app/guides/customize/): all six layouts, 13 themes, fonts and presets, in two videos.
-- [Let Claude, Cursor or VS Code manage the server](https://mjahome.vercel.app/guides/mcp/): Turn on the MCP server, copy the connection settings, and decide which tools assistants may use.
-- [Pair MjaHome Desktop: MacroPads and the phone webcam](https://mjahome.vercel.app/guides/desktop/): Pair your computer with a six-digit code, build a button deck, and use the phone as a webcam.
-- [Share the phone's internet with a Wi-Fi repeater](https://mjahome.vercel.app/guides/wifi-repeater/): Start the repeater network, then join it from a laptop or phone with the QR code and proxy settings.
-- [Block ads on every device with AdGuard Home](https://mjahome.vercel.app/guides/adguard/): Install AdGuard Home, sign in, and point your devices or tailnet at the phone for DNS.
+- [All video guides](https://mjahome-site.vercel.app/guides/): Browse setup videos by task, with written steps and requirements.
+- [Set up MjaHome on an old phone](https://mjahome-site.vercel.app/guides/getting-started/): Install the APK, start the server, and open the dashboard from your computer.
+- [Install apps and choose where their data lives](https://mjahome-site.vercel.app/guides/apps/): Install Jellyfin or any app from the library, see what it needs in memory and CPU, and move its library to an SD card or USB drive.
+- [Reach your server from anywhere](https://mjahome-site.vercel.app/guides/remote-access/): Private access with Tailscale, or publish a site to the internet with a Cloudflare Tunnel, without opening ports on your router.
+- [Automate movies and TV with Radarr, Sonarr and Jellyseerr](https://mjahome-site.vercel.app/guides/media-automation/): Install the media apps, request a movie in Jellyseerr, and watch it reach Radarr, qBittorrent and Jellyfin.
+- [Use the phone as a NAS](https://mjahome-site.vercel.app/guides/files/): Browse, upload, download and share files in the browser, and reach them over SFTP.
+- [Install other Linux software with apk](https://mjahome-site.vercel.app/guides/alpine-packages/): Open the terminal, choose Alpine Linux and install packages such as git, Python or ffmpeg.
+- [Deploy a website or app from GitHub](https://mjahome-site.vercel.app/guides/deploy/): Point a deployment at a repository, watch the build pipeline, and redeploy on every push with a deploy hook.
+- [Use your own domain](https://mjahome-site.vercel.app/guides/domains/): Add a domain and prove you own it, keep dynamic DNS up to date, and limit who can reach your sites with the firewall.
+- [Run your own mail server](https://mjahome-site.vercel.app/guides/mail/): Install Stalwart, follow the setup, copy the DNS records it shows, and add mailboxes.
+- [Run a local AI model on the phone](https://mjahome-site.vercel.app/guides/ai/): Download a model, chat with it, and use the OpenAI-compatible API from your other apps.
+- [Customize the dashboard: layouts, themes and fonts](https://mjahome-site.vercel.app/guides/customize/): all six layouts, 13 themes, fonts and presets, in two videos.
+- [Let Claude, Cursor or VS Code manage the server](https://mjahome-site.vercel.app/guides/mcp/): Turn on the MCP server, copy the connection settings, and decide which tools assistants may use.
+- [Pair MjaHome Desktop: MacroPads and the phone webcam](https://mjahome-site.vercel.app/guides/desktop/): Pair your computer with a six-digit code, build a button deck, and use the phone as a webcam.
+- [Share the phone's internet with a Wi-Fi repeater](https://mjahome-site.vercel.app/guides/wifi-repeater/): Start the repeater network, then join it from a laptop or phone with the QR code and proxy settings.
+- [Block ads on every device with AdGuard Home](https://mjahome-site.vercel.app/guides/adguard/): Install AdGuard Home, sign in, and point your devices or tailnet at the phone for DNS.

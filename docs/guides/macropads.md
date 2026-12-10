@@ -1,6 +1,6 @@
 # MacroPads and Desktop webcam
 
-**Video:** [Watch the setup on the MjaHome website](https://mjahome.vercel.app/guides/desktop/)
+**Video:** [Watch the setup on the MjaHome website](https://mjahome-site.vercel.app/guides/desktop/)
 
 MacroPads turns your phone into a deck of custom buttons for your computers. Open
 **Tools → MacroPads** in MjaHome. The deck fills the screen, works in portrait or

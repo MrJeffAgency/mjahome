@@ -1,6 +1,6 @@
 # Deploying from CI
 
-**Video:** [Watch the setup on the MjaHome website](https://mjahome.vercel.app/guides/deploy/)
+**Video:** [Watch the setup on the MjaHome website](https://mjahome-site.vercel.app/guides/deploy/)
 
 Every deployment has its own deploy token and GitHub webhook secret. They're shown once, when
 the deployment is created or when you make new ones (`POST /api/deploys/<id>/token`); the

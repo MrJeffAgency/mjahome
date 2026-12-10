@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to access your Android home server remotely | MjaHome</title>
 <meta name="description" content="Access your Android home server remotely with Tailscale or Cloudflare Tunnel. Follow the setup video and steps for private access or a public HTTPS hostname.">
-<link rel="canonical" href="https://mjahome.vercel.app/guides/remote-access/">
+<link rel="canonical" href="https://mjahome-site.vercel.app/guides/remote-access/">
 <meta name="theme-color" content="#0a100f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MjaHome">
 <meta property="og:title" content="How to access your Android home server remotely | MjaHome">
 <meta property="og:description" content="Access your Android home server remotely with Tailscale or Cloudflare Tunnel. Follow the setup video and steps for private access or a public HTTPS hostname.">
-<meta property="og:url" content="https://mjahome.vercel.app/guides/remote-access/">
-<meta property="og:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta property="og:url" content="https://mjahome-site.vercel.app/guides/remote-access/">
+<meta property="og:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="MjaHome 1.1.0: an old Android phone running a home server and web dashboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to access your Android home server remotely | MjaHome">
 <meta name="twitter:description" content="Access your Android home server remotely with Tailscale or Cloudflare Tunnel. Follow the setup video and steps for private access or a public HTTPS hostname.">
-<meta name="twitter:image" content="https://mjahome.vercel.app/img/social-preview.png">
+<meta name="twitter:image" content="https://mjahome-site.vercel.app/img/social-preview.png">
 <meta name="twitter:image:alt" content="MjaHome phone app and web dashboard">
 <link rel="icon" type="image/svg+xml" href="/img/mjahome-mark.svg">
 <link rel="icon" sizes="32x32" href="/img/favicon-32.png">
@@ -35,46 +35,46 @@
   "@type": "HowTo",
   "name": "How to access your Android home server remotely",
   "description": "Reach your Android home server away from home with Tailscale, or publish a web app with Cloudflare Tunnel. Both connect out from the phone and work behind CGNAT without router port forwarding.",
-  "url": "https://mjahome.vercel.app/guides/remote-access/",
+  "url": "https://mjahome-site.vercel.app/guides/remote-access/",
   "video": {
-    "@id": "https://mjahome.vercel.app/guides/remote-access/#video"
+    "@id": "https://mjahome-site.vercel.app/guides/remote-access/#video"
   },
   "step": [
     {
       "@type": "HowToStep",
       "name": "For private access, turn on Tailscale",
       "text": "In Modules, switch on Tailscale. Choose a device name, leave Auth key empty to use a login link, and select Turn on. MjaHome includes Tailscale; no separate Tailscale app is needed on the server phone.",
-      "url": "https://mjahome.vercel.app/guides/remote-access/#step-1"
+      "url": "https://mjahome-site.vercel.app/guides/remote-access/#step-1"
     },
     {
       "@type": "HowToStep",
       "name": "Sign in and connect",
       "text": "Select Log in to Tailscale on the card, sign in and connect the phone to your tailnet. Approve the phone in the Tailscale admin console if your network requires it. Wait for Connected and its 100.x.y.z address.",
-      "url": "https://mjahome.vercel.app/guides/remote-access/#step-2"
+      "url": "https://mjahome-site.vercel.app/guides/remote-access/#step-2"
     },
     {
       "@type": "HowToStep",
       "name": "Open the phone from another device",
       "text": "With Tailscale connected on your computer, open http://<phone-tailscale-ip>:8800. Use each app’s port for that app, such as 8096 for Jellyfin. MagicDNS also lets you use the device name.",
-      "url": "https://mjahome.vercel.app/guides/remote-access/#step-3"
+      "url": "https://mjahome-site.vercel.app/guides/remote-access/#step-3"
     },
     {
       "@type": "HowToStep",
       "name": "For a public site, create a Cloudflare tunnel",
       "text": "In Cloudflare Zero Trust, create a Cloudflared tunnel. From the connector command, copy only the long token after --token. In MjaHome’s Modules, switch on Cloudflare Tunnel, paste the token and select Turn on.",
-      "url": "https://mjahome.vercel.app/guides/remote-access/#step-4"
+      "url": "https://mjahome-site.vercel.app/guides/remote-access/#step-4"
     },
     {
       "@type": "HowToStep",
       "name": "Add the public hostname",
       "text": "In Cloudflare, add a public hostname or published application route. Select HTTP and the local service address, such as http://localhost:8080 for Web hosting. Use the app’s own port if publishing it directly.",
-      "url": "https://mjahome.vercel.app/guides/remote-access/#step-5"
+      "url": "https://mjahome-site.vercel.app/guides/remote-access/#step-5"
     },
     {
       "@type": "HowToStep",
       "name": "Test the intended access",
       "text": "Try the private address from a device on your tailnet, or the public hostname from another connection. If publishing the dashboard at port 8800, put a Cloudflare Access policy in front of it and keep the dashboard password enabled.",
-      "url": "https://mjahome.vercel.app/guides/remote-access/#step-6"
+      "url": "https://mjahome-site.vercel.app/guides/remote-access/#step-6"
     }
   ]
 }
@@ -83,13 +83,13 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "@id": "https://mjahome.vercel.app/guides/remote-access/#video",
+  "@id": "https://mjahome-site.vercel.app/guides/remote-access/#video",
   "name": "Reach your server from anywhere",
   "description": "Private access with Tailscale, or publish a site to the internet with a Cloudflare Tunnel, without opening ports on your router.",
-  "thumbnailUrl": "https://mjahome.vercel.app/media/guide-remote-access.webp",
-  "contentUrl": "https://mjahome.vercel.app/media/guide-remote-access.webm",
+  "thumbnailUrl": "https://mjahome-site.vercel.app/media/guide-remote-access.webp",
+  "contentUrl": "https://mjahome-site.vercel.app/media/guide-remote-access.webm",
   "uploadDate": "2026-11-26T00:00:00+06:00",
-  "embedUrl": "https://mjahome.vercel.app/guides/remote-access/#video"
+  "embedUrl": "https://mjahome-site.vercel.app/guides/remote-access/#video"
 }
 </script>
 </head>

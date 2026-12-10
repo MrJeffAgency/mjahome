@@ -2,7 +2,7 @@
 
 `site/` is the complete, buildless GitHub Pages artifact. Edit its HTML, `styles.css` and
 `main.js` directly. No npm install, bundler or third-party font service is needed.
-The canonical origin is https://mjahome.vercel.app/. Do not prefix assets with `/mjahome/`.
+The canonical origin is https://mjahome-site.vercel.app/. Do not prefix assets with `/mjahome/`.
 
 ## Preview and checks
 

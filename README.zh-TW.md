@@ -8,7 +8,7 @@
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3ddc84)
 ![免 root](https://img.shields.io/badge/root-not%20needed-00e5ff)
 
-**[官方網站](https://mjahome.vercel.app/) · [影片指南](https://mjahome.vercel.app/guides/) · [下載 1.0.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.0.0) · [桌面伴侶程式](#mjahome-desktop) · [回報問題](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
+**[官方網站](https://mjahome-site.vercel.app/) · [影片指南](https://mjahome-site.vercel.app/guides/) · [下載 1.0.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.0.0) · [桌面伴侶程式](#mjahome-desktop) · [回報問題](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
 
 抽屜裡那支舊手機仍有處理器、相機、Wi-Fi 和儲存空間，不必只用來充電。**MjaHome 能把舊 Android 手機變成自架家用伺服器**：可執行 Jellyfin、USB 隨身碟與 microSD 卡的 NAS、相片備份、網站、區域 AI 和智慧家庭服務。安裝一個 APK、啟動伺服器，再從瀏覽器開啟控制台。**不需要 root 或 Termux。**
 
@@ -78,7 +78,7 @@ ssh -p 8022 <phone-ip> torrent 'magnet:?…' # 下載到 Media/Downloads
 ssh -p 8022 <phone-ip> torrent list        # 查看進度
 ```
 
-若要使用內建模組以外的 Linux 工具，請參考 [Alpine 套件指南](https://mjahome.vercel.app/guides/alpine-packages/)。若 Alpine 解壓縮後模組安裝失敗，請開啟新的 Terminal 或 SSH 工作階段，執行 `PROOT_VERBOSE=2 alpine` 以查看 PRoot 啟動 Alpine Shell 時的錯誤。
+若要使用內建模組以外的 Linux 工具，請參考 [Alpine 套件指南](https://mjahome-site.vercel.app/guides/alpine-packages/)。若 Alpine 解壓縮後模組安裝失敗，請開啟新的 Terminal 或 SSH 工作階段，執行 `PROOT_VERBOSE=2 alpine` 以查看 PRoot 啟動 Alpine Shell 時的錯誤。
 
 遠端存取可啟用 **Tailscale** 並依登入連結操作，或設定指向服務本機連接埠的 **Cloudflare Tunnel** 網域。兩者都能在 CGNAT 網路下使用，不必設定路由器連接埠轉送。各模組均附設定指南。區域網路網址使用 HTTP，請只在可信任網路使用，或透過加密通道連線。
 
@@ -161,7 +161,7 @@ Android 12 以上版本可讓手機應用程式配合桌布色彩，也可使用
 
 充電中的伺服器手機可當作時鐘。五種時鐘樣式可搭配伺服器狀態、電池、CPU、記憶體、儲存空間、網路、運作時間、Tailscale 或下一個鬧鐘 Widget。可使用床邊紅色夜間模式、設定充電時自動開啟，或設為 Android 螢幕保護程式。
 
-OLED 保護功能包括像素位移、時鐘／Widget 輪替、調暗和螢幕關閉時段，可降低靜態畫面造成的累積影響，但不保證完全不會烙印。重新設計的狀態 Widget 提供四種尺寸，另有可開啟 Dock 模式的時鐘 Widget。詳見 [Dock 模式與電池保護](https://mjahome.vercel.app/dock/)。
+OLED 保護功能包括像素位移、時鐘／Widget 輪替、調暗和螢幕關閉時段，可降低靜態畫面造成的累積影響，但不保證完全不會烙印。重新設計的狀態 Widget 提供四種尺寸，另有可開啟 Dock 模式的時鐘 Widget。詳見 [Dock 模式與電池保護](https://mjahome-site.vercel.app/dock/)。
 
 ### MacroPads：自訂電腦快捷按鈕
 
@@ -279,7 +279,7 @@ Immich 可備份相片和影片，機器學習功能（人臉與智慧搜尋）�
 - 本機 HTTP 未加密。遠端存取請使用 Tailscale 或 Cloudflare Tunnel。
 - 遠端存取在 userspace 執行：Tailscale 使用 `--tun=userspace-networking`，因此不需要 root、VPN 名額或 TUN 裝置。ZeroTier 無法如此運作，它需要把網路呈現為 TUN/TAP 介面，而 Android 只會把 TUN 裝置交給透過 `VpnService` 佔用 VPN 名額的應用程式，MjaHome 不佔用該名額。Alpine 3.18 起也不再收錄 `zerotier-one`，MjaHome 執行的是 Alpine 3.24。請改用 Tailscale 或 Cloudflare Tunnel。
 
-手機適合用於檔案、媒體和小型服務。若需要 GPIO、USB 無線電或不受限制的 Linux 系統，Raspberry Pi 會更合適。比較請見[舊手機與 Raspberry Pi](https://mjahome.vercel.app/compare/)。
+手機適合用於檔案、媒體和小型服務。若需要 GPIO、USB 無線電或不受限制的 Linux 系統，Raspberry Pi 會更合適。比較請見[舊手機與 Raspberry Pi](https://mjahome-site.vercel.app/compare/)。
 
 ## 運作方式
 
@@ -325,7 +325,7 @@ cargo build --release
 cargo test
 ```
 
-行銷網站使用靜態 HTML／CSS／JS，位於 [`site/`](site/)，並由 [GitHub Pages](.github/workflows/pages.yml) 發布於 <https://mjahome.vercel.app/>。[網站驗證與媒體擷取工具](tools/marketing/README.md)不需要 npm 相依套件。
+行銷網站使用靜態 HTML／CSS／JS，位於 [`site/`](site/)，並由 [GitHub Pages](.github/workflows/pages.yml) 發布於 <https://mjahome-site.vercel.app/>。[網站驗證與媒體擷取工具](tools/marketing/README.md)不需要 npm 相依套件。
 
 ## 貢獻與回饋
 

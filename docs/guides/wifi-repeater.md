@@ -1,6 +1,6 @@
 # Wi-Fi repeater
 
-**Video:** [Watch the setup on the MjaHome website](https://mjahome.vercel.app/guides/wifi-repeater/)
+**Video:** [Watch the setup on the MjaHome website](https://mjahome-site.vercel.app/guides/wifi-repeater/)
 
 The phone can share its internet connection with other devices through its own Wi-Fi
 network, without root. It does this with a Wi-Fi Direct group and a built-in proxy, so it

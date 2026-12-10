@@ -207,10 +207,7 @@ fn run() -> io::Result<()> {
             }
             let c = app::pair(&args[1], &args[2])?;
             c.save()?;
-            println!(
-                "Paired with {}. Run `mjahome-desktop` to connect.",
-                c.phone
-            );
+            println!("Paired with {}. Run `mjahome-desktop` to connect.", c.phone);
             Ok(())
         }
         "unpair" => {

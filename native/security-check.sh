@@ -12,7 +12,7 @@ scan() { local name=$1 dir=$2; shift 2
   (cd "$dir" && govulncheck -scan=package "$@") || failed+=("$name")
 }
 scan sshd "$here/sshd" ./...
-scan caddy "$here/.work/caddy-v2.11.4" ./cmd/caddy
+scan caddy "$here/.work/caddy-v2.11.9" ./cmd/caddy
 scan cloudflared "$here/.work/cloudflared-2026.9.3" ./cmd/cloudflared
 scan tailscaled "$here/.work/tailscale-v1.102.5" -tags="$tags" ./cmd/tailscaled
 if ((${#failed[@]})); then echo "Vulnerable: ${failed[*]}" >&2; exit 1; fi

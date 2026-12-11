@@ -7,21 +7,26 @@ $env:GOPATH = "$projectRoot/.tools/go-cache"
 $env:GOCACHE = "$projectRoot/.tools/go-build-cache"
 $work = "$projectRoot/native/.work"
 # Applies a patch unless it already is. The reverse check reports on stderr when it isn't,
-# which Windows PowerShell would otherwise turn into a terminating error.
-function Apply-Patch([string]$file, [string]$what) {
+# which Windows PowerShell would otherwise turn into a terminating error. When upstream has
+# adopted the change already, the patch is skipped if UpstreamFile contains UpstreamText.
+function Apply-Patch([string]$file, [string]$what, [string]$UpstreamFile = '', [string]$UpstreamText = '') {
     $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try {
         git apply --reverse --check $file 2>$null | Out-Null
         if ($LASTEXITCODE -ne 0) {
             git apply $file
-            if ($LASTEXITCODE -ne 0) { throw "$what patch failed" }
+            if ($LASTEXITCODE -ne 0) {
+                if ($UpstreamFile -and (Test-Path -LiteralPath $UpstreamFile) -and
+                    (Select-String -Quiet -SimpleMatch -LiteralPath $UpstreamFile -Pattern $UpstreamText)) { return }
+                throw "$what patch failed"
+            }
         }
     } finally { $ErrorActionPreference = $old }
 }
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 $sources = @(
     @{ Name='sshd'; Dir="$projectRoot/native/sshd"; Package='.'; Tags=''; Flags='' },
-    @{ Name='caddy'; Repo='https://github.com/caddyserver/caddy.git'; Tag='v2.11.4'; Package='./cmd/caddy'; Tags=''; Flags='' },
+    @{ Name='caddy'; Repo='https://github.com/caddyserver/caddy.git'; Tag='v2.11.9'; Package='./cmd/caddy'; Tags=''; Flags='' },
     @{ Name='cloudflared'; Repo='https://github.com/cloudflare/cloudflared.git'; Tag='2026.9.3'; Package='./cmd/cloudflared'; Tags=''; Flags='-X main.Version=2026.9.3' },
     @{ Name='tailscaled'; Repo='https://github.com/tailscale/tailscale.git'; Tag='v1.102.5'; Package='./cmd/tailscaled';
        Tags='ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_tap,ts_omit_kube,ts_omit_completion,ts_omit_ssh,ts_omit_wakeonlan,ts_omit_capture,ts_omit_relayserver,ts_omit_systray,ts_omit_taildrop,ts_omit_tpm,ts_omit_desktop_sessions';
@@ -42,7 +47,7 @@ foreach ($src in $sources) {
     }
     Push-Location $src.Dir
     try {
-        if ($src.Name -eq 'caddy') { Apply-Patch "$projectRoot/native/patches/caddy-cel-v2.patch" 'Caddy CEL compatibility' }
+        if ($src.Name -eq 'caddy') { Apply-Patch "$projectRoot/native/patches/caddy-cel-v2.patch" 'Caddy CEL compatibility' 'modules/caddyhttp/celmatcher.go' 'InterpretableV2{reqAttr}' }
         if ($src.Name -eq 'tailscaled') {
             Apply-Patch "$projectRoot/native/patches/tailscale-local-port-map.patch" 'Tailscale local port map'
             Apply-Patch "$projectRoot/native/patches/tailscale-android-interfaces.patch" 'Tailscale Android interface fallback'

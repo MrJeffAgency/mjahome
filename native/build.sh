@@ -9,7 +9,7 @@
 # lookup (including cloudflared reaching Cloudflare, or tailscaled its control server) would fail.
 set -euo pipefail
 
-CADDY_VERSION="${CADDY_VERSION:-v2.11.4}"
+CADDY_VERSION="${CADDY_VERSION:-v2.11.9}"
 CLOUDFLARED_VERSION="${CLOUDFLARED_VERSION:-2026.9.3}"
 TAILSCALE_VERSION="${TAILSCALE_VERSION:-v1.102.5}"
 # Tailscale features MjaHome doesn't use (it runs in userspace mode, without root or a VPN).
@@ -74,8 +74,17 @@ patchdeps caddy "$work/caddy-$CADDY_VERSION"
 patchdeps cloudflared "$work/cloudflared-$CLOUDFLARED_VERSION"
 patchdeps tailscaled "$work/tailscale-$TAILSCALE_VERSION"
 (cd "$work/caddy-$CADDY_VERSION" && {
+  # Upstream adopted the CEL InterpretableV2 API in newer tags, so the compatibility patch
+  # only applies to older ones. Skip it when the sources already contain the fix.
   patch="$here/patches/caddy-cel-v2.patch"
-  if ! git apply --reverse --check "$patch" 2>/dev/null; then git apply "$patch"; fi
+  if git apply --reverse --check "$patch" 2>/dev/null; then
+    :
+  elif git apply --check "$patch" 2>/dev/null; then
+    git apply "$patch"
+  elif ! grep -q 'InterpretableV2{reqAttr}' modules/caddyhttp/celmatcher.go; then
+    echo "caddy CEL patch no longer applies and upstream lacks the fix" >&2
+    exit 1
+  fi
 })
 (cd "$work/tailscale-$TAILSCALE_VERSION" && {
   for name in tailscale-local-port-map tailscale-android-interfaces; do

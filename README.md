@@ -38,6 +38,11 @@ mock API data, not hardware benchmarks. Last updated: 8 December 2026.*
 
 ## What’s new
 
+**1.2.0** adds the MJA AI Server module, a free AI proxy for coding agents with an
+OpenAI-compatible API on port 8082. Module installs now check the phone's free space first and name
+the shortfall, and Home Assistant no longer leaves a wheel cache behind. See the
+[release notes](docs/releases/v1.2.0.md).
+
 **1.1.0** adds the n8n and Audiobookshelf modules, Battery guard (experimental smart-plug
 charging limits), Android 8 support and Traditional Chinese. Java 21 and 25 now start on phones
 where newer Paper versions failed, updating a module restarts only that module and keeps it

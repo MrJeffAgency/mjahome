@@ -402,6 +402,7 @@ class Dashboard(private val ctx: Context) {
                 .put("description", a.description)
                 .put("port", a.port)
                 .put("openable", a.openable)
+                .put("path", a.path)
                 .put("hasConnection", installed && a.connection != null)
                 .put("size", a.size)
                 .put("kind", "app")

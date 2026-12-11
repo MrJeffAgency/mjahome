@@ -24,6 +24,8 @@ test('without a selected phone, everything goes to this phone', async () => {
   await t.run("api('modules')");
   assert.equal(t.requests[0].path, '/api/modules');
   assert.equal(t.run("appUrl(8096)"), 'http://phone.local:8096');
+  // An app whose UI is not at the root opens on its own path, like MJA's admin page.
+  assert.equal(t.run("appUrl(8082, '/admin')"), 'http://phone.local:8082/admin');
 });
 
 test('a selected phone gets every call, except logins and the cluster itself', async () => {

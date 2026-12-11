@@ -216,7 +216,7 @@ class AppsActivity : MobileActivity() {
             design.snackbar("Installing ${app.name}. You can leave this screen.")
         }
         val open = design.button("Open", ButtonKind.Filled, compact = true) {
-            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://127.0.0.1:${app.port}"))) }
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://127.0.0.1:${app.port}${app.path}"))) }
                 .onFailure { design.snackbar("Install a browser to open ${app.name}") }
         }
         val setupLogin = design.button(getString(R.string.apps_setup_login), ButtonKind.Filled, compact = true) {

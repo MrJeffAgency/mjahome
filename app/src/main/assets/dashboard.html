@@ -1773,7 +1773,7 @@ const sshPort = () => connectionSettings.sshPort || 8022;
 const apiBase = () => node ? `/api/nodes/${encodeURIComponent(node)}/` : '/api/';
 /** Where the managed phone's own apps are reached from this browser. */
 function hostFor() { return (node && cluster?.members.find(m => m.id === node)?.address) || location.hostname; }
-const appUrl = port => { const h = hostFor(); return `${location.protocol === 'https:' && !node ? 'https' : 'http'}://${h.includes(':') ? `[${h}]` : h}:${port}`; };
+const appUrl = (port, path = '') => { const h = hostFor(); return `${location.protocol === 'https:' && !node ? 'https' : 'http'}://${h.includes(':') ? `[${h}]` : h}:${port}${path}`; };
 function ago(sec) {
   if (sec < 3600) return Math.max(1, Math.floor(sec / 60)) + ' min';
   if (sec < 86400) return Math.floor(sec / 3600) + ' h ' + Math.floor(sec % 3600 / 60) + ' min';
@@ -3387,7 +3387,7 @@ function modCard(x) {
       ${x.id === 'battery' ? `<a class="btn sm" lang="${locale}" href="#battery">${icon('battery')}${esc(x.enabled ? localized.open : localized.setUp)}</a>` : ''}
       ${x.id === 'solver' && x.enabled ? `<button class="btn ghost sm" data-act="logs" data-svc="solver" data-name="${esc(x.name)}">${icon('logs')}Logs</button>` : ''}
       ${needsLogin ? `<button class="btn primary sm" lang="${locale}" data-act="setupAppLogin" data-id="${esc(x.id)}" ${busy ? 'disabled' : ''}>${icon('key')}${esc(loginCopy.button)}</button>` : ''}
-      ${openable ? `<a class="btn sm" href="${appUrl(x.port)}" target="_blank" rel="noopener">${icon('external')}Open</a>` : ''}
+      ${openable ? `<a class="btn sm" href="${appUrl(x.port, x.path)}" target="_blank" rel="noopener">${icon('external')}Open</a>` : ''}
       ${x.hasConnection ? `<button class="btn sm" lang="${locale}" data-act="modConnection" data-id="${esc(x.id)}">${esc(copy.connection)}</button>` : ''}
       ${x.id === 'minecraft' && x.installed && x.server && !x.server.eula ? `<button class="btn primary sm" lang="${locale}" data-act="mcEula">${icon('shield')}${esc(mcCopy.eula)}</button>` : ''}
       ${x.id === 'minecraft' && x.installed ? `<button class="btn sm" lang="${locale}" data-act="mcSettings" ${busy ? 'disabled' : ''}>${icon('settings')}${esc(mcCopy.settings)}</button>` : ''}
@@ -3680,7 +3680,7 @@ const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${
 /** Ports of what's installed, for "point the hostname at localhost:<port>". */
 function portTable() {
   const rows = (modules ? [...modules.core, ...modules.apps] : []).filter(x => x.port && x.installed && x.id !== 'ssh')
-    .map(x => `<tr><td>${esc(x.name)}</td><td class="mono">http://localhost:${x.port}</td></tr>`);
+    .map(x => `<tr><td>${esc(x.name)}</td><td class="mono">http://localhost:${x.port}${x.path || ''}</td></tr>`);
   rows.push(`<tr><td>Dashboard</td><td class="mono">http://localhost:8800</td></tr>`);
   return `<table class="ports">${rows.join('')}</table>`;
 }
@@ -3922,7 +3922,7 @@ function drawDepList() {
       <div class="chips">${depChips(x)}</div>
       ${x.error ? `<div class="notice">${icon('alert')}<span>${esc(x.error)}</span></div>` : ''}
       <div class="mod-foot">
-        ${state === 'running' ? `<a class="btn sm" href="${appUrl(x.port)}" target="_blank" rel="noopener">${icon('external')}Open</a>` : ''}
+        ${state === 'running' ? `<a class="btn sm" href="${appUrl(x.port, x.path)}" target="_blank" rel="noopener">${icon('external')}Open</a>` : ''}
         <a class="btn sm" href="${hashOf('deploys', x.id)}">${icon('sliders')}Manage</a>
         <button class="btn sm" data-act="redeploy" data-id="${esc(x.id)}" data-name="${esc(x.name)}">${icon('sync')}Redeploy</button>
         <div class="grow"></div>
@@ -5663,7 +5663,7 @@ function paintServices(el, d) {
   m.core.forEach(x => owner[{ssh: 'sshd', web: 'caddy', tunnel: 'cloudflared', tailscale: 'tailscaled'}[x.id]] = {name: x.name, port: x.id === 'web' ? x.port : 0});
   m.apps.forEach(x => (x.services || [x.id]).forEach((svc, i, all) => {
     const locked = !!x.loginSetup?.pending;
-    owner[svc] = {name: all.length > 1 ? `${x.name} · ${svc.slice(x.id.length + 1)}` : x.name, port: i === all.length - 1 && x.openable !== false && !locked ? x.port : 0};
+    owner[svc] = {name: all.length > 1 ? `${x.name} · ${svc.slice(x.id.length + 1)}` : x.name, port: i === all.length - 1 && x.openable !== false && !locked ? x.port : 0, path: x.path};
   }));
   deploys.forEach(x => owner['deploy-' + x.id] = {name: x.name, port: x.port});
   owner['ai-llama'] = {name: 'AI · model on this phone', port: 0};
@@ -5674,7 +5674,7 @@ function paintServices(el, d) {
       <div class="grow"><div class="name ellipsis">${esc(o.name)}</div>
         <div class="hint">${esc(v.state)}${v.restarts ? ` · ${v.restarts} restart${v.restarts > 1 ? 's' : ''}` : ''}</div></div>
       <div class="acts">
-        ${o.port && v.state === 'running' ? `<a class="btn ghost sm icon" href="${appUrl(o.port)}" target="_blank" rel="noopener" title="Open :${o.port}" aria-label="Open">${icon('external')}</a>` : ''}
+        ${o.port && v.state === 'running' ? `<a class="btn ghost sm icon" href="${appUrl(o.port, o.path)}" target="_blank" rel="noopener" title="Open :${o.port}" aria-label="Open">${icon('external')}</a>` : ''}
         <button class="btn ghost sm icon" data-act="logs" data-svc="${esc(v.name)}" data-name="${esc(o.name)}" title="Logs" aria-label="Logs">${icon('logs')}</button>
         <button class="btn ghost sm icon" data-act="restartSvc" data-svc="${esc(v.name)}" data-name="${esc(o.name)}" title="Restart" aria-label="Restart">${icon('restart')}</button>
       </div></div>`;

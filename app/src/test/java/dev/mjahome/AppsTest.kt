@@ -111,6 +111,7 @@ class AppsTest {
 
         val mja = byId.getValue("mja")
         assertEquals(8082, mja.port)
+        assertEquals("/admin", mja.path)
         assertEquals("manual", mja.update.kind)
         assertEquals(listOf("/root/.mja"), mja.data)
         assertEquals(listOf("/opt/mja/bin/mja-server"), mja.run)

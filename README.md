@@ -175,6 +175,7 @@ the same way; see [Requirements and limitations](#requirements-and-limitations).
 | Radarr / Sonarr | Find, download and file movies / TV shows | 7878 / 8989 |
 | Jellyseerr (Seerr) | Search and request page that feeds Radarr and Sonarr | 5055 |
 | Home Assistant | Network and cloud integrations | 8123 |
+| MJA AI Server | MrJeffAgency's free AI proxy for coding agents, with an OpenAI-compatible API | 8082 |
 | IPCam | Live camera, photos, motion clips, microphone and spoken announcements | 8800 |
 | Local AI | llama.cpp, chat, routines, OpenAI-compatible API at `/v1` | 8090 |
 | AdGuard Home | DNS filtering, blocklists and query logs | UI 3000, DNS 1053 |
@@ -228,6 +229,7 @@ each module card, and the phone app on each app.
 | Sonarr | 200–300 MB | low | Busier while importing downloads or rescanning a large library. |
 | Jellyseerr (Seerr) | 190–300 MB | low | Mostly idle; looks up movies and shows when you browse. |
 | Home Assistant | 300–500 MB | medium | Depends on your integrations; low for most homes. |
+| MJA AI Server | 90–200 MB | medium | About 90 MB idle; rises while coding agents stream answers through its OpenAI-compatible API. |
 | Immich | 0.8–1.5 GB | high | Thumbnails and video conversion after uploads use every core, then it settles. Face and object recognition stay off. |
 | AdGuard Home | 40–100 MB | low | Bigger blocklists use more memory. |
 | Eclipse Mosquitto | 5–15 MB (estimate) | low | Depends on connected devices and queued messages. |
@@ -611,7 +613,8 @@ every dashboard. General app failover is not automatic.
 
 - Android 8.0+; a 64-bit phone is recommended. Allow space for apps as well as media:
   Jellyfin roughly 420 MB (2 GB free recommended), Immich roughly 1.6 GB and Home Assistant
-  roughly 900 MB. Sizes vary as upstream packages change.
+  roughly 900 MB. Sizes vary as upstream packages change. MjaHome checks free space before it
+  starts installing and tells you how much is missing instead of failing part-way through.
 - Linux apps use proot. System-call-heavy work, such as package installation and databases,
   has overhead. This is not a replacement for full Linux hardware access.
 - Dashboard CPU is the load of MjaHome’s processes. Temperature is battery temperature and

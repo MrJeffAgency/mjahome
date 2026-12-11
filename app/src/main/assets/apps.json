@@ -362,7 +362,7 @@
     "description": "Home automation hub. Network and cloud integrations work; USB radios and Bluetooth need root.",
     "port": 8123,
     "size": "≈ 900 MB",
-    "install": "apk add --no-cache python3 uv ffmpeg libjpeg-turbo libstdc++ tzdata ca-certificates\n# proot fakes hard links, which uv's cache linking can't cope with; copy instead.\nexport UV_LINK_MODE=copy\nrm -rf /opt/homeassistant /root/.cache/uv\nuv venv --python /usr/bin/python3 /opt/homeassistant\nuv pip install --python /opt/homeassistant/bin/python --index-strategy unsafe-best-match --extra-index-url https://wheels.home-assistant.io/musllinux-index/ homeassistant\nmkdir -p /var/lib/homeassistant",
+    "install": "apk add --no-cache python3 uv ffmpeg libjpeg-turbo libstdc++ tzdata ca-certificates\n# proot fakes hard links, which uv's cache linking can't cope with; copy instead.\nexport UV_LINK_MODE=copy\n# No wheel cache: Home Assistant is large, and a cache left by a failed attempt only makes the\n# next one run out of space sooner.\nrm -rf /opt/homeassistant /root/.cache/uv\nuv venv --python /usr/bin/python3 /opt/homeassistant\nuv pip install --no-cache --python /opt/homeassistant/bin/python --index-strategy unsafe-best-match --extra-index-url https://wheels.home-assistant.io/musllinux-index/ homeassistant\nrm -rf /root/.cache/uv\nmkdir -p /var/lib/homeassistant",
     "uninstall": "rm -rf /opt/homeassistant",
     "data": [
       "/var/lib/homeassistant"
@@ -381,6 +381,29 @@
       "kind": "pypi",
       "package": "homeassistant",
       "venv": "/opt/homeassistant"
+    }
+  },
+  {
+    "id": "mja",
+    "name": "MJA AI Server",
+    "description": "MrJeffAgency's free AI proxy for coding agents, with an OpenAI-compatible API on port 8082. The admin page accepts local connections only: open it on this phone at http://127.0.0.1:8082, or reach it through an SSH tunnel from another device.",
+    "port": 8082,
+    "size": "≈ 250 MB",
+    "install": "apk add --no-cache python3 git\n# MrJeffAgency pins exactly Python 3.14.10 in its metadata, but Alpine ships 3.14.11. The package\n# runs on 3.14.11, so tell pip to ignore that strict pin instead of building a second Python.\nrm -rf /opt/mja\npython3 -m venv /opt/mja\n/opt/mja/bin/python -m pip install --no-cache-dir --ignore-requires-python \"git+https://github.com/MrJeffAgency/free-Ai-code@01d8a9ad2a4f05a2847292effa8cd1578eb10f67\"\nmkdir -p /root/.mja",
+    "uninstall": "rm -rf /opt/mja",
+    "data": [
+      "/root/.mja"
+    ],
+    "run": [
+      "/opt/mja/bin/mja-server"
+    ],
+    "env": {
+      "HOST": "0.0.0.0",
+      "PORT": "8082",
+      "MJA_OPEN_BROWSER": "false"
+    },
+    "update": {
+      "kind": "manual"
     }
   },
   {

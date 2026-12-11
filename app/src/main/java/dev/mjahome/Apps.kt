@@ -79,6 +79,9 @@ class AppDef(
     /** Supervisor names of this app's processes. */
     val serviceNames get() = if (services.isEmpty()) listOf(id) else services.map { "$id-${it.name}" }
 
+    /** [size] in bytes, when the catalog label carries a number. */
+    val sizeBytes get() = AppsCore.sizeBytes(size)
+
     /** Settings key and folder name for this app's data location. */
     val storageKey get() = storageShared ?: id
     val storageFolder get() = storageShared ?: name

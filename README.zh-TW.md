@@ -98,6 +98,7 @@ ssh -p 8022 <phone-ip> torrent list        # 查看進度
 | Radarr／Sonarr | 搜尋、下載並整理電影／電視節目 | 7878／8989 |
 | Jellyseerr（Seerr） | 提出電影和節目請求，並傳送給 Radarr／Sonarr | 5055 |
 | Home Assistant | 網路與雲端整合 | 8123 |
+| MJA AI Server | MrJeffAgency 的免費 AI 代理，供程式設計代理使用，提供 OpenAI 相容 API | 8082 |
 | IPCam | 即時相機、照片、動態影像、麥克風與語音公告 | 8800 |
 | 本機 AI | llama.cpp、聊天、例行工作及 OpenAI 相容 `/v1` API | 8090 |
 | AdGuard Home | DNS 過濾、封鎖清單與查詢記錄 | 網頁介面 3000，DNS 1053 |
@@ -131,6 +132,7 @@ ssh -p 8022 <phone-ip> torrent list        # 查看進度
 | Jellyfin | 200–450 MB | 軟體轉碼可能使用所有核心 |
 | Immich | 0.8–1.5 GB | 上傳後建立縮圖和轉影片會使用多個核心；臉部與物件辨識關閉 |
 | Home Assistant | 300–500 MB | 依整合項目而異 |
+| MJA AI Server | 90–200 MB | 閒置時約 90 MB；程式設計代理透過 OpenAI 相容 API 串流回答時會升高 |
 | Minecraft（Paper） | 最多 1 GB Java Heap，另加 Java 用量 | 產生世界時 CPU 用量較高 |
 
 MjaHome 本身約使用 75 MB。一般來說，3 GB RAM 的手機可舒適執行檔案伺服器、Jellyfin、qBittorrent 和幾項小型服務；整套媒體自動化建議 4 GB；Immich 或本機 AI 建議 6 GB 以上。Android 記憶體不足時會關閉背景應用程式，請預留空間。
@@ -272,7 +274,7 @@ Immich 可備份相片和影片，機器學習功能（人臉與智慧搜尋）�
 
 ## 需求與限制
 
-- Android 9 以上；建議使用 64 位元手機。除了媒體以外，請預留應用程式空間：Jellyfin 約 420 MB（建議至少剩餘 2 GB）、Immich 約 1.6 GB、Home Assistant 約 900 MB。大小會隨上游套件更新而異。
+- Android 9 以上；建議使用 64 位元手機。除了媒體以外，請預留應用程式空間：Jellyfin 約 420 MB（建議至少剩餘 2 GB）、Immich 約 1.6 GB、Home Assistant 約 900 MB。大小會隨上游套件更新而異。MjaHome 會在開始安裝前檢查可用空間，並告知還缺多少，而不是安裝到一半才失敗。
 - Linux 應用程式使用 proot。安裝套件和資料庫等系統呼叫密集工作會有額外負擔，無法取代完整的 Linux 硬體存取。
 - 控制台 CPU 數值是 MjaHome 程序的負載。溫度數值包含電池溫度和溫控狀態，部分手機也會提供 CPU 溫度。
 - 省電模式可能停止伺服器。請依設定指引操作、在高負載時留意溫度並使用健康電池。MjaHome 不使用 root，無法增加充電上限控制。

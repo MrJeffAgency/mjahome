@@ -5,6 +5,8 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+- Added the **MJA AI Server** module, which installs MrJeffAgency's free AI proxy ([free-Ai-code](https://github.com/MrJeffAgency/free-Ai-code)) and serves its OpenAI-compatible API on port 8082 for coding agents and other apps. Its admin page accepts local connections only, so open it on this phone at `http://127.0.0.1:8082` or through an SSH tunnel. The catalog pins a commit, because upstream has no PyPI package or releases.
+- Refuse a module install before it starts when the phone lacks the space, naming how much is needed instead of failing part-way with "No space left on device". Home Assistant also no longer keeps a uv wheel cache, so a failed attempt doesn't make the next one run out of space sooner.
 - Renamed the app to **MjaHome** with the Android package `dev.mjahome` (previously `dev.homedroid`). Because the package changed, this installs as a new app; uninstall the old build after moving anything you need.
 - Tailscale: per-app Serve and Funnel routes now persist across restarts and updates. Routes added by hand with `tailscale serve` are replaced on each apply, so set them in the Tailscale settings instead.
 - Bookmark a single dashboard menu: hold (or right-click) a menu item and choose **Copy direct link**, then open `http://<phone>:8800/ai`, `/files`, `/deploys` and so on. A direct link shows just that page, with **Open dashboard** back to the full dashboard, and asks for the dashboard password as usual.

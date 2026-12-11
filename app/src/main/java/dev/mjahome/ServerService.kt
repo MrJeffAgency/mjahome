@@ -535,6 +535,18 @@ class ServerService : Service() {
         if (app.arches.isNotEmpty() && arch !in app.arches) {
             throw java.io.IOException("${app.name} isn't available for this phone's CPU ($arch)")
         }
+        // Check before the first download: a full phone otherwise fails minutes later, deep inside
+        // an installer, with a bare "No space left on device". Updates skip this because their
+        // scripts replace the existing install, freeing that room first; a fresh install of a
+        // Python app does the same with a venv left behind by an earlier failed attempt.
+        if (!apps.isInstalled(app)) {
+            val needed = app.sizeBytes?.let(AppsCore::neededFreeBytes)
+            val venv = app.update.venv?.let { File(alpine.root, it.trimStart('/')) }
+            val free = paths.root.usableSpace + (venv?.let(AppsCore::directoryBytes) ?: 0L)
+            if (needed != null && free < needed) {
+                throw java.io.IOException(AppsCore.notEnoughSpace(app.name, needed, free))
+            }
+        }
         alpine.ensure(Jobs::line)
         for ((key, ref) in app.images) {
             val dir = apps.imageDir(app, key)

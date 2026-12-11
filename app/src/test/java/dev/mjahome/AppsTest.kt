@@ -8,7 +8,7 @@ class AppsTest {
     @Test fun parsesRealCatalogWithValidUpdateSpecs() {
         val file = listOf(File("src/main/assets/apps.json"), File("app/src/main/assets/apps.json")).first(File::isFile)
         val catalog = Apps.parse(file.readText())
-        assertEquals(20, catalog.size)
+        assertEquals(21, catalog.size)
 
         val byId = catalog.associateBy { it.id }
         assertEquals("apk", byId.getValue("jellyfin").update.kind)
@@ -108,6 +108,17 @@ class AppsTest {
         assertEquals("pypi", ha.kind)
         assertEquals("homeassistant", ha.packageName)
         assertEquals("/opt/homeassistant", ha.venv)
+
+        val mja = byId.getValue("mja")
+        assertEquals(8082, mja.port)
+        assertEquals("manual", mja.update.kind)
+        assertEquals(listOf("/root/.mja"), mja.data)
+        assertEquals(listOf("/opt/mja/bin/mja-server"), mja.run)
+        assertEquals("0.0.0.0", mja.env["HOST"])
+        assertEquals("8082", mja.env["PORT"])
+        assertEquals("false", mja.env["MJA_OPEN_BROWSER"])
+        assertTrue(mja.install.contains("--ignore-requires-python"))
+        assertTrue(mja.install.contains("free-Ai-code@01d8a9ad2a4f05a2847292effa8cd1578eb10f67"))
 
         val vw = byId.getValue("vaultwarden")
         assertEquals(8000, vw.port)

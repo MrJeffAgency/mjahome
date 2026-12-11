@@ -9,6 +9,7 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 - Added the **MJA AI Server** module, which installs MrJeffAgency's free AI proxy ([free-Ai-code](https://github.com/MrJeffAgency/free-Ai-code)) and serves its OpenAI-compatible API on port 8082 for coding agents and other apps. Its admin page accepts local connections only, so open it on this phone at `http://127.0.0.1:8082/admin` or through an SSH tunnel. The catalog pins a commit, because upstream has no PyPI package or releases.
 - Refuse a module install before it starts when the phone lacks the space, naming how much is needed instead of failing part-way with "No space left on device". Home Assistant also no longer keeps a uv wheel cache, so a failed attempt doesn't make the next one run out of space sooner.
+- Update the bundled Caddy to v2.11.9 and patch the Go libraries inside Caddy, cloudflared, Tailscale and the bundled SSH server for the December 2026 Go advisories, including go-jose and `golang.org/x/net`.
 
 See the [1.2.0 release notes](docs/releases/v1.2.0.md).
 

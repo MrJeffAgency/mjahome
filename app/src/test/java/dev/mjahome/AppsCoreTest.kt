@@ -24,7 +24,8 @@ class AppsCoreTest {
         assertEquals(1024L, AppsCore.sizeBytes("1 kb"))
     }
 
-    @Test fun ignoresLabelsWithoutASize() {        assertNull(AppsCore.sizeBytes(null))
+    @Test fun ignoresLabelsWithoutASize() {
+        assertNull(AppsCore.sizeBytes(null))
         assertNull(AppsCore.sizeBytes(""))
         assertNull(AppsCore.sizeBytes("Small"))
         assertNull(AppsCore.sizeBytes("900"))
@@ -71,6 +72,7 @@ class AppsCoreTest {
         val venv = tmp.newFolder("venv")
         File(venv, "lib/python3.14").mkdirs()
         File(venv, "lib/python3.14/module.py").writeBytes(ByteArray(4096))
+        File(venv, "bin").mkdirs()
         File(venv, "bin/hass").writeBytes(ByteArray(1024))
         assertEquals(5120L, AppsCore.directoryBytes(venv))
     }

@@ -5,10 +5,10 @@
 [![版本](https://img.shields.io/github/v/release/MrJeffAgency/mjahome?include_prereleases&label=release&color=2ea043)](https://github.com/MrJeffAgency/mjahome/releases)
 [![建置](https://img.shields.io/github/actions/workflow/status/MrJeffAgency/mjahome/build.yml?branch=main)](https://github.com/MrJeffAgency/mjahome/actions/workflows/build.yml)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3ddc84)](LICENSE)
-![Android 9+](https://img.shields.io/badge/Android-9%2B-3ddc84)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3ddc84)
 ![免 root](https://img.shields.io/badge/root-not%20needed-00e5ff)
 
-**[官方網站](https://mjahome-site.vercel.app/) · [影片指南](https://mjahome-site.vercel.app/guides/) · [下載 1.0.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.0.0) · [桌面伴侶程式](#mjahome-desktop) · [回報問題](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
+**[官方網站](https://mjahome-site.vercel.app/) · [影片指南](https://mjahome-site.vercel.app/guides/) · [下載 1.2.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.2.0) · [桌面伴侶程式](#mjahome-desktop) · [回報問題](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
 
 抽屜裡那支舊手機仍有處理器、相機、Wi-Fi 和儲存空間，不必只用來充電。**MjaHome 能把舊 Android 手機變成自架家用伺服器**：可執行 Jellyfin、USB 隨身碟與 microSD 卡的 NAS、相片備份、網站、區域 AI 和智慧家庭服務。安裝一個 APK、啟動伺服器，再從瀏覽器開啟控制台。**不需要 root 或 Termux。**
 
@@ -22,6 +22,10 @@
 
 ## 最新消息
 
+**1.2.0** 新增 MJA AI Server 模組，這是供程式設計代理使用的免費 AI 代理服務，於 8082 埠提供 OpenAI 相容 API。模組安裝現在會先檢查手機可用空間並說明還缺多少，Home Assistant 也不再留下 wheel 快取。詳見[發行說明](docs/releases/v1.2.0.md)。
+
+**1.1.0** 新增 n8n 與 Audiobookshelf 模組、Battery guard（實驗性：以智慧插座限制充電上下限）、Android 8 支援及繁體中文。Java 21 與 25 現在可在較新 Paper 版本無法啟動的手機上運作；更新模組只會重新啟動該模組並保持安裝狀態，日誌也能在應用程式更新後保留。詳見[發行說明](docs/releases/v1.1.0.md)。
+
 **1.0.0** 是第一個正式穩定版。Minecraft（Paper）支援選擇 Paper 版本、自動安裝相符的 Java 執行環境，以及一鍵接受 EULA。此版本也修正部分 ARM64 核心上的 Immich Valkey 重新啟動問題，以及 Syncthing 網頁介面無法載入的問題。詳細內容請見[發行說明](docs/releases/v1.0.0.md)。
 
 **0.9.8.2 beta** 新增 Android 9 支援、filex、Minecraft（Paper）及 Direct Share 批次傳輸；Safari 可透過可信任的 HTTPS 接收大型檔案。此版本也修正 Jellyfin 藝術作品相依性、Arr 應用程式首次登入，以及 Windows 10 伴侶程式啟動問題。詳見[發行說明](docs/releases/v0.9.8.2-beta.md)。
@@ -30,22 +34,22 @@
 
 ## 下載
 
-目前版本為 **1.0.0**，需求為 Android 9 以上。大多數較新的手機請選 ARM64；Immich 和本機 llama.cpp 需要 64 位元。各 ABI APK 約 50–60 MB，通用版較大。伺服器應用程式與 AI 模型會另外下載。
+目前版本為 **1.2.0**，需求為 Android 8.0 以上。大多數較新的手機請選 ARM64；Immich 和本機 llama.cpp 需要 64 位元。各 ABI APK 約 50–60 MB，通用版較大。伺服器應用程式與 AI 模型會另外下載。
 
 | 手機 | APK |
 |---|---|
-| 大多數 64 位元 ARM 手機 | [mjahome-1.0.0-arm64-v8a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-1.0.0-arm64-v8a.apk) |
-| 舊款 32 位元 ARM 手機 | [mjahome-1.0.0-armeabi-v7a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-1.0.0-armeabi-v7a.apk) |
-| x86_64 模擬器／相容 Chromebook | [mjahome-1.0.0-x86_64.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-1.0.0-x86_64.apk) |
-| 不確定要選哪個；檔案較大 | [mjahome-1.0.0-universal.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-1.0.0-universal.apk) |
+| 大多數 64 位元 ARM 手機 | [mjahome-1.2.0-arm64-v8a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-arm64-v8a.apk) |
+| 舊款 32 位元 ARM 手機 | [mjahome-1.2.0-armeabi-v7a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-armeabi-v7a.apk) |
+| x86_64 模擬器／相容 Chromebook | [mjahome-1.2.0-x86_64.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-x86_64.apk) |
+| 不確定要選哪個；檔案較大 | [mjahome-1.2.0-universal.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-universal.apk) |
 
 在手機上開啟 APK，允許瀏覽器或檔案管理員安裝應用程式；也可使用：
 
 ```sh
-adb install mjahome-1.0.0-arm64-v8a.apk
+adb install mjahome-1.2.0-arm64-v8a.apk
 ```
 
-請依 [SHA256SUMS](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/SHA256SUMS) 驗證下載檔案。相同簽章的正式版本可直接覆蓋舊版，並保留已安裝的應用程式與資料。
+請依 [SHA256SUMS](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/SHA256SUMS) 驗證下載檔案。相同簽章的正式版本可直接覆蓋舊版，並保留已安裝的應用程式與資料。
 
 **更新 MjaHome：** 控制台 → 設定 → 應用程式更新。Android 可能會要求你在手機上確認。**更新已安裝的伺服器應用程式：** 在「應用程式」或「模組」中使用該應用程式的「更新」按鈕。
 
@@ -53,12 +57,12 @@ adb install mjahome-1.0.0-arm64-v8a.apk
 
 桌面伴侶程式是約 1 MB 的 Rust 執行檔（Linux），不需要額外語言執行環境。解壓縮後執行 `mjahome-desktop`（Windows 使用 `mjahome-desktop.exe`）。不帶參數執行時，會在 `http://127.0.0.1:8891` 開啟本機控制頁面。
 
-| 電腦 | 1.0.0 下載 |
+| 電腦 | 1.2.0 下載 |
 |---|---|
-| Linux x86_64 | [mjahome-desktop-v1.0.0-linux-x86_64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-desktop-v1.0.0-linux-x86_64.tar.gz) |
-| Linux ARM64 | [mjahome-desktop-v1.0.0-linux-aarch64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-desktop-v1.0.0-linux-aarch64.tar.gz) |
-| Windows x86_64 | [mjahome-desktop-v1.0.0-windows-x86_64.zip](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-desktop-v1.0.0-windows-x86_64.zip) |
-| macOS Intel 與 Apple Silicon | [mjahome-desktop-v1.0.0-macos-universal.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.0.0/mjahome-desktop-v1.0.0-macos-universal.tar.gz) |
+| Linux x86_64 | [mjahome-desktop-v1.2.0-linux-x86_64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-linux-x86_64.tar.gz) |
+| Linux ARM64 | [mjahome-desktop-v1.2.0-linux-aarch64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-linux-aarch64.tar.gz) |
+| Windows x86_64 | [mjahome-desktop-v1.2.0-windows-x86_64.zip](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-windows-x86_64.zip) |
+| macOS Intel 與 Apple Silicon | [mjahome-desktop-v1.2.0-macos-universal.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-macos-universal.tar.gz) |
 
 [所有版本](https://github.com/MrJeffAgency/mjahome/releases) · [桌面版設定與權限](desktop/README.md) · [桌面版通訊協定](docs/desktop-protocol.md)
 
@@ -274,7 +278,7 @@ Immich 可備份相片和影片，機器學習功能（人臉與智慧搜尋）�
 
 ## 需求與限制
 
-- Android 9 以上；建議使用 64 位元手機。除了媒體以外，請預留應用程式空間：Jellyfin 約 420 MB（建議至少剩餘 2 GB）、Immich 約 1.6 GB、Home Assistant 約 900 MB。大小會隨上游套件更新而異。MjaHome 會在開始安裝前檢查可用空間，並告知還缺多少，而不是安裝到一半才失敗。
+- Android 8.0 以上；建議使用 64 位元手機。除了媒體以外，請預留應用程式空間：Jellyfin 約 420 MB（建議至少剩餘 2 GB）、Immich 約 1.6 GB、Home Assistant 約 900 MB。大小會隨上游套件更新而異。MjaHome 會在開始安裝前檢查可用空間，並告知還缺多少，而不是安裝到一半才失敗。
 - Linux 應用程式使用 proot。安裝套件和資料庫等系統呼叫密集工作會有額外負擔，無法取代完整的 Linux 硬體存取。
 - 控制台 CPU 數值是 MjaHome 程序的負載。溫度數值包含電池溫度和溫控狀態，部分手機也會提供 CPU 溫度。
 - 省電模式可能停止伺服器。請依設定指引操作、在高負載時留意溫度並使用健康電池。MjaHome 不使用 root，無法增加充電上限控制。
@@ -311,7 +315,7 @@ native/build-all.sh
 adb install app/build/outputs/apk/release/app-arm64-v8a-release.apk
 ```
 
-Windows 可使用 `tools/dev.ps1` 選擇已安裝的專案工具。原生建置腳本接受 ABI 參數，例如 `native/build-ffmpeg.sh arm64-v8a`。若要使用自己的簽署金鑰，請將 `keystore.properties.example` 複製為 `keystore.properties`；否則本機建置會使用 Debug 金鑰，無法更新官方簽署版本。CI 推送 `v1.0.0` 等標籤後會發布簽署 APK 與執行環境封存檔；Desktop 工作流程會發布伴侶程式封存檔。
+Windows 可使用 `tools/dev.ps1` 選擇已安裝的專案工具。原生建置腳本接受 ABI 參數，例如 `native/build-ffmpeg.sh arm64-v8a`。若要使用自己的簽署金鑰，請將 `keystore.properties.example` 複製為 `keystore.properties`；否則本機建置會使用 Debug 金鑰，無法更新官方簽署版本。CI 推送 `v1.2.0` 等標籤後會發布簽署 APK 與執行環境封存檔；Desktop 工作流程會發布伴侶程式封存檔。
 
 **發行流程：** 下載連結不得指向尚不存在的檔案，因此文件會等發行內容齊全後才切換至新版本。
 

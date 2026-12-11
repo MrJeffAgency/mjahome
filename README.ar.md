@@ -1,4 +1,4 @@
-> **إشعار الترجمة:** هذه الترجمة العربية تخص MjaHome `v1.1.0`، وأُعدّت في 8 ديسمبر 2026. قد يتلقى README الإنجليزي تحديثات لاحقة؛ راجع [النسخة الإنجليزية](README.md) لأحدث المعلومات.
+> **إشعار الترجمة:** هذه الترجمة العربية تخص MjaHome `v1.2.0`، وأُعدّت في 11 ديسمبر 2026. قد يتلقى README الإنجليزي تحديثات لاحقة؛ راجع [النسخة الإنجليزية](README.md) لأحدث المعلومات.
 
 <p align="center">
   <picture>
@@ -17,7 +17,7 @@
 
 **[العربية](README.ar.md) | [English](README.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
-**[الموقع الإلكتروني](https://mjahome-site.vercel.app/)** **·** **[شروحات الفيديو](https://mjahome-site.vercel.app/guides/)** **·** **[تنزيل 1.1.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.1.0)** **·** **[التطبيق المرافق للحاسوب](#mjahome-desktop)** **·** **[إرسال ملاحظات](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
+**[الموقع الإلكتروني](https://mjahome-site.vercel.app/)** **·** **[شروحات الفيديو](https://mjahome-site.vercel.app/guides/)** **·** **[تنزيل 1.2.0](https://github.com/MrJeffAgency/mjahome/releases/tag/v1.2.0)** **·** **[التطبيق المرافق للحاسوب](#mjahome-desktop)** **·** **[إرسال ملاحظات](https://github.com/MrJeffAgency/mjahome/issues/new/choose)**
 
 ما زال الهاتف الموجود في درجك يحتوي على معالج وكاميرا وWi-Fi ومساحة تخزين. ويمكنه أن يفعل أكثر من مجرد الاحتفاظ بشحنة ضعيفة. **يحوّل MjaHome هاتف أندرويد قديمًا إلى خادم منزلي تستضيفه بنفسك**:
 Jellyfin، ووحدة تخزين شبكية NAS لأقراص USB وبطاقات microSD، ونسخ احتياطي للصور، وتطبيقات ويب، وذكاء اصطناعي محلي، وأتمتة منزلية. ثبّت ملف APK واحدًا، وشغّل الخادم، وافتح لوحة الويب. **من دون صلاحيات الجذر أو Termux.**
@@ -34,9 +34,11 @@ Jellyfin، ووحدة تخزين شبكية NAS لأقراص USB وبطاقات 
 
 <img src="docs/screenshots/dashboard-overview-dark.png" width="1000" alt="لوحة ويب MjaHome 0.9.6: خادم منزلي على هاتف أندرويد قديم، وسمة Forest، وحالة الخادم ومؤشراته المباشرة">
 
-*لقطات شاشة الهاتف مأخوذة من محاكي، بينما لقطات لوحة التحكم مأخوذة من الواجهة الفعلية باستخدام بيانات API تجريبية، وليست نتائج اختبارات أداء على أجهزة حقيقية. آخر تحديث: 8 ديسمبر 2026.*
+*لقطات شاشة الهاتف مأخوذة من محاكي، بينما لقطات لوحة التحكم مأخوذة من الواجهة الفعلية باستخدام بيانات API تجريبية، وليست نتائج اختبارات أداء على أجهزة حقيقية. آخر تحديث: 11 ديسمبر 2026.*
 
 ## الجديد
+
+يضيف الإصدار **1.2.0** وحدة MJA AI Server، وهي وكيل ذكاء اصطناعي مجاني لوكلاء البرمجة مع واجهة API متوافقة مع OpenAI على المنفذ 8082. وتتحقق عمليات تثبيت الوحدات الآن من المساحة الحرة على الهاتف قبل أن تبدأ وتذكر النقص، ولم يعد Home Assistant يترك ذاكرة تخزين مؤقتة لـ wheel. راجع [ملاحظات الإصدار](docs/releases/v1.2.0.md).
 
 يضيف الإصدار **1.1.0** وحدتي n8n وAudiobookshelf، وميزة Battery guard (حدود شحن باستخدام قابس ذكي، وهي تجريبية)، ودعم أندرويد 8 واللغة الصينية التقليدية. ويعمل Java 21 و25 الآن على الهواتف التي تعذّر فيها بدء إصدارات Paper الأحدث، كما أن تحديث الوحدة يعيد تشغيلها وحدها ويبقيها مثبتة، وتظل السجلات محفوظة بعد تحديث التطبيق. راجع [ملاحظات الإصدار](docs/releases/v1.1.0.md).
 
@@ -59,22 +61,22 @@ Jellyfin، ووحدة تخزين شبكية NAS لأقراص USB وبطاقات 
 
 ## التنزيل
 
-إصدار MjaHome هو **1.1.0**. يلزم أندرويد 8.0 أو أحدث. استخدم ARM64 لمعظم الهواتف الحديثة؛ إذ يحتاج Immich وllama.cpp المحلي إلى 64 بت. يتراوح حجم ملفات APK الخاصة بكل ABI بين 50 و60 MB تقريبًا، أما APK الشامل فأكبر. تُنزّل التطبيقات ونماذج الذكاء الاصطناعي على نحو منفصل.
+إصدار MjaHome هو **1.2.0**. يلزم أندرويد 8.0 أو أحدث. استخدم ARM64 لمعظم الهواتف الحديثة؛ إذ يحتاج Immich وllama.cpp المحلي إلى 64 بت. يتراوح حجم ملفات APK الخاصة بكل ABI بين 50 و60 MB تقريبًا، أما APK الشامل فأكبر. تُنزّل التطبيقات ونماذج الذكاء الاصطناعي على نحو منفصل.
 
 | الهاتف                                       | APK                                                                                                                                 |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| معظم الهواتف، ARM ‏64 بت                     | [mjahome-1.1.0-arm64-v8a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-1.1.0-arm64-v8a.apk)     |
-| هواتف ARM أقدم ذات 32 بت                     | [mjahome-1.1.0-armeabi-v7a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-1.1.0-armeabi-v7a.apk) |
-| محاكيات x86\_64 / أجهزة Chromebook المتوافقة | [mjahome-1.1.0-x86\_64.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-1.1.0-x86_64.apk)          |
-| غير متأكد؛ تنزيل أكبر                        | [mjahome-1.1.0-universal.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-1.1.0-universal.apk)     |
+| معظم الهواتف، ARM ‏64 بت                     | [mjahome-1.2.0-arm64-v8a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-arm64-v8a.apk)     |
+| هواتف ARM أقدم ذات 32 بت                     | [mjahome-1.2.0-armeabi-v7a.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-armeabi-v7a.apk) |
+| محاكيات x86\_64 / أجهزة Chromebook المتوافقة | [mjahome-1.2.0-x86\_64.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-x86_64.apk)          |
+| غير متأكد؛ تنزيل أكبر                        | [mjahome-1.2.0-universal.apk](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-1.2.0-universal.apk)     |
 
 افتح ملف APK على الهاتف واسمح بالتثبيت من المتصفح أو مدير الملفات، أو نفّذ:
 
 ```sh
-adb install mjahome-1.1.0-arm64-v8a.apk
+adb install mjahome-1.2.0-arm64-v8a.apk
 ```
 
-تحقق من ملفات APK المنزّلة باستخدام [SHA256SUMS](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/SHA256SUMS).
+تحقق من ملفات APK المنزّلة باستخدام [SHA256SUMS](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/SHA256SUMS).
 يمكن تثبيت الإصدارات الموقعة فوق الإصدارات السابقة الموقعة مع الاحتفاظ بتطبيقاتك وبياناتك.
 **تحديث MjaHome:** لوحة التحكم ← Settings ← App updates. قد يطلب أندرويد تأكيدًا على الهاتف. **تحديث تطبيقات الخادم المثبتة:** استخدم زر Update الخاص بها في Apps أو Modules.
 
@@ -85,10 +87,10 @@ adb install mjahome-1.1.0-arm64-v8a.apk
 
 | الحاسوب                     | تنزيل الإصدار 0.9.6 أو الأحدث                                                                                                                                       |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux x86\_64               | [mjahome-desktop-v1.1.0-linux-x86\_64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-desktop-v1.1.0-linux-x86_64.tar.gz)      |
-| Linux ARM64                 | [mjahome-desktop-v1.1.0-linux-aarch64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-desktop-v1.1.0-linux-aarch64.tar.gz)     |
-| Windows x86\_64             | [mjahome-desktop-v1.1.0-windows-x86\_64.zip](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-desktop-v1.1.0-windows-x86_64.zip)        |
-| macOS Intel + Apple Silicon | [mjahome-desktop-v1.1.0-macos-universal.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.1.0/mjahome-desktop-v1.1.0-macos-universal.tar.gz) |
+| Linux x86\_64               | [mjahome-desktop-v1.2.0-linux-x86\_64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-linux-x86_64.tar.gz)      |
+| Linux ARM64                 | [mjahome-desktop-v1.2.0-linux-aarch64.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-linux-aarch64.tar.gz)     |
+| Windows x86\_64             | [mjahome-desktop-v1.2.0-windows-x86\_64.zip](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-windows-x86_64.zip)        |
+| macOS Intel + Apple Silicon | [mjahome-desktop-v1.2.0-macos-universal.tar.gz](https://github.com/MrJeffAgency/mjahome/releases/download/v1.2.0/mjahome-desktop-v1.2.0-macos-universal.tar.gz) |
 
 [كل الإصدارات](https://github.com/MrJeffAgency/mjahome/releases) ·
 [إعداد Desktop والأذونات](desktop/README.md) ·
@@ -450,7 +452,7 @@ native/build-all.sh
 adb install app/build/outputs/apk/release/app-arm64-v8a-release.apk
 ```
 
-في Windows، تختار `tools/dev.ps1` الأدوات المثبتة محليًا للمشروع. تقبل نصوص البناء الأصلية وسائط ABI، مثل `native/build-ffmpeg.sh arm64-v8a`. للتوقيع بمفتاحك، انسخ `keystore.properties.example` إلى `keystore.properties`؛ وإلا تستخدم عمليات البناء المحلية مفتاح debug ولا تستطيع تحديث إصدار رسمي موقّع. تنشر وسوم CI مثل `v1.1.0` ملفات APK وأرشيفات بيئة التشغيل الموقعة؛ وينشر مسار عمل Desktop الأرشيفات المرافقة.
+في Windows، تختار `tools/dev.ps1` الأدوات المثبتة محليًا للمشروع. تقبل نصوص البناء الأصلية وسائط ABI، مثل `native/build-ffmpeg.sh arm64-v8a`. للتوقيع بمفتاحك، انسخ `keystore.properties.example` إلى `keystore.properties`؛ وإلا تستخدم عمليات البناء المحلية مفتاح debug ولا تستطيع تحديث إصدار رسمي موقّع. تنشر وسوم CI مثل `v1.2.0` ملفات APK وأرشيفات بيئة التشغيل الموقعة؛ وينشر مسار عمل Desktop الأرشيفات المرافقة.
 
 **إصدار نسخة جديدة:** يجب ألا تشير روابط التنزيل مطلقًا إلى ملفات غير موجودة بعد، لذا لا تنتقل الوثائق إلى إصدار جديد إلا بعد اكتماله (أربعة ملفات APK و`SHA256SUMS` وأرشيفات Desktop الأربعة).
 

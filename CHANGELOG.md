@@ -5,6 +5,12 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.2.1
+
+- Add an Android TV launcher entry and a 320×180 TV banner, so the app appears on a television's home screen. The build declares a touchscreen optional, and the same APK still installs on phones. Android 8.0 or newer is still required.
+
+See the [1.2.1 release notes](docs/releases/v1.2.1.md).
+
 ## 1.2.0
 
 - Added the **MJA AI Server** module, which installs MrJeffAgency's free AI proxy ([free-Ai-code](https://github.com/MrJeffAgency/free-Ai-code)) and serves its OpenAI-compatible API on port 8082 for coding agents and other apps. Its admin page accepts local connections only, so open it on this phone at `http://127.0.0.1:8082/admin` or through an SSH tunnel. The catalog pins a commit, because upstream has no PyPI package or releases.

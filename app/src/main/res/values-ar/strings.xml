@@ -77,6 +77,8 @@
     <string name="home_control_panel_body">كل الإعدادات والوحدات</string>
     <string name="home_files">الملفات</string>
     <string name="home_files_body">تصفّح ورفع</string>
+    <string name="home_movies">الأفلام والمسلسلات</string>
+    <string name="home_movies_body">أفلامك ومسلسلاتك</string>
     <string name="home_ai">الذكاء الاصطناعي والمهام المجدولة</string>
     <string name="home_ai_body">النماذج والمحادثة والملخّصات</string>
     <string name="home_deploys">عمليات النشر</string>

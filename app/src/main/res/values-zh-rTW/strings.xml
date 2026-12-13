@@ -77,6 +77,8 @@
     <string name="home_control_panel_body">所有設定與模組</string>
     <string name="home_files">檔案</string>
     <string name="home_files_body">瀏覽與上傳</string>
+    <string name="home_movies">電影與電視</string>
+    <string name="home_movies_body">你的電影和劇集</string>
     <string name="home_ai">AI 與例行工作</string>
     <string name="home_ai_body">模型、聊天與摘要</string>
     <string name="home_deploys">部署</string>

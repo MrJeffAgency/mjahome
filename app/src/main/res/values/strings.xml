@@ -77,6 +77,8 @@
     <string name="home_control_panel_body">Every setting and module</string>
     <string name="home_files">Files</string>
     <string name="home_files_body">Browse and upload</string>
+    <string name="home_movies">Movies &amp; TV</string>
+    <string name="home_movies_body">Your films and shows</string>
     <string name="home_ai">AI &amp; routines</string>
     <string name="home_ai_body">Models, chat, briefs</string>
     <string name="home_deploys">Deployments</string>

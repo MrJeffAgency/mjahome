@@ -5,6 +5,12 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.3.1
+
+- Add a **Movies & TV** tile to the app's home screen, next to Files, so the library added in 1.3.0 is reachable from the app itself (and on a TV) without hunting through the dashboard sidebar.
+
+See the [1.3.1 release notes](docs/releases/v1.3.1.md).
+
 ## 1.3.0
 
 - Add a **Movies & TV** page (`/movies`) to the dashboard: scan up to 20 folders on the phone (up to 5,000 video files, episodes grouped into shows), or paste your own `Title | https://…` / M3U stream list. With a free TMDB API key — kept on the phone, never in the browser — titles are matched against TMDB and posters cached on the phone; nothing is scraped. Play in the page or hand a signed, 6-hour link to an external player such as VLC in the app, and playback position and watched state are remembered. The page's own copy is in English, Português (Brasil), Italiano, Deutsch and العربية.

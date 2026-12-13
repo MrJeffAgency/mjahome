@@ -173,6 +173,25 @@ test('the signed link is handed to VLC in the app and opened as a tab in a brows
   assert.deepEqual(tabs, [['http://phone.local:8800/api/library/stream/m1?e=9&s=abc', '_blank', 'noopener']]);
 });
 
+test('the player is near full-screen on a TV and its Fullscreen button fills the screen', () => {
+  assert.match(html, /#libPlayer \{ width: min\(98vw, 1700px\);/);
+  assert.match(html, /data-act="libFullscreen"/);
+  const method = slice('  libFullscreen() {', '\n  libFilter(b) {').replace(/,\s*$/, '');
+  const calls = [];
+  const context = {
+    $: selector => selector === '#libVideo'
+      ? {requestFullscreen() { calls.push('video'); return Promise.resolve(); }}
+      : {requestFullscreen() { calls.push('dialog'); }},
+  };
+  vm.runInContext(`const ACT = {${method}};\nthis.go = ACT.libFullscreen;`, vm.createContext(context));
+  context.go();
+  assert.deepEqual(calls, ['video'], 'the video itself goes fullscreen first');
+  // A browser with no video fullscreen falls back to the whole player dialog.
+  context.$ = selector => selector === '#libVideo' ? {} : {requestFullscreen() { calls.push('dialog'); }};
+  context.go();
+  assert.deepEqual(calls, ['video', 'dialog']);
+});
+
 // ---- The mock phone -------------------------------------------------------------------------
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));

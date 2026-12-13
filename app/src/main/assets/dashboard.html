@@ -637,7 +637,8 @@ h1, .stat .v, .brand { font-weight: var(--hw); }
 .lib-ep b { display: block; font-size: var(--text-sm); font-weight: 600; }
 .lib-ep .hint { display: block; font-size: var(--text-xs); }
 .lib-ep-pct { flex: none; font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
-#libVideo { display: block; width: 100%; max-height: 72vh; background: #000; border-radius: var(--r-sm); }
+#libPlayer { width: min(98vw, 1700px); max-height: calc(100dvh - 16px); }
+#libVideo { display: block; width: 100%; max-height: calc(100dvh - 150px); background: #000; border-radius: var(--r-sm); }
 #libPlayer .dlg-body { gap: 8px; }
 .lib-details { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
 .lib-details .lib-details-poster { width: 150px; max-width: 38%; border-radius: var(--r); overflow: hidden; background: var(--surface-2); flex: none; }
@@ -1146,6 +1147,7 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></symbol>
   <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
   <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4.6 14.6l9-9a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12 18.8a4 4 0 0 1-5.6 0l-1.8-1.8a1.7 1.7 0 0 1 0-2.4z"/><path d="M9 10l5 5"/></symbol>
   <symbol id="i-logs" viewBox="0 0 24 24"><path d="M5 17l5-5-5-5"/><path d="M12 19h7"/></symbol>
@@ -1780,6 +1782,7 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
     <div class="row" id="libPlayFoot" style="flex-wrap:wrap;gap:8px">
       <span class="hint grow" id="libPlayHint"></span>
       <button class="btn ghost sm" data-act="libStartOver"><span data-lib="startOver">Start over</span></button>
+      <button class="btn ghost sm" data-act="libFullscreen"><svg class="i"><use href="#i-expand"/></svg><span data-lib="fullScreen">Fullscreen</span></button>
       <a class="btn ghost sm hidden" id="libDownload" download><svg class="i"><use href="#i-download"/></svg><span data-lib="download">Download</span></a>
     </div>
   </div>
@@ -6718,7 +6721,7 @@ const libraryCopy = {
     storageOff: 'MjaHome can read its own folders now. To use Movies, TV Shows or an SD card, grant All files access in the MjaHome app on the phone.',
     storageOn: 'Folders here are readable.', volumes: 'Storage',
     save: 'Save', saved: 'Library saved', cancel: 'Cancel', close: 'Close',
-    play: 'Play', resume: 'Resume', startOver: 'Start over', details: 'Details', openPlayer: 'Open in player', download: 'Download',
+    play: 'Play', resume: 'Resume', startOver: 'Start over', details: 'Details', openPlayer: 'Open in player', download: 'Download', fullScreen: 'Fullscreen',
     playerOpening: 'Opening your player…', codecHint: 'If the picture does not play here, use Open in player (VLC handles more formats).',
     watched: 'Watched', resumeAt: 'Resuming at {0}', runtimeMin: '{0} min', episodeCount: '{0} episodes', episodeN: 'Episode {0}',
     match: 'Fix match', matchTitle: 'Match this title', matchHint: 'Search TMDB with a different name, or choose whether it is a movie or a TV show.',
@@ -6741,7 +6744,7 @@ const libraryCopy = {
     storageOff: 'O MjaHome já lê as próprias pastas. Para usar Filmes, Séries ou um cartão SD, conceda Acesso a todos os arquivos no app MjaHome no telefone.',
     storageOn: 'As pastas aqui podem ser lidas.', volumes: 'Armazenamento',
     save: 'Salvar', saved: 'Biblioteca salva', cancel: 'Cancelar', close: 'Fechar',
-    play: 'Reproduzir', resume: 'Continuar', startOver: 'Do início', details: 'Detalhes', openPlayer: 'Abrir no player', download: 'Baixar',
+    play: 'Reproduzir', resume: 'Continuar', startOver: 'Do início', details: 'Detalhes', openPlayer: 'Abrir no player', download: 'Baixar', fullScreen: 'Tela cheia',
     playerOpening: 'Abrindo seu player…', codecHint: 'Se a imagem não tocar aqui, use Abrir no player (o VLC lê mais formatos).',
     watched: 'Assistido', resumeAt: 'Continuando em {0}', runtimeMin: '{0} min', episodeCount: '{0} episódios', episodeN: 'Episódio {0}',
     match: 'Corrigir correspondência', matchTitle: 'Corresponder este título', matchHint: 'Busque no TMDB com outro nome ou escolha se é filme ou série.',
@@ -6764,7 +6767,7 @@ const libraryCopy = {
     storageOff: "MjaHome può leggere le proprie cartelle. Per usare Movies, TV Shows o una scheda SD, concedi l'accesso a tutti i file nell'app MjaHome sul telefono.",
     storageOn: 'Le cartelle qui sono leggibili.', volumes: 'Archiviazione',
     save: 'Salva', saved: 'Libreria salvata', cancel: 'Annulla', close: 'Chiudi',
-    play: 'Riproduci', resume: 'Riprendi', startOver: "Dall'inizio", details: 'Dettagli', openPlayer: 'Apri nel lettore', download: 'Scarica',
+    play: 'Riproduci', resume: 'Riprendi', startOver: "Dall'inizio", details: 'Dettagli', openPlayer: 'Apri nel lettore', download: 'Scarica', fullScreen: 'Schermo intero',
     playerOpening: 'Apertura del lettore…', codecHint: "Se l'immagine non parte qui, usa Apri nel lettore (VLC gestisce più formati).",
     watched: 'Visto', resumeAt: 'Ripresa da {0}', runtimeMin: '{0} min', episodeCount: '{0} episodi', episodeN: 'Episodio {0}',
     match: 'Correggi abbinamento', matchTitle: 'Abbina questo titolo', matchHint: 'Cerca su TMDB con un altro nome, o scegli se è un film o una serie TV.',
@@ -6787,7 +6790,7 @@ const libraryCopy = {
     storageOff: 'MjaHome kann seine eigenen Ordner lesen. Für Filme, Serien oder eine SD-Karte erteile in der MjaHome-App „Zugriff auf alle Dateien“.',
     storageOn: 'Ordner hier sind lesbar.', volumes: 'Speicher',
     save: 'Speichern', saved: 'Bibliothek gespeichert', cancel: 'Abbrechen', close: 'Schließen',
-    play: 'Abspielen', resume: 'Fortsetzen', startOver: 'Von vorn', details: 'Details', openPlayer: 'Im Player öffnen', download: 'Herunterladen',
+    play: 'Abspielen', resume: 'Fortsetzen', startOver: 'Von vorn', details: 'Details', openPlayer: 'Im Player öffnen', download: 'Herunterladen', fullScreen: 'Vollbild',
     playerOpening: 'Player wird geöffnet…', codecHint: 'Wenn das Bild hier nicht läuft, nutze Im Player öffnen (VLC kann mehr Formate).',
     watched: 'Gesehen', resumeAt: 'Weiter bei {0}', runtimeMin: '{0} Min.', episodeCount: '{0} Folgen', episodeN: 'Folge {0}',
     match: 'Zuordnung korrigieren', matchTitle: 'Diesen Titel zuordnen', matchHint: 'Suche bei TMDB mit einem anderen Namen oder wähle Film oder Serie.',
@@ -6810,7 +6813,7 @@ const libraryCopy = {
     storageOff: 'يستطيع MjaHome قراءة مجلداته الآن. لاستخدام الأفلام أو المسلسلات أو بطاقة SD، امنح الوصول إلى كل الملفات في تطبيق MjaHome على الهاتف.',
     storageOn: 'المجلدات هنا قابلة للقراءة.', volumes: 'التخزين',
     save: 'حفظ', saved: 'تم حفظ المكتبة', cancel: 'إلغاء', close: 'إغلاق',
-    play: 'تشغيل', resume: 'متابعة', startOver: 'من البداية', details: 'التفاصيل', openPlayer: 'فتح في المشغّل', download: 'تنزيل',
+    play: 'تشغيل', resume: 'متابعة', startOver: 'من البداية', details: 'التفاصيل', openPlayer: 'فتح في المشغّل', download: 'تنزيل', fullScreen: 'ملء الشاشة',
     playerOpening: 'جارٍ فتح المشغّل…', codecHint: 'إذا لم تعمل الصورة هنا، استخدم فتح في المشغّل (VLC يدعم صيغًا أكثر).',
     watched: 'شوهد', resumeAt: 'المتابعة من {0}', runtimeMin: '{0} دقيقة', episodeCount: '{0} حلقة', episodeN: 'الحلقة {0}',
     match: 'تصحيح المطابقة', matchTitle: 'طابق هذا العنوان', matchHint: 'ابحث في TMDB باسم آخر، أو اختر إن كان فيلمًا أم مسلسلًا.',
@@ -7177,6 +7180,13 @@ Object.assign(ACT, {
   libClosePlayer: () => $('#libPlayer').close(),
   libCloseDetails: () => $('#libDetails').close(),
   libStartOver() { const v = $('#libVideo'); v.currentTime = 0; v.play().catch(() => {}); },
+  libFullscreen() {
+    const v = $('#libVideo'); if (!v) return;
+    const go = v.requestFullscreen || v.webkitRequestFullscreen;
+    if (go) { try { const p = go.call(v); if (p && p.catch) p.catch(() => {}); } catch (e) {} return; }
+    const dlg = $('#libPlayer'), goDlg = dlg.requestFullscreen || dlg.webkitRequestFullscreen;
+    try { goDlg?.call(dlg); } catch (e) {}
+  },
   libFilter(b) {
     libx.filter = b.dataset.filter || 'all';
     $$('#libFilter button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === libx.filter)));

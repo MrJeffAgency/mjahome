@@ -210,6 +210,9 @@ object LibraryCore {
     fun validTmdbKey(key: String): Boolean =
         key.length in 20..400 && key.none { it.isWhitespace() || it.isISOControl() }
 
+    /** TMDB's v4 Read Access Token (a JWT): it goes in an Authorization header, not the v3 api_key. */
+    fun isAccessToken(key: String): Boolean = key.startsWith("eyJ") && key.count { it == '.' } == 2
+
     /**
      * Parses a single `Range` header. Returns null when the header is malformed or the range is
      * outside the file, so the caller can answer 416.

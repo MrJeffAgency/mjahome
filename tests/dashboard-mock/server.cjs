@@ -403,7 +403,7 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800} =
       if ('streams' in b) lib.streams = String(b.streams || '');
       if ('tmdbKey' in b) {
         const key = String(b.tmdbKey || '').trim();
-        if (key && !/^[a-f0-9]{32}$/i.test(key)) fail(400, "That doesn't look like a TMDB API key");
+        if (key && !(key.length >= 20 && key.length <= 400 && !/\s/.test(key))) fail(400, "That doesn't look like a TMDB API key");
         lib.hasKey = !!key;
       }
       return send(res, F.librarySettings(p));

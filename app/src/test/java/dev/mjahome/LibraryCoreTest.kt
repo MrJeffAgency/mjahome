@@ -144,4 +144,12 @@ class LibraryCoreTest {
         assertFalse(LibraryCore.validTmdbKey("short"))
         assertFalse(LibraryCore.validTmdbKey("has a space " + "a".repeat(32)))
     }
+
+    @Test fun tellsV4AccessTokensFromV3Keys() {
+        assertTrue(LibraryCore.isAccessToken("eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhYmMifQ.signature"))
+        assertFalse(LibraryCore.isAccessToken("a".repeat(32)))
+        assertFalse(LibraryCore.isAccessToken("eyJhbGciOiJIUzI1NiJ9"))
+        assertFalse(LibraryCore.isAccessToken("eyJhbGciOiJIUzI1NiJ9.only-one-dot"))
+        assertFalse(LibraryCore.isAccessToken(""))
+    }
 }

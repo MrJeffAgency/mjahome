@@ -481,9 +481,9 @@ class Library(private val ctx: Context, private val paths: Paths) {
             kind == "tv" -> "&first_air_date_year=$year"
             else -> ""
         }
-        val url = "https://api.themoviedb.org/3/search/$kind?api_key=${URLEncoder.encode(apiKey, "UTF-8")}" +
-            "&query=$encoded&include_adult=false&language=en-US&page=1$yearParam"
-        val body = getJson(url)
+        val url = "https://api.themoviedb.org/3/search/$kind" +
+            "?query=$encoded&include_adult=false&language=en-US&page=1$yearParam"
+        val body = getJson(url, apiKey)
         val results = body.optJSONArray("results") ?: return null
         val best = (0 until results.length()).mapNotNull { results.optJSONObject(it) }
             .filter { kind != "multi" || it.optString("media_type") in setOf("movie", "tv") }
@@ -511,7 +511,7 @@ class Library(private val ctx: Context, private val paths: Paths) {
         val mediaType = if (kind == "multi") best.optString("media_type").ifBlank { "movie" } else kind
         val id = best.optInt("id", 0)
         if (id <= 0) return null
-        val details = getJson("https://api.themoviedb.org/3/$mediaType/$id?api_key=${URLEncoder.encode(apiKey, "UTF-8")}&language=en-US")
+        val details = getJson("https://api.themoviedb.org/3/$mediaType/$id?language=en-US", apiKey)
         val title = details.optString(if (mediaType == "tv") "name" else "title").ifBlank { best.optString("name", best.optString("title")) }
         val date = details.optString(if (mediaType == "tv") "first_air_date" else "release_date")
         val posterPath = details.optString("poster_path", best.optString("poster_path"))
@@ -567,13 +567,19 @@ class Library(private val ctx: Context, private val paths: Paths) {
         }
     }
 
-    private fun getJson(url: String): JSONObject {
-        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+    private fun getJson(url: String, key: String? = null): JSONObject {
+        // A v3 API key rides in the query; a v4 Read Access Token goes in the Authorization header.
+        val bearer = key != null && LibraryCore.isAccessToken(key)
+        val authed = if (key != null && !bearer) {
+            url + (if ('?' in url) "&" else "?") + "api_key=" + URLEncoder.encode(key, "UTF-8")
+        } else url
+        val conn = (URL(authed).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 20_000
             instanceFollowRedirects = true
             setRequestProperty("Accept", "application/json")
             setRequestProperty("User-Agent", userAgent())
+            if (bearer) setRequestProperty("Authorization", "Bearer $key")
         }
         try {
             if (conn.responseCode !in 200..299) throw IOException("TMDB answered ${conn.responseCode}")
@@ -602,7 +608,7 @@ class Library(private val ctx: Context, private val paths: Paths) {
         if (key.isNullOrEmpty()) return JSONObject().put("ok", false).put("error", "Add a TMDB API key first")
         if (!LibraryCore.validTmdbKey(key)) return JSONObject().put("ok", false).put("error", "That doesn't look like a TMDB API key")
         return try {
-            getJson("https://api.themoviedb.org/3/configuration?api_key=${URLEncoder.encode(key, "UTF-8")}")
+            getJson("https://api.themoviedb.org/3/configuration", key)
             JSONObject().put("ok", true)
         } catch (e: Exception) {
             JSONObject().put("ok", false).put("error", e.message ?: "TMDB did not accept the key")

@@ -5,6 +5,12 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.3.3
+
+- Movies & TV player now fills almost the whole TV screen (was capped at the 920px wide-dialog width) and gains a **Fullscreen** button in the player footer, translated in the page's five languages.
+
+See the [1.3.3 release notes](docs/releases/v1.3.3.md).
+
 ## 1.3.2
 
 - Movies & TV settings now accept TMDB's long v4 Read Access Token (sent as a Bearer header) as well as the short v3 API Key, so **Test key** passes with either credential from the TMDB API page.

@@ -41,9 +41,9 @@ android {
         applicationId = if (providers.gradleProperty("cameraTest").orNull == "true") "dev.mjahome.cameratest" else "dev.mjahome"
         minSdk = 26
         targetSdk = 36
-        // Reserve ten Android version codes per release (1.3.3 = 13030, 0.9.9 = 9090).
-        versionCode = 13030
-        versionName = "1.3.3"
+        // Reserve ten Android version codes per release (1.4.0 = 14000, 0.9.9 = 9090).
+        versionCode = 14000
+        versionName = "1.4.0"
         testInstrumentationRunner = "dev.mjahome.CameraHardwareTest"
     }
 

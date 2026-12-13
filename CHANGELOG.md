@@ -5,6 +5,12 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.4.0
+
+- Add a **web gamepad** (`/gamepad`): open it on a second phone and its D-pad/buttons tap the touch controls of a game running on this phone (cast the phone screen to a TV to watch). The relay is an optional Accessibility service that stays off until enabled in Android settings, never reads screen content, and requires the dashboard login like every other route.
+
+See the [1.4.0 release notes](docs/releases/v1.4.0.md).
+
 ## 1.3.3
 
 - Movies & TV player now fills almost the whole TV screen (was capped at the 920px wide-dialog width) and gains a **Fullscreen** button in the player footer, translated in the page's five languages.

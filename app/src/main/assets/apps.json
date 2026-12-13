@@ -797,11 +797,10 @@
           "MARIADB_PASSWORD": "{{secret}}",
           "MARIADB_ROOT_PASSWORD": "{{secret}}"
         },
-        "args": [
-          "--innodb-use-native-aio=0",
-          "--innodb-buffer-pool-size=64M",
-          "--skip-name-resolve",
-          "--bind-address=127.0.0.1"
+        "run": [
+          "/bin/sh",
+          "-ec",
+          "set -e\nDATADIR=/var/lib/mysql\nRUNDIR=/tmp/mja-mysql\nSOCK=\"$RUNDIR/mysql.sock\"\nmkdir -p \"$DATADIR\" \"$RUNDIR\"\nif [ ! -d \"$DATADIR/mysql\" ]; then\n  mariadb-install-db --datadir=\"$DATADIR\" --auth-root-authentication-method=normal --skip-test-db --user=root >/dev/null\nfi\nmariadbd --user=root --datadir=\"$DATADIR\" --socket=\"$SOCK\" --pid-file=\"$RUNDIR/mysqld.pid\" --skip-networking --bind-address=127.0.0.1 &\nTMP=$!\ni=0\nwhile [ $i -lt 30 ]; do\n  if mysqladmin --socket=\"$SOCK\" -uroot ping >/dev/null 2>&1 || mysqladmin --socket=\"$SOCK\" -uroot -p\"$MARIADB_ROOT_PASSWORD\" ping >/dev/null 2>&1; then break; fi\n  i=$((i + 1)); sleep 1\ndone\nROOTPW=\"\"\nif ! mysql --socket=\"$SOCK\" -uroot -e \"SELECT 1\" >/dev/null 2>&1; then ROOTPW=\"-p$MARIADB_ROOT_PASSWORD\"; fi\nmysql --socket=\"$SOCK\" -uroot $ROOTPW <<SQL\nCREATE DATABASE IF NOT EXISTS \\`$MARIADB_DATABASE\\`;\nCREATE USER IF NOT EXISTS '$MARIADB_USER'@'%' IDENTIFIED BY '$MARIADB_PASSWORD';\nALTER USER '$MARIADB_USER'@'%' IDENTIFIED BY '$MARIADB_PASSWORD';\nGRANT ALL ON \\`$MARIADB_DATABASE\\`.* TO '$MARIADB_USER'@'%';\nCREATE USER IF NOT EXISTS '$MARIADB_USER'@'127.0.0.1' IDENTIFIED BY '$MARIADB_PASSWORD';\nALTER USER '$MARIADB_USER'@'127.0.0.1' IDENTIFIED BY '$MARIADB_PASSWORD';\nGRANT ALL ON \\`$MARIADB_DATABASE\\`.* TO '$MARIADB_USER'@'127.0.0.1';\nSET PASSWORD FOR 'root'@'localhost' = PASSWORD('$MARIADB_ROOT_PASSWORD');\nFLUSH PRIVILEGES;\nSQL\nmysqladmin --socket=\"$SOCK\" -uroot -p\"$MARIADB_ROOT_PASSWORD\" shutdown 2>/dev/null || kill $TMP 2>/dev/null || true\nwait $TMP 2>/dev/null || true\nexec mariadbd --user=root --datadir=\"$DATADIR\" --port=\"${MJA_MYSQL_PORT:-3306}\" --innodb-use-native-aio=0 --innodb-buffer-pool-size=64M --skip-name-resolve --bind-address=127.0.0.1"
         ],
         "binds": [
           [

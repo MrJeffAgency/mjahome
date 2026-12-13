@@ -387,6 +387,19 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800} =
     return false;
   }
   /** Movies & TV: one cached scan on the phone, plus signed playback links and poster bytes. */
+  /** Web gamepad relay: status for the pad page, and one tap per press on the game phone. */
+  const GAMEPAD_BUTTONS = new Set(['up', 'down', 'left', 'right', 'triangle', 'circle', 'square', 'cross', 'l', 'r', 'select', 'start']);
+  function gamepadRoute(p, s, method, b, res) {
+    if (s.length) return false;
+    if (method === 'GET') return send(res, {service: p.variant === 'self'});
+    if (method === 'POST') {
+      const button = String(b.button || '').trim().toLowerCase();
+      if (!GAMEPAD_BUTTONS.has(button)) fail(400, 'Unknown button');
+      if (p.variant !== 'self') fail(409, 'Turn on MjaHome Gamepad in Accessibility settings on this phone');
+      return send(res, {ok: true, button});
+    }
+    return false;
+  }
   function libraryRoute(p, s, method, b, req, res, url) {
     const lib = p.library, action = s.join('/');
     const itemById = id => lib.items.find(x => x.id === id);
@@ -826,6 +839,7 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800} =
     }
     if (s[0] === 'files' && filesRoute(p, s.slice(1), method, b, raw, req, res, url) !== false) return;
     if (s[0] === 'library' && libraryRoute(p, s.slice(1), method, b, req, res, url) !== false) return;
+    if (s[0] === 'gamepad' && gamepadRoute(p, s.slice(1), method, b, res) !== false) return;
     if (s[0] === 'camera' && await cameraRoute(p, s.slice(1), method, b, req, res, url) !== false) return;
     if (s[0] === 'ai' && aiRoute(p, s.slice(1), method, b, req, res) !== false) return;
     if (s[0] === 'network' && networkRoute(p, s.slice(1), method, b, res) !== false) return;

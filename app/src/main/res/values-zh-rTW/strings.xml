@@ -79,6 +79,8 @@
     <string name="home_files_body">瀏覽與上傳</string>
     <string name="home_movies">電影與電視</string>
     <string name="home_movies_body">你的電影和劇集</string>
+    <string name="gamepad_service_name">MjaHome 手把</string>
+    <string name="gamepad_service_desc">將第二支手機上網頁手把的按壓轉換為這支手機上的觸控，用於在電視上玩遊戲。絕不讀取畫面內容。</string>
     <string name="home_ai">AI 與例行工作</string>
     <string name="home_ai_body">模型、聊天與摘要</string>
     <string name="home_deploys">部署</string>

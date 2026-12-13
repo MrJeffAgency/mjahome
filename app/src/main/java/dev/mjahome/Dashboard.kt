@@ -221,6 +221,27 @@ class Dashboard(private val ctx: Context) {
         java.io.ByteArrayOutputStream().also { out -> java.util.zip.GZIPOutputStream(out).use { it.write(pageRaw) } }.toByteArray()
     }
 
+    /**
+     * The web gamepad relay (see GamepadService): a second phone's gamepad page posts button
+     * presses here and this phone taps them into the game it is running (mirrored to a TV by Cast).
+     * Requires the dashboard session, like every other API route.
+     */
+    private fun gamepadRoute(r: Request, seg: List<String>): Response {
+        if (seg.isNotEmpty()) return Response.error(404, "No such gamepad endpoint")
+        return when (r.method) {
+            "GET" -> Response.json(JSONObject().put("service", GamepadService.instance != null))
+            "POST" -> {
+                val button = r.json().optString("button")
+                val point = GamepadCore.point(button) ?: return Response.error(400, "Unknown button")
+                val service = GamepadService.instance
+                    ?: return Response.error(409, "Turn on MjaHome Gamepad in Accessibility settings on this phone")
+                service.tap(point.first, point.second)
+                Response.json(JSONObject().put("ok", true).put("button", button.trim().lowercase()))
+            }
+            else -> Response.error(404, "No such gamepad endpoint")
+        }
+    }
+
     /** The API itself; [peer] is set when another phone in the cluster sent the request. */
     private fun route(r: Request, peer: Peer? = null): Response {
         if (r.path.startsWith("/api/desktop/")) return DesktopLink.get(ctx).api(r)
@@ -233,6 +254,7 @@ class Dashboard(private val ctx: Context) {
             }
             seg.firstOrNull() == "camera" -> cameraRoute(r, seg.drop(1))
             seg.firstOrNull() == "library" -> library.handle(r, seg.drop(1))
+            seg.firstOrNull() == "gamepad" -> gamepadRoute(r, seg.drop(1))
             seg.firstOrNull() == "ai" && seg.getOrNull(1) in setOf("routines", "briefs", "speak") -> routines.handle(r, seg.drop(1))
             seg.firstOrNull() == "ai" -> ai.handle(r, seg.drop(1))
             seg.firstOrNull() == "wol" -> wol.handle(r, seg.drop(1))

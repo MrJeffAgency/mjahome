@@ -648,6 +648,15 @@ h1, .stat .v, .brand { font-weight: var(--hw); }
 .lib-overview { margin: 0 0 6px; color: var(--text-2); line-height: 1.55; }
 .lib-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .lib-key { overflow-wrap: anywhere; }
+.gp-wrap { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; max-width: 920px; margin: 8px auto 0; }
+.gp-shoulders { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.gp-mid { display: flex; gap: 10px; }
+.gp-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gp-dpad, .gp-face { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); gap: 6px; }
+.gp-btn { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 22px; font-weight: 650; cursor: pointer; touch-action: none; padding: 0; }
+.gp-btn.down { background: var(--accent); color: #fff; }
+.gp-btn.small { width: 56px; height: 36px; border-radius: 99px; font-size: 12px; }
+@media (max-width: 560px) { .gp-dpad, .gp-face { grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); } .gp-btn { width: 56px; height: 56px; } }
 
 /* ===== Navigation groups (see "How to add a page") ===== */
 .ng { display: block; }
@@ -1148,6 +1157,7 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 4 4c0 2.2-1.8 4-4 4-1.5 0-2.6-.7-3.8-2H9.8C8.6 16.3 7.5 17 6 17c-2.2 0-4-1.8-4-4a4 4 0 0 1 4-4z"/><path d="M7.5 11v4M5.5 13h4"/><path d="M15.8 11.2h.01M18.2 13.6h.01"/></symbol>
   <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
   <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4.6 14.6l9-9a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12 18.8a4 4 0 0 1-5.6 0l-1.8-1.8a1.7 1.7 0 0 1 0-2.4z"/><path d="M9 10l5 5"/></symbol>
   <symbol id="i-logs" viewBox="0 0 24 24"><path d="M5 17l5-5-5-5"/><path d="M12 19h7"/></symbol>
@@ -1231,6 +1241,7 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
         <a title="Deployments" href="#deploys" data-tab="deploys"><svg class="i"><use href="#i-deploy"/></svg><span class="nav-label">Deployments</span></a>
         <a title="Mail" href="#mail" data-tab="mail"><svg class="i"><use href="#i-mail"/></svg><span class="nav-label">Mail</span></a>
         <a title="Movies &amp; TV" href="#movies" data-tab="movies"><svg class="i"><use href="#i-play"/></svg><span class="nav-label">Movies &amp; TV</span></a>
+        <a title="Gamepad" href="#gamepad" data-tab="gamepad"><svg class="i"><use href="#i-gamepad"/></svg><span class="nav-label">Gamepad</span></a>
         <!-- Pipelines live inside each deployment (Deployments, Pipelines tab); a top-level slot stays free: href="#pipelines" data-tab="pipelines" -->
       </div></div>
       <div class="ng" data-group="data"><div class="nav-group" id="ng-data">Files &amp; Data</div><div class="ng-items" role="group" aria-labelledby="ng-data">
@@ -1489,6 +1500,29 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
       <div id="libMoviesBox" class="hidden"><h2 data-lib="movies">Movies</h2><div class="lib-grid" id="libMovies"></div></div>
       <div id="libShowsBox" class="hidden"><h2 data-lib="tvShows">TV shows</h2><div class="lib-shows" id="libShows"></div></div>
       <div id="libEmpty"></div>
+    </section>
+
+    <section data-view="gamepad" class="hidden">
+      <div class="page-head"><div class="grow"><h1 data-lib="gamepadTitle">Gamepad</h1><div class="sub" data-lib="gamepadHint">Hold this phone as the controller.</div><div class="hint" id="gpStatus" role="status"></div></div></div>
+      <div class="gp-wrap" id="gamepadPad">
+        <div class="gp-shoulders">
+          <button type="button" class="gp-btn small" data-gp="l">L</button>
+          <span class="gp-mid"><button type="button" class="gp-btn small" data-gp="select">SEL</button><button type="button" class="gp-btn small" data-gp="start">START</button></span>
+          <button type="button" class="gp-btn small" data-gp="r">R</button>
+        </div>
+        <div class="gp-main">
+          <div class="gp-dpad">
+            <span></span><button type="button" class="gp-btn" data-gp="up">▲</button><span></span>
+            <button type="button" class="gp-btn" data-gp="left">◀</button><span></span><button type="button" class="gp-btn" data-gp="right">▶</button>
+            <span></span><button type="button" class="gp-btn" data-gp="down">▼</button><span></span>
+          </div>
+          <div class="gp-face">
+            <span></span><button type="button" class="gp-btn" data-gp="triangle">△</button><span></span>
+            <button type="button" class="gp-btn" data-gp="square">□</button><span></span><button type="button" class="gp-btn" data-gp="circle">○</button>
+            <span></span><button type="button" class="gp-btn" data-gp="cross">✕</button><span></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section data-view="settings" class="hidden">
@@ -6722,6 +6756,8 @@ const libraryCopy = {
     storageOn: 'Folders here are readable.', volumes: 'Storage',
     save: 'Save', saved: 'Library saved', cancel: 'Cancel', close: 'Close',
     play: 'Play', resume: 'Resume', startOver: 'Start over', details: 'Details', openPlayer: 'Open in player', download: 'Download', fullScreen: 'Fullscreen',
+    gamepadTitle: 'Gamepad', gamepadHint: 'Hold this phone as the controller. The game runs on the other phone (cast it to the TV); button presses here tap its touch controls (PPSSPP layout). On the game phone, turn on MjaHome Gamepad in Accessibility settings.',
+    gamepadOn: 'Ready — presses go to the game phone.', gamepadOff: 'Off — enable MjaHome Gamepad in Accessibility settings on the game phone.',
     playerOpening: 'Opening your player…', codecHint: 'If the picture does not play here, use Open in player (VLC handles more formats).',
     watched: 'Watched', resumeAt: 'Resuming at {0}', runtimeMin: '{0} min', episodeCount: '{0} episodes', episodeN: 'Episode {0}',
     match: 'Fix match', matchTitle: 'Match this title', matchHint: 'Search TMDB with a different name, or choose whether it is a movie or a TV show.',
@@ -6745,6 +6781,8 @@ const libraryCopy = {
     storageOn: 'As pastas aqui podem ser lidas.', volumes: 'Armazenamento',
     save: 'Salvar', saved: 'Biblioteca salva', cancel: 'Cancelar', close: 'Fechar',
     play: 'Reproduzir', resume: 'Continuar', startOver: 'Do início', details: 'Detalhes', openPlayer: 'Abrir no player', download: 'Baixar', fullScreen: 'Tela cheia',
+    gamepadTitle: 'Gamepad', gamepadHint: 'Segure este telefone como controle. O jogo roda no outro telefone (transmita para a TV); os botões aqui tocam os controles de toque dele (layout do PPSSPP). No telefone do jogo, ative o MjaHome Gamepad nas configurações de Acessibilidade.',
+    gamepadOn: 'Pronto — os toques vão para o telefone do jogo.', gamepadOff: 'Desligado — ative o MjaHome Gamepad na Acessibilidade do telefone do jogo.',
     playerOpening: 'Abrindo seu player…', codecHint: 'Se a imagem não tocar aqui, use Abrir no player (o VLC lê mais formatos).',
     watched: 'Assistido', resumeAt: 'Continuando em {0}', runtimeMin: '{0} min', episodeCount: '{0} episódios', episodeN: 'Episódio {0}',
     match: 'Corrigir correspondência', matchTitle: 'Corresponder este título', matchHint: 'Busque no TMDB com outro nome ou escolha se é filme ou série.',
@@ -6768,6 +6806,8 @@ const libraryCopy = {
     storageOn: 'Le cartelle qui sono leggibili.', volumes: 'Archiviazione',
     save: 'Salva', saved: 'Libreria salvata', cancel: 'Annulla', close: 'Chiudi',
     play: 'Riproduci', resume: 'Riprendi', startOver: "Dall'inizio", details: 'Dettagli', openPlayer: 'Apri nel lettore', download: 'Scarica', fullScreen: 'Schermo intero',
+    gamepadTitle: 'Gamepad', gamepadHint: 'Tieni questo telefono come controller. Il gioco gira sull\'altro telefono (trasmettilo alla TV); i pulsanti qui toccano i suoi controlli touch (layout PPSSPP). Sul telefono di gioco, attiva MjaHome Gamepad nelle impostazioni Accessibilità.',
+    gamepadOn: 'Pronto — le pressioni vanno al telefono di gioco.', gamepadOff: 'Disattivo — attiva MjaHome Gamepad in Accessibilità sul telefono di gioco.',
     playerOpening: 'Apertura del lettore…', codecHint: "Se l'immagine non parte qui, usa Apri nel lettore (VLC gestisce più formati).",
     watched: 'Visto', resumeAt: 'Ripresa da {0}', runtimeMin: '{0} min', episodeCount: '{0} episodi', episodeN: 'Episodio {0}',
     match: 'Correggi abbinamento', matchTitle: 'Abbina questo titolo', matchHint: 'Cerca su TMDB con un altro nome, o scegli se è un film o una serie TV.',
@@ -6791,6 +6831,8 @@ const libraryCopy = {
     storageOn: 'Ordner hier sind lesbar.', volumes: 'Speicher',
     save: 'Speichern', saved: 'Bibliothek gespeichert', cancel: 'Abbrechen', close: 'Schließen',
     play: 'Abspielen', resume: 'Fortsetzen', startOver: 'Von vorn', details: 'Details', openPlayer: 'Im Player öffnen', download: 'Herunterladen', fullScreen: 'Vollbild',
+    gamepadTitle: 'Gamepad', gamepadHint: 'Halte dieses Telefon als Controller. Das Spiel läuft auf dem anderen Telefon (an den Fernseher übertragen); Tasten hier tippen dessen Touch-Steuerung an (PPSSPP-Layout). Aktiviere auf dem Spiele-Telefon MjaHome Gamepad in den Bedienungshilfen.',
+    gamepadOn: 'Bereit — Tastendrücke gehen an das Spiele-Telefon.', gamepadOff: 'Aus — aktiviere MjaHome Gamepad in den Bedienungshilfen auf dem Spiele-Telefon.',
     playerOpening: 'Player wird geöffnet…', codecHint: 'Wenn das Bild hier nicht läuft, nutze Im Player öffnen (VLC kann mehr Formate).',
     watched: 'Gesehen', resumeAt: 'Weiter bei {0}', runtimeMin: '{0} Min.', episodeCount: '{0} Folgen', episodeN: 'Folge {0}',
     match: 'Zuordnung korrigieren', matchTitle: 'Diesen Titel zuordnen', matchHint: 'Suche bei TMDB mit einem anderen Namen oder wähle Film oder Serie.',
@@ -6814,6 +6856,8 @@ const libraryCopy = {
     storageOn: 'المجلدات هنا قابلة للقراءة.', volumes: 'التخزين',
     save: 'حفظ', saved: 'تم حفظ المكتبة', cancel: 'إلغاء', close: 'إغلاق',
     play: 'تشغيل', resume: 'متابعة', startOver: 'من البداية', details: 'التفاصيل', openPlayer: 'فتح في المشغّل', download: 'تنزيل', fullScreen: 'ملء الشاشة',
+    gamepadTitle: 'يد التحكم', gamepadHint: 'أمسك هذا الهاتف كيد تحكم. اللعبة تعمل على الهاتف الآخر (اعرضها على التلفاز)؛ الأزرار هنا تلمس عناصر اللمس فيه (تخطيط PPSSPP). على هاتف اللعبة، فعّل MjaHome Gamepad في إعدادات إمكانية الوصول.',
+    gamepadOn: 'جاهز — الضغطات تصل إلى هاتف اللعبة.', gamepadOff: 'متوقف — فعّل MjaHome Gamepad في إمكانية الوصول على هاتف اللعبة.',
     playerOpening: 'جارٍ فتح المشغّل…', codecHint: 'إذا لم تعمل الصورة هنا، استخدم فتح في المشغّل (VLC يدعم صيغًا أكثر).',
     watched: 'شوهد', resumeAt: 'المتابعة من {0}', runtimeMin: '{0} دقيقة', episodeCount: '{0} حلقة', episodeN: 'الحلقة {0}',
     match: 'تصحيح المطابقة', matchTitle: 'طابق هذا العنوان', matchHint: 'ابحث في TMDB باسم آخر، أو اختر إن كان فيلمًا أم مسلسلًا.',
@@ -7202,6 +7246,54 @@ Object.assign(ACT, {
 INP.libSearch = el => { libx.q = el.value; drawLibrary(); };
 CHG.libSort = el => { libx.sort = el.value; drawLibrary(); };
 registerPage('movies', renderMovies, 0);
+
+// ---- Web gamepad (this phone is the controller; the game runs on another phone) ------------
+const gpx = {bound: false, timers: {}, lastError: 0};
+async function gpSend(button) {
+  try { await api('gamepad', {method: 'POST', body: {button}}); }
+  catch (e) {
+    const now = Date.now();
+    if (now - gpx.lastError > 3000) { gpx.lastError = now; toast(e.message, true); }
+  }
+}
+function gpDown(button, el) {
+  el.classList.add('down');
+  gpSend(button);
+  clearInterval(gpx.timers[button]);
+  gpx.timers[button] = setInterval(() => gpSend(button), 110);
+}
+function gpUp(button, el) {
+  el.classList.remove('down');
+  clearInterval(gpx.timers[button]);
+  delete gpx.timers[button];
+}
+async function renderGamepad() {
+  localizeLibrary();
+  if (!gpx.bound) {
+    gpx.bound = true;
+    const root = $('#gamepadPad');
+    if (root) {
+      root.addEventListener('contextmenu', e => e.preventDefault());
+      root.addEventListener('pointerdown', e => {
+        const b = e.target.closest('[data-gp]');
+        if (!b) return;
+        e.preventDefault();
+        try { b.setPointerCapture(e.pointerId); } catch (err) {}
+        gpDown(b.dataset.gp, b);
+      });
+      const release = e => { const b = e.target.closest('[data-gp]'); if (b) gpUp(b.dataset.gp, b); };
+      root.addEventListener('pointerup', release);
+      root.addEventListener('pointercancel', release);
+      root.addEventListener('lostpointercapture', release);
+    }
+  }
+  try {
+    const s = await api('gamepad');
+    const el = $('#gpStatus'), t = libText();
+    if (el) { el.textContent = s.service ? t.gamepadOn : t.gamepadOff; el.classList.toggle('bad', !s.service); }
+  } catch (e) {}
+}
+registerPage('gamepad', renderGamepad, 0);
 
 // ---- End console UI -----------------------------------------------------------------------
 

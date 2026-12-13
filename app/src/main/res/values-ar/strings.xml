@@ -79,6 +79,8 @@
     <string name="home_files_body">تصفّح ورفع</string>
     <string name="home_movies">الأفلام والمسلسلات</string>
     <string name="home_movies_body">أفلامك ومسلسلاتك</string>
+    <string name="gamepad_service_name">يد تحكم MjaHome</string>
+    <string name="gamepad_service_desc">يحوّل ضغطات يد التحكم على الويب في هاتف ثانٍ إلى لمسات على هذا الهاتف للعب على التلفاز. لا يقرأ محتوى الشاشة أبداً.</string>
     <string name="home_ai">الذكاء الاصطناعي والمهام المجدولة</string>
     <string name="home_ai_body">النماذج والمحادثة والملخّصات</string>
     <string name="home_deploys">عمليات النشر</string>

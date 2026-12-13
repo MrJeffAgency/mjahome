@@ -165,7 +165,7 @@ class AppsTest {
         assertEquals("/romm/library", romm.storagePath)
         val rommDb = romm.services.single { it.name == "db" }
         assertEquals(listOf("@data/romm-db" to "/var/lib/mysql"), rommDb.binds)
-        assertTrue("MariaDB must not use native AIO under proot", rommDb.args.any { "innodb-use-native-aio=0" in it })
+        assertTrue("MariaDB must not use native AIO under proot", rommDb.run!!.joinToString(" ").contains("innodb-use-native-aio=0"))
         val rommApi = romm.services.single { it.name == "api" }
         assertEquals("3306", rommApi.env["DB_PORT"])
         assertEquals("6380", rommApi.env["REDIS_PORT"])

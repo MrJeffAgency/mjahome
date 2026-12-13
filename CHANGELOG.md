@@ -5,6 +5,12 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.4.1
+
+- Fix RomM failing to start with “Host '127.0.0.1' is not allowed to connect to this MariaDB server”: its database service now runs an idempotent init script that ensures the `romm` database/user/grants on every start, so a half-initialized data directory (MariaDB entrypoint init interrupted under proot) repairs itself without losing data.
+
+See the [1.4.1 release notes](docs/releases/v1.4.1.md).
+
 ## 1.4.0
 
 - Add a **web gamepad** (`/gamepad`): open it on a second phone and its D-pad/buttons tap the touch controls of a game running on this phone (cast the phone screen to a TV to watch). The relay is an optional Accessibility service that stays off until enabled in Android settings, never reads screen content, and requires the dashboard login like every other route.

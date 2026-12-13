@@ -5,6 +5,12 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.3.2
+
+- Movies & TV settings now accept TMDB's long v4 Read Access Token (sent as a Bearer header) as well as the short v3 API Key, so **Test key** passes with either credential from the TMDB API page.
+
+See the [1.3.2 release notes](docs/releases/v1.3.2.md).
+
 ## 1.3.1
 
 - Add a **Movies & TV** tile to the app's home screen, next to Files, so the library added in 1.3.0 is reachable from the app itself (and on a TV) without hunting through the dashboard sidebar.

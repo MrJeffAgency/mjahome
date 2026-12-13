@@ -608,6 +608,46 @@ h1, .stat .v, .brand { font-weight: var(--hw); }
 @media (max-width: 860px) { .pad, .mod, .stat { padding: max(14px, calc(var(--pad) - 4px)); } }
 .btn.danger.solid, .toast.bad, .live-badge { color: var(--on-danger); }
 
+/* ===== Movies & TV library ===== */
+.lib-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+.lib-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; border: 0; padding: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r); }
+.lib-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lib-poster { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: var(--r); overflow: hidden; background: linear-gradient(160deg, #2a3441, var(--surface-2)); box-shadow: var(--shadow); }
+.lib-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lib-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.lib-fallback svg.i { width: 34px; height: 34px; }
+.lib-hover { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8, 10, 14, .45); color: #fff; opacity: 0; transition: opacity .15s ease; }
+.lib-hover .i { width: 34px; height: 34px; }
+.lib-card:hover .lib-hover, .lib-card:focus-visible .lib-hover { opacity: 1; }
+.lib-progress { position: absolute; inset: auto 0 0 0; height: 4px; background: rgba(8, 10, 14, .55); }
+.lib-progress i { display: block; height: 100%; background: var(--accent); }
+.lib-badge { position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 99px; background: rgba(8, 10, 14, .7); color: #fff; font-size: 11px; font-weight: 650; letter-spacing: .02em; }
+.lib-title { font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.lib-sub { font-size: var(--text-xs); color: var(--muted); }
+.lib-shows { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.lib-show { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.lib-show-head { display: flex; align-items: center; gap: 12px; cursor: pointer; border: 0; background: none; color: inherit; text-align: left; padding: 0; }
+.lib-show-poster { width: 48px; height: 72px; flex: none; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); display: grid; place-items: center; }
+.lib-show-poster img { width: 100%; height: 100%; object-fit: cover; }
+.lib-episodes { display: flex; flex-direction: column; gap: 6px; }
+.lib-ep { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: inherit; text-align: left; cursor: pointer; }
+.lib-ep:hover { background: var(--surface-2); }
+.lib-ep-num { flex: none; min-width: 56px; font-size: var(--text-xs); font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.lib-ep .grow { min-width: 0; }
+.lib-ep b { display: block; font-size: var(--text-sm); font-weight: 600; }
+.lib-ep .hint { display: block; font-size: var(--text-xs); }
+.lib-ep-pct { flex: none; font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+#libVideo { display: block; width: 100%; max-height: 72vh; background: #000; border-radius: var(--r-sm); }
+#libPlayer .dlg-body { gap: 8px; }
+.lib-details { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.lib-details .lib-details-poster { width: 150px; max-width: 38%; border-radius: var(--r); overflow: hidden; background: var(--surface-2); flex: none; }
+.lib-details .lib-details-poster img { display: block; width: 100%; }
+.lib-details .grow { min-width: 200px; flex: 1 1 240px; }
+.lib-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.lib-overview { margin: 0 0 6px; color: var(--text-2); line-height: 1.55; }
+.lib-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lib-key { overflow-wrap: anywhere; }
+
 /* ===== Navigation groups (see "How to add a page") ===== */
 .ng { display: block; }
 .ng-items { display: flex; flex-direction: column; gap: 2px; }
@@ -1188,6 +1228,7 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
         <a title="Modules" href="#modules" data-tab="modules"><svg class="i"><use href="#i-modules"/></svg><span class="nav-label">Modules</span><span class="count hidden" data-jobdot title="A job is running"></span></a>
         <a title="Deployments" href="#deploys" data-tab="deploys"><svg class="i"><use href="#i-deploy"/></svg><span class="nav-label">Deployments</span></a>
         <a title="Mail" href="#mail" data-tab="mail"><svg class="i"><use href="#i-mail"/></svg><span class="nav-label">Mail</span></a>
+        <a title="Movies &amp; TV" href="#movies" data-tab="movies"><svg class="i"><use href="#i-play"/></svg><span class="nav-label">Movies &amp; TV</span></a>
         <!-- Pipelines live inside each deployment (Deployments, Pipelines tab); a top-level slot stays free: href="#pipelines" data-tab="pipelines" -->
       </div></div>
       <div class="ng" data-group="data"><div class="nav-group" id="ng-data">Files &amp; Data</div><div class="ng-items" role="group" aria-labelledby="ng-data">
@@ -1419,6 +1460,33 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
         <div class="acts" id="modAppsActs"></div>
       </div>
       <div class="grid" id="modApps"></div>
+    </section>
+
+    <section data-view="movies" class="hidden">
+      <div class="page-head">
+        <div class="grow"><h1 data-lib="title">Movies &amp; TV</h1><div class="sub" data-lib="subtitle">Your own videos and stream links, with posters and details from TMDB. Everything is read on the phone and played from here or in your player.</div></div>
+        <button class="btn ghost" data-act="libSettings"><svg class="i"><use href="#i-settings"/></svg><span data-lib="settings">Library settings</span></button>
+        <button class="btn" data-act="libRescan"><svg class="i"><use href="#i-sync"/></svg><span data-lib="scan">Scan again</span></button>
+      </div>
+      <div id="libNotice"></div>
+      <div class="toolbar">
+        <input id="libSearch" type="search" data-input="libSearch" placeholder="Search titles" aria-label="Search titles" style="max-width:20rem;flex:1 1 200px" autocomplete="off">
+        <div class="seg" role="group" aria-label="Filter" id="libFilter">
+          <button type="button" data-act="libFilter" data-filter="all" aria-pressed="true" data-lib="all">All</button>
+          <button type="button" data-act="libFilter" data-filter="movie" aria-pressed="false" data-lib="movies">Movies</button>
+          <button type="button" data-act="libFilter" data-filter="episode" aria-pressed="false" data-lib="tvShows">TV shows</button>
+        </div>
+        <div class="grow"></div>
+        <select id="libSort" data-change="libSort" aria-label="Sort">
+          <option value="title" data-lib="sortTitle">A–Z</option>
+          <option value="newest" data-lib="sortNewest">Recently added</option>
+          <option value="year" data-lib="sortYear">Newest release</option>
+        </select>
+      </div>
+      <div id="libContinueBox" class="hidden"><h2 data-lib="continueWatching">Continue watching</h2><div class="lib-grid" id="libContinue"></div></div>
+      <div id="libMoviesBox" class="hidden"><h2 data-lib="movies">Movies</h2><div class="lib-grid" id="libMovies"></div></div>
+      <div id="libShowsBox" class="hidden"><h2 data-lib="tvShows">TV shows</h2><div class="lib-shows" id="libShows"></div></div>
+      <div id="libEmpty"></div>
     </section>
 
     <section data-view="settings" class="hidden">
@@ -1702,6 +1770,24 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
     <a class="btn sm" id="previewDownload" download><svg class="i"><use href="#i-download"/></svg>Download</a>
     <button class="btn ghost icon" data-act="closePreview" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="media" id="previewBody"></div>
+</dialog>
+<dialog aria-labelledby="libPlayTitle" id="libPlayer" class="wide">
+  <div class="dlg-head"><h3 id="libPlayTitle" class="ellipsis"></h3>
+    <button class="btn ghost sm" data-act="libExternal" id="libExternalBtn"><svg class="i"><use href="#i-external"/></svg><span data-lib="openPlayer">Open in player</span></button>
+    <button class="btn ghost icon" data-act="libClosePlayer" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body">
+    <video id="libVideo" controls playsinline preload="metadata"></video>
+    <div class="row" id="libPlayFoot" style="flex-wrap:wrap;gap:8px">
+      <span class="hint grow" id="libPlayHint"></span>
+      <button class="btn ghost sm" data-act="libStartOver"><span data-lib="startOver">Start over</span></button>
+      <a class="btn ghost sm hidden" id="libDownload" download><svg class="i"><use href="#i-download"/></svg><span data-lib="download">Download</span></a>
+    </div>
+  </div>
+</dialog>
+<dialog aria-labelledby="libDetailsTitle" id="libDetails" class="wide">
+  <div class="dlg-head"><h3 id="libDetailsTitle" class="ellipsis"></h3><button class="btn ghost icon" data-act="libCloseDetails" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body" id="libDetailsBody"></div>
+  <div class="dlg-foot" id="libDetailsFoot"></div>
 </dialog>
 <dialog aria-labelledby="guideTitle" id="guide" class="wide" style="width:min(760px, calc(100vw - 32px))">
   <div class="dlg-head"><h3 id="guideTitle"></h3><button class="btn ghost icon" data-act="closeGuide" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -6612,6 +6698,501 @@ Object.assign(ACT, {
   dlgCancel: () => $('#modal').close('cancel'),
   rowDel: b => b.closest('[data-row]').remove(),
 });
+// ---- Movies & TV -------------------------------------------------------------------------
+// The page reads GET /api/library (a cached scan plus settings) and asks the phone for a signed,
+// short-lived link before playing, so the <video> element and VLC can stream with byte ranges.
+const libraryCopy = {
+  en: {
+    title: 'Movies & TV', subtitle: 'Your own videos and stream links, with posters and details from TMDB. Everything is read on the phone and played from here or in your player.',
+    settings: 'Library settings', settingsTitle: 'Library settings', scan: 'Scan again', scanning: 'Scanning your folders…', matching: 'Fetching posters from TMDB…',
+    search: 'Search titles', filter: 'Filter', all: 'All', movies: 'Movies', tvShows: 'TV shows', continueWatching: 'Continue watching',
+    sortTitle: 'A–Z', sortNewest: 'Recently added', sortYear: 'Newest release',
+    emptyTitle: 'Your library is empty', emptyBody: 'Add the folders with your videos, or paste stream links, and MjaHome will find the movies and episodes.',
+    noMatch: 'Nothing matches that search.',
+    tmdbKey: 'TMDB API key', tmdbHint: 'Free at themoviedb.org → Settings → API. The key stays on this phone; only the phone talks to TMDB. Posters and details come from TMDB.',
+    keySaved: 'Key saved — leave blank to keep it', keyPlaceholder: 'Paste your TMDB API key', test: 'Test key', keyOk: 'TMDB accepted the key', keyBad: 'TMDB did not accept that key', removeKey: 'Remove key',
+    keyMissing: 'Add a free TMDB API key to load posters, years and plot summaries.',
+    language: 'Language of this page', auto: 'Same as the dashboard',
+    folders: 'Folders on this phone', foldersHint: 'One folder per line. Typical: /storage/emulated/0/Movies. Files are read on the phone and never uploaded.',
+    streams: 'Stream links', streamsHint: 'One per line as Title | https://example.com/movie.mp4, or paste an M3U playlist. Only http(s) links are used.',
+    storageOff: 'MjaHome can read its own folders now. To use Movies, TV Shows or an SD card, grant All files access in the MjaHome app on the phone.',
+    storageOn: 'Folders here are readable.', volumes: 'Storage',
+    save: 'Save', saved: 'Library saved', cancel: 'Cancel', close: 'Close',
+    play: 'Play', resume: 'Resume', startOver: 'Start over', details: 'Details', openPlayer: 'Open in player', download: 'Download',
+    playerOpening: 'Opening your player…', codecHint: 'If the picture does not play here, use Open in player (VLC handles more formats).',
+    watched: 'Watched', resumeAt: 'Resuming at {0}', runtimeMin: '{0} min', episodeCount: '{0} episodes', episodeN: 'Episode {0}',
+    match: 'Fix match', matchTitle: 'Match this title', matchHint: 'Search TMDB with a different name, or choose whether it is a movie or a TV show.',
+    matchSearch: 'Search', matchType: 'Type', matchMovie: 'Movie', matchShow: 'TV show', matchAny: 'Movie or TV show', matchDone: 'Match updated', forgetMatch: 'Forget match',
+    stream: 'Stream', movie: 'Movie', show: 'Show', leftToWatch: '{0} left', scanQueued: 'Scanning your folders in the background',
+  },
+  'pt-BR': {
+    title: 'Filmes e séries', subtitle: 'Seus vídeos e links de transmissão, com capas e detalhes do TMDB. Tudo é lido no telefone e reproduzido aqui ou no seu player.',
+    settings: 'Configurar biblioteca', settingsTitle: 'Configurar biblioteca', scan: 'Procurar novamente', scanning: 'Procurando nas suas pastas…', matching: 'Buscando capas no TMDB…',
+    search: 'Buscar títulos', filter: 'Filtro', all: 'Tudo', movies: 'Filmes', tvShows: 'Séries', continueWatching: 'Continuar assistindo',
+    sortTitle: 'A–Z', sortNewest: 'Adicionados recentemente', sortYear: 'Lançamento mais recente',
+    emptyTitle: 'Sua biblioteca está vazia', emptyBody: 'Adicione as pastas com seus vídeos ou cole links de transmissão; o MjaHome encontra filmes e episódios.',
+    noMatch: 'Nada corresponde a essa busca.',
+    tmdbKey: 'Chave da API do TMDB', tmdbHint: 'Grátis em themoviedb.org → Configurações → API. A chave fica neste telefone; só o telefone fala com o TMDB. Capas e detalhes vêm do TMDB.',
+    keySaved: 'Chave salva — deixe em branco para mantê-la', keyPlaceholder: 'Cole a chave da API do TMDB', test: 'Testar chave', keyOk: 'O TMDB aceitou a chave', keyBad: 'O TMDB não aceitou essa chave', removeKey: 'Remover chave',
+    keyMissing: 'Adicione uma chave gratuita do TMDB para carregar capas, anos e sinopses.',
+    language: 'Idioma desta página', auto: 'Igual ao painel',
+    folders: 'Pastas neste telefone', foldersHint: 'Uma pasta por linha. Exemplo: /storage/emulated/0/Movies. Os arquivos são lidos no telefone e nunca enviados.',
+    streams: 'Links de transmissão', streamsHint: 'Um por linha como Título | https://example.com/movie.mp4, ou cole uma lista M3U. Apenas links http(s) são usados.',
+    storageOff: 'O MjaHome já lê as próprias pastas. Para usar Filmes, Séries ou um cartão SD, conceda Acesso a todos os arquivos no app MjaHome no telefone.',
+    storageOn: 'As pastas aqui podem ser lidas.', volumes: 'Armazenamento',
+    save: 'Salvar', saved: 'Biblioteca salva', cancel: 'Cancelar', close: 'Fechar',
+    play: 'Reproduzir', resume: 'Continuar', startOver: 'Do início', details: 'Detalhes', openPlayer: 'Abrir no player', download: 'Baixar',
+    playerOpening: 'Abrindo seu player…', codecHint: 'Se a imagem não tocar aqui, use Abrir no player (o VLC lê mais formatos).',
+    watched: 'Assistido', resumeAt: 'Continuando em {0}', runtimeMin: '{0} min', episodeCount: '{0} episódios', episodeN: 'Episódio {0}',
+    match: 'Corrigir correspondência', matchTitle: 'Corresponder este título', matchHint: 'Busque no TMDB com outro nome ou escolha se é filme ou série.',
+    matchSearch: 'Buscar', matchType: 'Tipo', matchMovie: 'Filme', matchShow: 'Série', matchAny: 'Filme ou série', matchDone: 'Correspondência atualizada', forgetMatch: 'Esquecer correspondência',
+    stream: 'Transmissão', movie: 'Filme', show: 'Série', leftToWatch: 'Faltam {0}', scanQueued: 'Procurando nas pastas em segundo plano',
+  },
+  it: {
+    title: 'Film e serie TV', subtitle: 'I tuoi video e link di streaming, con copertine e dettagli da TMDB. Tutto viene letto sul telefono e riprodotto qui o nel tuo lettore.',
+    settings: 'Impostazioni libreria', settingsTitle: 'Impostazioni libreria', scan: 'Ripeti scansione', scanning: 'Scansione delle cartelle…', matching: 'Recupero delle copertine da TMDB…',
+    search: 'Cerca titoli', filter: 'Filtro', all: 'Tutti', movies: 'Film', tvShows: 'Serie TV', continueWatching: 'Continua a guardare',
+    sortTitle: 'A–Z', sortNewest: 'Aggiunti di recente', sortYear: 'Uscita più recente',
+    emptyTitle: 'La tua libreria è vuota', emptyBody: 'Aggiungi le cartelle con i tuoi video, o incolla i link di streaming: MjaHome troverà film ed episodi.',
+    noMatch: 'Nessun risultato per questa ricerca.',
+    tmdbKey: 'Chiave API TMDB', tmdbHint: 'Gratuita su themoviedb.org → Impostazioni → API. La chiave resta su questo telefono; solo il telefono contatta TMDB. Copertine e dettagli vengono da TMDB.',
+    keySaved: 'Chiave salvata — lascia vuoto per tenerla', keyPlaceholder: 'Incolla la chiave API TMDB', test: 'Prova la chiave', keyOk: 'TMDB ha accettato la chiave', keyBad: 'TMDB non ha accettato la chiave', removeKey: 'Rimuovi chiave',
+    keyMissing: 'Aggiungi una chiave API TMDB gratuita per caricare copertine, anni e trame.',
+    language: 'Lingua di questa pagina', auto: 'Come la dashboard',
+    folders: 'Cartelle su questo telefono', foldersHint: 'Una cartella per riga. Tipico: /storage/emulated/0/Movies. I file vengono letti sul telefono e non caricati.',
+    streams: 'Link di streaming', streamsHint: 'Uno per riga come Titolo | https://example.com/movie.mp4, oppure incolla una playlist M3U. Sono usati solo link http(s).',
+    storageOff: "MjaHome può leggere le proprie cartelle. Per usare Movies, TV Shows o una scheda SD, concedi l'accesso a tutti i file nell'app MjaHome sul telefono.",
+    storageOn: 'Le cartelle qui sono leggibili.', volumes: 'Archiviazione',
+    save: 'Salva', saved: 'Libreria salvata', cancel: 'Annulla', close: 'Chiudi',
+    play: 'Riproduci', resume: 'Riprendi', startOver: "Dall'inizio", details: 'Dettagli', openPlayer: 'Apri nel lettore', download: 'Scarica',
+    playerOpening: 'Apertura del lettore…', codecHint: "Se l'immagine non parte qui, usa Apri nel lettore (VLC gestisce più formati).",
+    watched: 'Visto', resumeAt: 'Ripresa da {0}', runtimeMin: '{0} min', episodeCount: '{0} episodi', episodeN: 'Episodio {0}',
+    match: 'Correggi abbinamento', matchTitle: 'Abbina questo titolo', matchHint: 'Cerca su TMDB con un altro nome, o scegli se è un film o una serie TV.',
+    matchSearch: 'Cerca', matchType: 'Tipo', matchMovie: 'Film', matchShow: 'Serie TV', matchAny: 'Film o serie TV', matchDone: 'Abbinamento aggiornato', forgetMatch: 'Dimentica abbinamento',
+    stream: 'Stream', movie: 'Film', show: 'Serie', leftToWatch: 'Mancano {0}', scanQueued: 'Scansione delle cartelle in corso',
+  },
+  de: {
+    title: 'Filme & Serien', subtitle: 'Deine eigenen Videos und Stream-Links, mit Covern und Details von TMDB. Alles wird auf dem Telefon gelesen und hier oder in deinem Player abgespielt.',
+    settings: 'Bibliothek einrichten', settingsTitle: 'Bibliothek einrichten', scan: 'Erneut suchen', scanning: 'Ordner werden durchsucht…', matching: 'Cover werden von TMDB geladen…',
+    search: 'Titel suchen', filter: 'Filter', all: 'Alle', movies: 'Filme', tvShows: 'Serien', continueWatching: 'Weiterschauen',
+    sortTitle: 'A–Z', sortNewest: 'Zuletzt hinzugefügt', sortYear: 'Neueste Veröffentlichung',
+    emptyTitle: 'Deine Bibliothek ist leer', emptyBody: 'Füge die Ordner mit deinen Videos hinzu oder füge Stream-Links ein; MjaHome findet Filme und Folgen.',
+    noMatch: 'Keine Treffer für diese Suche.',
+    tmdbKey: 'TMDB-API-Schlüssel', tmdbHint: 'Kostenlos auf themoviedb.org → Einstellungen → API. Der Schlüssel bleibt auf diesem Telefon; nur das Telefon spricht mit TMDB. Cover und Details stammen von TMDB.',
+    keySaved: 'Schlüssel gespeichert – leer lassen, um ihn zu behalten', keyPlaceholder: 'TMDB-API-Schlüssel einfügen', test: 'Schlüssel prüfen', keyOk: 'TMDB akzeptiert den Schlüssel', keyBad: 'TMDB akzeptiert den Schlüssel nicht', removeKey: 'Schlüssel entfernen',
+    keyMissing: 'Füge einen kostenlosen TMDB-API-Schlüssel hinzu, um Cover, Jahre und Handlungen zu laden.',
+    language: 'Sprache dieser Seite', auto: 'Wie das Dashboard',
+    folders: 'Ordner auf diesem Telefon', foldersHint: 'Ein Ordner pro Zeile. Üblich: /storage/emulated/0/Movies. Dateien werden auf dem Telefon gelesen und nie hochgeladen.',
+    streams: 'Stream-Links', streamsHint: 'Einer pro Zeile als Titel | https://example.com/movie.mp4, oder füge eine M3U-Playlist ein. Nur http(s)-Links werden verwendet.',
+    storageOff: 'MjaHome kann seine eigenen Ordner lesen. Für Filme, Serien oder eine SD-Karte erteile in der MjaHome-App „Zugriff auf alle Dateien“.',
+    storageOn: 'Ordner hier sind lesbar.', volumes: 'Speicher',
+    save: 'Speichern', saved: 'Bibliothek gespeichert', cancel: 'Abbrechen', close: 'Schließen',
+    play: 'Abspielen', resume: 'Fortsetzen', startOver: 'Von vorn', details: 'Details', openPlayer: 'Im Player öffnen', download: 'Herunterladen',
+    playerOpening: 'Player wird geöffnet…', codecHint: 'Wenn das Bild hier nicht läuft, nutze Im Player öffnen (VLC kann mehr Formate).',
+    watched: 'Gesehen', resumeAt: 'Weiter bei {0}', runtimeMin: '{0} Min.', episodeCount: '{0} Folgen', episodeN: 'Folge {0}',
+    match: 'Zuordnung korrigieren', matchTitle: 'Diesen Titel zuordnen', matchHint: 'Suche bei TMDB mit einem anderen Namen oder wähle Film oder Serie.',
+    matchSearch: 'Suchen', matchType: 'Art', matchMovie: 'Film', matchShow: 'Serie', matchAny: 'Film oder Serie', matchDone: 'Zuordnung aktualisiert', forgetMatch: 'Zuordnung verwerfen',
+    stream: 'Stream', movie: 'Film', show: 'Serie', leftToWatch: 'Noch {0}', scanQueued: 'Ordner werden im Hintergrund durchsucht',
+  },
+  ar: {
+    title: 'الأفلام والمسلسلات', subtitle: 'مقاطع الفيديو وروابط البث الخاصة بك، مع أغلفة وتفاصيل من TMDB. تتم القراءة على الهاتف والتشغيل من هنا أو من مشغّلك.',
+    settings: 'إعدادات المكتبة', settingsTitle: 'إعدادات المكتبة', scan: 'إعادة الفحص', scanning: 'جارٍ فحص مجلداتك…', matching: 'جارٍ جلب الأغلفة من TMDB…',
+    search: 'ابحث عن عنوان', filter: 'تصفية', all: 'الكل', movies: 'الأفلام', tvShows: 'المسلسلات', continueWatching: 'متابعة المشاهدة',
+    sortTitle: 'أ–ي', sortNewest: 'أُضيف حديثًا', sortYear: 'الأحدث إصدارًا',
+    emptyTitle: 'مكتبتك فارغة', emptyBody: 'أضف المجلدات التي تحتوي على فيديوهاتك، أو الصق روابط البث، وسيجد MjaHome الأفلام والحلقات.',
+    noMatch: 'لا شيء يطابق هذا البحث.',
+    tmdbKey: 'مفتاح TMDB API', tmdbHint: 'مجاني من themoviedb.org ← Settings ← API. يبقى المفتاح على هذا الهاتف، والهاتف وحده يتصل بـ TMDB. الأغلفة والتفاصيل من TMDB.',
+    keySaved: 'المفتاح محفوظ — اتركه فارغًا للإبقاء عليه', keyPlaceholder: 'الصق مفتاح TMDB API', test: 'اختبار المفتاح', keyOk: 'قبل TMDB المفتاح', keyBad: 'لم يقبل TMDB هذا المفتاح', removeKey: 'إزالة المفتاح',
+    keyMissing: 'أضف مفتاح TMDB مجانيًا لتحميل الأغلفة والسنوات والملخصات.',
+    language: 'لغة هذه الصفحة', auto: 'مثل لوحة التحكم',
+    folders: 'المجلدات على هذا الهاتف', foldersHint: 'مجلد واحد في كل سطر. مثال: /storage/emulated/0/Movies. تُقرأ الملفات على الهاتف ولا تُرفع أبدًا.',
+    streams: 'روابط البث', streamsHint: 'رابط في كل سطر بالشكل Title | https://example.com/movie.mp4، أو الصق قائمة M3U. تُستخدم روابط http(s) فقط.',
+    storageOff: 'يستطيع MjaHome قراءة مجلداته الآن. لاستخدام الأفلام أو المسلسلات أو بطاقة SD، امنح الوصول إلى كل الملفات في تطبيق MjaHome على الهاتف.',
+    storageOn: 'المجلدات هنا قابلة للقراءة.', volumes: 'التخزين',
+    save: 'حفظ', saved: 'تم حفظ المكتبة', cancel: 'إلغاء', close: 'إغلاق',
+    play: 'تشغيل', resume: 'متابعة', startOver: 'من البداية', details: 'التفاصيل', openPlayer: 'فتح في المشغّل', download: 'تنزيل',
+    playerOpening: 'جارٍ فتح المشغّل…', codecHint: 'إذا لم تعمل الصورة هنا، استخدم فتح في المشغّل (VLC يدعم صيغًا أكثر).',
+    watched: 'شوهد', resumeAt: 'المتابعة من {0}', runtimeMin: '{0} دقيقة', episodeCount: '{0} حلقة', episodeN: 'الحلقة {0}',
+    match: 'تصحيح المطابقة', matchTitle: 'طابق هذا العنوان', matchHint: 'ابحث في TMDB باسم آخر، أو اختر إن كان فيلمًا أم مسلسلًا.',
+    matchSearch: 'بحث', matchType: 'النوع', matchMovie: 'فيلم', matchShow: 'مسلسل', matchAny: 'فيلم أو مسلسل', matchDone: 'تم تحديث المطابقة', forgetMatch: 'نسيان المطابقة',
+    stream: 'بث', movie: 'فيلم', show: 'مسلسل', leftToWatch: 'بقي {0}', scanQueued: 'جارٍ فحص مجلداتك في الخلفية',
+  },
+};
+function libraryLang() {
+  const saved = stored('libLang');
+  if (saved && libraryCopy[saved]) return saved;
+  const nav = (typeof navigator !== 'undefined' ? navigator.language : '').toLowerCase();
+  if (nav.startsWith('pt')) return 'pt-BR';
+  if (nav.startsWith('it')) return 'it';
+  if (nav.startsWith('de')) return 'de';
+  if (nav.startsWith('ar')) return 'ar';
+  return 'en';
+}
+const libText = () => libraryCopy[libraryLang()] || libraryCopy.en;
+const libFmt = (s, ...args) => String(s).replace(/\{(\d+)\}/g, (m, i) => args[+i] ?? '');
+const libSize = b => !b ? '' : b >= 1073741824 ? (b / 1073741824).toFixed(1) + ' GB' : b >= 1048576 ? Math.round(b / 1048576) + ' MB' : Math.round(b / 1024) + ' KB';
+const libClock = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0'); };
+const libSE = item => `S${String(item.season ?? 0).padStart(2, '0')}E${String(item.episode ?? 0).padStart(2, '0')}`;
+const libName = item => item?.displayTitle || item?.title || '';
+const libFind = id => (libx.data?.items || []).find(item => item.id === id);
+const libx = {data: null, q: '', filter: 'all', sort: 'title', open: new Set(), link: null, item: null, saveAt: 0, loaded: false};
+
+function localizeLibrary() {
+  const t = libText();
+  $$('[data-lib]').forEach(el => { const text = t[el.dataset.lib]; if (text) el.textContent = text; });
+  $$('[data-lib-ph]').forEach(el => { const text = t[el.dataset.libPh]; if (text) el.placeholder = text; });
+  $$('[data-lib-aria]').forEach(el => { const text = t[el.dataset.libAria]; if (text) el.setAttribute('aria-label', text); });
+  const search = $('#libSearch'), sort = $('#libSort'), filter = $('#libFilter');
+  if (search) { search.placeholder = t.search; search.setAttribute('aria-label', t.search); }
+  if (sort) sort.setAttribute('aria-label', t.filter);
+  if (filter) filter.setAttribute('aria-label', t.filter);
+}
+localizeLibrary();
+
+async function renderMovies() {
+  try {
+    libx.data = await api('library');
+    libx.loaded = true;
+    drawLibrary();
+  } catch (e) {
+    setHTML($('#libEmpty'), errCard(e));
+  }
+}
+
+function libPosterInner(item) {
+  const name = item?.meta?.poster;
+  const src = name ? apiBase() + 'library/poster/' + encodeURIComponent(name) : '';
+  return src ? `<img loading="lazy" src="${esc(src)}" alt="">` : `<span class="lib-fallback">${icon('play')}</span>`;
+}
+const libMovieCard = item => {
+  const t = libText();
+  const pct = item.duration > 0 && item.position > 0 ? Math.min(100, item.position / item.duration * 100) : 0;
+  const sub = [item.source === 'stream' ? t.stream : t.movie, item.displayYear || ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="lib-card" data-act="libDetails" data-id="${esc(item.id)}">
+    <span class="lib-poster">${libPosterInner(item)}
+      <span class="lib-hover">${icon('play')}</span>
+      ${item.watched ? `<span class="lib-badge">${esc(t.watched)}</span>` : ''}
+      ${pct > 1 && !item.watched ? `<span class="lib-progress"><i style="width:${pct}%"></i></span>` : ''}
+    </span>
+    <span class="lib-title ellipsis">${esc(libName(item))}</span>
+    <span class="lib-sub ellipsis">${esc(sub)}</span></button>`;
+};
+/** One row per episode, so a season stays compact inside a show card. */
+const libEpisodeRow = item => {
+  const t = libText();
+  const pct = item.duration > 0 && item.position > 0 ? Math.min(100, Math.round(item.position / item.duration * 100)) : 0;
+  const meta = [libSize(item.size), item.meta?.overview ? libFmt(t.runtimeMin, item.meta.runtime || 0) : ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="lib-ep" data-act="libPlay" data-id="${esc(item.id)}">
+    <span class="lib-ep-num">${libSE(item)}</span>
+    <span class="grow"><b>${esc(libFmt(t.episodeN, item.episode ?? 0))}</b><span class="hint ellipsis">${esc(meta)}</span></span>
+    <span class="lib-ep-pct">${item.watched ? esc(t.watched) : pct > 1 ? pct + '%' : ''}</span>${icon('play')}</button>`;
+};
+function libShowCard(group) {
+  const t = libText(), open = libx.open.has(group.key);
+  return `<div class="card lib-show">
+    <button type="button" class="lib-show-head" data-act="libToggleShow" data-series="${esc(group.key)}" aria-expanded="${open}">
+      <span class="lib-show-poster">${libPosterInner(group)}</span>
+      <span class="grow" style="min-width:0"><span class="lib-title ellipsis" style="display:block">${esc(group.name)}</span>
+        <span class="lib-sub">${esc(libFmt(t.episodeCount, group.items.length))}</span></span>
+      ${icon(open ? 'chev-up' : 'chev-down')}
+    </button>
+    ${open ? `<div class="lib-episodes">${group.items.map(libEpisodeRow).join('')}</div>` : ''}</div>`;
+}
+
+/** Groups episodes by series name; the poster and metadata are shared by the whole series. */
+function libShows(items) {
+  const groups = new Map();
+  for (const item of items.filter(x => x.kind === 'episode')) {
+    const name = item.series || libName(item);
+    const key = name.toLowerCase();
+    if (!groups.has(key)) groups.set(key, {key, name, items: [], meta: null});
+    const group = groups.get(key);
+    group.items.push(item);
+    if (!group.meta && item.meta) group.meta = item.meta;
+  }
+  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function drawLibrary() {
+  const t = libText(), data = libx.data;
+  if (!data || !$('#libMovies')) return;
+  const settings = data.settings || {};
+  const scanning = !!data.scanning;
+  const banner = scanning
+    ? notice('info', `${esc(t.scanning)}${data.matching ? ' ' + esc(t.matching) : ''}<span class="spinner" style="margin-left:8px"></span>`)
+    : data.error ? notice('bad', esc(data.error), `<button class="btn sm" data-act="libRescan">${esc(t.scan)}</button>`)
+    : !settings.hasKey ? notice('info', esc(t.keyMissing), `<button class="btn sm" data-act="libSettings">${esc(t.settings)}</button>`) : '';
+  setHTML($('#libNotice'), banner);
+
+  const q = libx.q.trim().toLowerCase();
+  const matches = item => !q || [libName(item), item.series, item.title].some(v => String(v || '').toLowerCase().includes(q));
+  const order = (a, b) => libx.sort === 'newest' ? (b.modified || 0) - (a.modified || 0)
+    : libx.sort === 'year' ? (b.displayYear || 0) - (a.displayYear || 0) : libName(a).localeCompare(libName(b));
+  const visible = (data.items || []).filter(matches);
+  const movies = visible.filter(x => x.kind === 'movie').sort(order);
+  const shows = libShows(visible).sort((a, b) => a.name.localeCompare(b.name));
+  const resume = visible.filter(x => x.position > 5 && !x.watched).sort((a, b) => (b.modified || 0) - (a.modified || 0)).slice(0, 12);
+
+  setHTML($('#libContinue'), resume.map(libMovieCard).join(''));
+  $('#libContinueBox').classList.toggle('hidden', !resume.length);
+
+  const showMovies = libx.filter !== 'episode';
+  const showShows = libx.filter !== 'movie';
+  setHTML($('#libMovies'), movies.map(libMovieCard).join(''));
+  $('#libMoviesBox').classList.toggle('hidden', !showMovies || !movies.length);
+  setHTML($('#libShows'), shows.map(libShowCard).join(''));
+  $('#libShowsBox').classList.toggle('hidden', !showShows || !shows.length);
+
+  const total = (data.items || []).length;
+  const empty = !total
+    ? emptyState('play', `<b>${esc(t.emptyTitle)}</b><div class="hint" style="margin-top:4px">${esc(t.emptyBody)}</div>`,
+      `<div style="margin-top:12px"><button class="btn primary" data-act="libSettings">${icon('settings')}${esc(t.settings)}</button></div>`)
+    : !movies.length && !shows.length && !resume.length
+      ? emptyState('play', esc(t.noMatch), `<button class="btn sm" data-act="libClearSearch">${esc(t.all)}</button>`) : '';
+  setHTML($('#libEmpty'), empty);
+}
+
+function libSettings() {
+  const t = libText(), settings = libx.data?.settings || {};
+  const storage = settings.storage || {};
+  const volumes = (storage.volumes || []).map(v => `<span class="chip">${icon('disk')}${esc(v.label)}</span>`).join('');
+  const storageNote = storage.access
+    ? `<div class="hint">${esc(t.storageOn)} ${volumes}</div>`
+    : notice('info', esc(t.storageOff));
+  const langs = [['', t.auto], ['en', 'English'], ['pt-BR', 'Português (Brasil)'], ['it', 'Italiano'], ['de', 'Deutsch'], ['ar', 'العربية']];
+  formDialog({
+    title: t.settingsTitle, confirm: t.save, cancel: t.cancel, wide: true, locale: libraryLang(),
+    body: `<p class="hint">${esc(t.tmdbHint)}</p>
+      <label class="field">${esc(t.tmdbKey)}<input name="tmdbKey" type="password" autocomplete="off" spellcheck="false" class="mono" placeholder="${esc(settings.hasKey ? t.keySaved : t.keyPlaceholder)}"></label>
+      <div class="row" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn ghost sm" data-act="libTestKey">${esc(t.test)}</button>
+        ${settings.hasKey ? `<button type="button" class="btn ghost sm danger" data-act="libClearKey">${esc(t.removeKey)}</button>` : ''}
+        <span class="hint" id="libKeyMsg" role="status"></span></div>
+      <label class="field">${esc(t.language)}<select name="lang">${langs.map(([id, name]) => `<option value="${id}"${(stored('libLang') || '') === id ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
+      <label class="field">${esc(t.folders)}<textarea name="folders" rows="4" class="mono" spellcheck="false" autocomplete="off">${esc((settings.folders || []).join('\n'))}</textarea></label>
+      <div class="hint">${esc(t.foldersHint)}</div>
+      ${storageNote}
+      <label class="field">${esc(t.streams)}<textarea name="streams" rows="6" class="mono" spellcheck="false" autocomplete="off">${esc(settings.streams || '')}</textarea></label>
+      <div class="hint">${esc(t.streamsHint)}</div>`,
+    submit: async form => {
+      const body = {
+        folders: form.elements.folders.value.split('\n').map(s => s.trim()).filter(Boolean),
+        streams: form.elements.streams.value,
+      };
+      const key = form.elements.tmdbKey.value.trim();
+      if (key) body.tmdbKey = key;
+      store('libLang', form.elements.lang.value || null);
+      localizeLibrary();
+      await api('library/settings', {method: 'POST', body});
+      toast(t.saved);
+      libx.data = null;
+      refresh();
+    },
+  });
+}
+
+async function libTestKey(button) {
+  const form = button.closest('form'), field = form?.querySelector('[name="tmdbKey"]'), out = $('#libKeyMsg');
+  const t = libText();
+  if (out) out.textContent = '…';
+  try {
+    const result = await api('library/test', {method: 'POST', body: {key: field?.value.trim() || ''}});
+    if (out) out.textContent = result.ok ? t.keyOk : (result.error || t.keyBad);
+  } catch (e) { if (out) out.textContent = e.message; }
+}
+
+async function libClearKey() {
+  const t = libText();
+  if (!await ask({title: t.removeKey, confirm: t.removeKey, danger: true})) return;
+  try {
+    await api('library/settings', {method: 'POST', body: {tmdbKey: ''}});
+    toast(t.saved);
+    libx.data = null;
+    refresh();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function libRescan() {
+  const t = libText();
+  try {
+    await api('library/scan', {method: 'POST'});
+    toast(t.scanQueued);
+    libx.data = null;
+    refresh();
+  } catch (e) { toast(e.message, true); }
+}
+
+/** The signed URL the phone issues for this item: used by both the page and an external player. */
+function libStreamUrl(link) {
+  const path = String(link?.path || '').replace(/^\/api\//, '');
+  return new URL(apiBase() + path, location.href).href;
+}
+
+function libSaveProgress(force) {
+  const video = $('#libVideo'), id = video?.dataset.id;
+  if (!id || !video.duration || !isFinite(video.duration)) return;
+  const now = Date.now();
+  if (!force && now - libx.saveAt < 10000) return;
+  libx.saveAt = now;
+  const seconds = video.currentTime, duration = video.duration;
+  api('library/progress', {method: 'POST', body: {id, seconds, duration}}).then(() => {
+    const item = libFind(id);
+    if (item) { item.position = seconds; item.duration = duration; item.watched = seconds / duration >= 0.95; }
+  }).catch(() => {});
+}
+
+async function libPlay(id) {
+  const item = libFind(id);
+  if (!item) return;
+  const t = libText();
+  if ($('#libDetails').open) $('#libDetails').close();
+  try {
+    const link = await api('library/link', {method: 'POST', body: {id}});
+    libx.link = link;
+    libx.item = item;
+    const url = libStreamUrl(link);
+    const video = $('#libVideo');
+    video.dataset.id = id;
+    video.src = url;
+    $('#libPlayTitle').textContent = libName(item);
+    $('#libPlayHint').textContent = t.codecHint;
+    const download = $('#libDownload');
+    download.href = url + (url.includes('?') ? '&' : '?') + 'download=1';
+    download.classList.toggle('hidden', item.source !== 'folder');
+    const resumeAt = item.position > 5 && !item.watched ? item.position : 0;
+    if (resumeAt) {
+      video.addEventListener('loadedmetadata', () => { try { video.currentTime = resumeAt; } catch (e) {} }, {once: true});
+      toast(libFmt(t.resumeAt, libClock(resumeAt)));
+    }
+    $('#libPlayer').showModal();
+    video.play().catch(() => {});
+  } catch (e) { toast(e.message, true); }
+}
+
+/** In the MjaHome app this asks Android for a video player; in a browser it opens a new tab. */
+function libExternal(id) {
+  const t = libText();
+  const item = id ? libFind(id) : libx.item;
+  const go = link => {
+    const url = libStreamUrl(link);
+    if (/MjaHomeApp/.test(navigator.userAgent)) {
+      location.href = 'mjahome://play?url=' + encodeURIComponent(url);
+      toast(t.playerOpening);
+    } else {
+      window.open(url, '_blank', 'noopener');
+    }
+  };
+  if (libx.link && (!id || libx.item?.id === id)) return go(libx.link);
+  if (!item) return;
+  api('library/link', {method: 'POST', body: {id: item.id}}).then(link => { libx.link = link; libx.item = item; go(link); }).catch(e => toast(e.message, true));
+}
+
+function libOpenDetails(id) {
+  const item = libFind(id);
+  if (!item) return;
+  const t = libText(), meta = item.meta || {};
+  const poster = meta.poster
+    ? `<img src="${esc(apiBase() + 'library/poster/' + encodeURIComponent(meta.poster))}" alt="">`
+    : `<div style="aspect-ratio:2/3;display:grid;place-items:center;color:var(--muted)">${icon('play')}</div>`;
+  const facts = [];
+  if (item.displayYear) facts.push(`<span class="chip">${esc(item.displayYear)}</span>`);
+  if (meta.rating > 0) facts.push(`<span class="chip">★ ${Number(meta.rating).toFixed(1)}</span>`);
+  if (meta.runtime > 0) facts.push(`<span class="chip">${esc(libFmt(t.runtimeMin, meta.runtime))}</span>`);
+  if (meta.genres?.length) facts.push(`<span class="chip">${esc(meta.genres.join(' · '))}</span>`);
+  if (item.kind === 'episode') facts.push(`<span class="chip">${libSE(item)}</span>`);
+  facts.push(`<span class="chip">${icon(item.source === 'stream' ? 'globe' : 'folder')}${esc(item.source === 'stream' ? t.stream : libSize(item.size))}</span>`);
+  const left = item.duration > 0 && item.position > 0 && !item.watched ? libFmt(t.leftToWatch, libClock(item.duration - item.position)) : '';
+  setHTML($('#libDetailsBody'), `<div class="lib-details">
+    <div class="lib-details-poster">${poster}</div>
+    <div class="grow"><div class="lib-facts">${facts.join('')}</div>
+      ${meta.overview ? `<p class="lib-overview">${esc(meta.overview)}</p>` : `<p class="hint">${esc(t.matchHint)}</p>`}
+      ${left ? `<div class="hint">${esc(left)}</div>` : ''}
+      ${item.source === 'stream' ? '' : `<div class="hint lib-key mono">${esc(item.title)}${item.ext ? '.' + esc(item.ext) : ''}</div>`}
+      ${meta.tmdbId ? `<div class="hint">TMDB #${esc(String(meta.tmdbId))}${meta.type ? ' · ' + esc(meta.type === 'tv' ? t.show : t.movie) : ''}</div>` : ''}
+    </div></div>`);
+  setHTML($('#libDetailsFoot'), `
+    <button class="btn primary" data-act="libPlay" data-id="${esc(item.id)}">${icon('play')}${esc(item.position > 5 && !item.watched ? t.resume : t.play)}</button>
+    <button class="btn" data-act="libExternal" data-id="${esc(item.id)}">${icon('external')}${esc(t.openPlayer)}</button>
+    <button class="btn ghost" data-act="libMatch" data-id="${esc(item.id)}">${icon('sparkle')}${esc(t.match)}</button>
+    ${meta.tmdbId ? `<button class="btn ghost" data-act="libForget" data-id="${esc(item.id)}">${icon('eraser')}${esc(t.forgetMatch)}</button>` : ''}
+    <div class="grow"></div><button class="btn" data-act="libCloseDetails">${esc(t.close)}</button>`);
+  libx.item = item;
+  libx.link = null;
+  $('#libDetailsTitle').textContent = libName(item);
+  $('#libDetails').showModal();
+}
+
+function libMatch(id) {
+  const item = libFind(id);
+  if (!item) return;
+  const t = libText();
+  formDialog({
+    title: t.matchTitle, confirm: t.matchSearch, cancel: t.cancel, locale: libraryLang(),
+    body: `<p class="hint">${esc(t.matchHint)}</p>
+      <label class="field">${esc(t.matchSearch)}<input name="query" required value="${esc(libName(item))}" autocomplete="off" spellcheck="false"></label>
+      <label class="field">${esc(t.matchType)}<select name="type">
+        <option value="multi">${esc(t.matchAny)}</option>
+        <option value="movie">${esc(t.matchMovie)}</option>
+        <option value="tv">${esc(t.matchShow)}</option></select></label>`,
+    submit: async form => {
+      const updated = await api('library/match', {method: 'POST', body: {id, query: form.elements.query.value.trim(), type: form.elements.type.value}});
+      if (libx.data?.items) libx.data.items = libx.data.items.map(x => x.id === id ? {...x, ...updated} : x);
+      toast(t.matchDone);
+      drawLibrary();
+      setTimeout(() => libOpenDetails(id), 0);
+    },
+  });
+}
+
+async function libForget(id) {
+  const t = libText();
+  try {
+    const updated = await api('library/forget', {method: 'POST', body: {id}});
+    if (libx.data?.items) libx.data.items = libx.data.items.map(x => x.id === id ? {...x, ...updated} : x);
+    $('#libDetails').close();
+    drawLibrary();
+    toast(t.matchDone);
+  } catch (e) { toast(e.message, true); }
+}
+
+// The player saves its position as it goes, and stops the decoder as soon as it closes.
+$('#libVideo').addEventListener('timeupdate', () => libSaveProgress(false));
+$('#libVideo').addEventListener('pause', () => libSaveProgress(true));
+$('#libVideo').addEventListener('ended', () => libSaveProgress(true));
+$('#libPlayer').addEventListener('close', () => {
+  libSaveProgress(true);
+  const video = $('#libVideo');
+  video.pause(); video.removeAttribute('src'); video.dataset.id = ''; video.load();
+});
+
+Object.assign(ACT, {
+  libSettings,
+  libRescan,
+  libTestKey: b => libTestKey(b),
+  libClearKey: () => libClearKey(),
+  libPlay: b => libPlay(b.dataset.id),
+  libExternal: b => libExternal(b.dataset.id),
+  libDetails: b => libOpenDetails(b.dataset.id),
+  libMatch: b => libMatch(b.dataset.id),
+  libForget: b => libForget(b.dataset.id),
+  libClosePlayer: () => $('#libPlayer').close(),
+  libCloseDetails: () => $('#libDetails').close(),
+  libStartOver() { const v = $('#libVideo'); v.currentTime = 0; v.play().catch(() => {}); },
+  libFilter(b) {
+    libx.filter = b.dataset.filter || 'all';
+    $$('#libFilter button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === libx.filter)));
+    drawLibrary();
+  },
+  libToggleShow(b) {
+    const key = b.dataset.series || '';
+    if (libx.open.has(key)) libx.open.delete(key); else libx.open.add(key);
+    drawLibrary();
+  },
+  libClearSearch() { libx.q = ''; const s = $('#libSearch'); if (s) s.value = ''; drawLibrary(); },
+});
+INP.libSearch = el => { libx.q = el.value; drawLibrary(); };
+CHG.libSort = el => { libx.sort = el.value; drawLibrary(); };
+registerPage('movies', renderMovies, 0);
+
 // ---- End console UI -----------------------------------------------------------------------
 
 // ---- Databases -------------------------------------------------------------------------

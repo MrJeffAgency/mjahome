@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
 /** Uses the existing local dashboard and its expiring HttpOnly session, without a JS bridge. */
 class DashboardActivity : MobileActivity() {
     companion object {
-        private val pages = setOf("overview", "modules", "files", "ai", "deploys", "cluster", "camera", "ssh", "settings")
+        private val pages = setOf("overview", "modules", "movies", "files", "ai", "deploys", "cluster", "camera", "ssh", "settings")
         fun open(activity: Activity, page: String) {
             activity.startActivity(Intent(activity, DashboardActivity::class.java).putExtra("page", page))
         }
@@ -78,13 +78,27 @@ class DashboardActivity : MobileActivity() {
             settings.allowFileAccess = false
             settings.allowContentAccess = true // User-selected document uploads.
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            // The Movies page only offers "Open in player" inside the app, where Android can ask for VLC.
+            if (!settings.userAgentString.contains(" MjaHomeApp")) settings.userAgentString += " MjaHomeApp"
             CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                    val url = request.url.toString()
-                    if (PhoneSettings.isPanelUrl(url, port)) return false
-                    if (request.isForMainFrame && request.url.scheme in setOf("http", "https")) {
-                        runCatching { startActivity(Intent(Intent.ACTION_VIEW, request.url)) }
+                    val url = request.url
+                    // "Open in player" on the Movies page: hand the signed stream link to Android.
+                    if (url.scheme == "mjahome") {
+                        if (request.isForMainFrame) {
+                            val target = runCatching { Uri.parse(url.getQueryParameter("url").orEmpty()) }.getOrNull()
+                            if (target != null && target.scheme in setOf("http", "https")) {
+                                runCatching { startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(target, "video/*")) }
+                                    .onFailure { Toast.makeText(this@DashboardActivity, "Install a video player such as VLC", Toast.LENGTH_LONG).show() }
+                            }
+                        }
+                        return true
+                    }
+                    val href = url.toString()
+                    if (PhoneSettings.isPanelUrl(href, port)) return false
+                    if (request.isForMainFrame && url.scheme in setOf("http", "https")) {
+                        runCatching { startActivity(Intent(Intent.ACTION_VIEW, url)) }
                     }
                     return true
                 }

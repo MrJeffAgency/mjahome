@@ -15,7 +15,7 @@ const CSP = "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.wav': 'audio/wav', '.webm': 'video/webm'};
 // Direct links: a dashboard menu is also served on its own path (mirrors DirectLinksCore.kt).
 // "mcp" is left out because /mcp belongs to MCP clients, not to a dashboard page.
-const TAB_PATHS = ['overview', 'modules', 'deploys', 'mail', 'files', 'databases', 'documents', 'network', 'wol',
+const TAB_PATHS = ['overview', 'modules', 'deploys', 'mail', 'movies', 'files', 'databases', 'documents', 'network', 'wol',
   'domains', 'request-logs', 'ddns', 'firewall', 'repeater', 'camera', 'cameras', 'cluster', 'desktop', 'battery', 'ai', 'ssh', 'settings'];
 const isTabPath = pathname => TAB_PATHS.includes(pathname.replace(/\/$/, '').slice(1));
 const fail = (code, message) => { throw Object.assign(new Error(message), {code}); };
@@ -386,6 +386,89 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800} =
     }
     return false;
   }
+  /** Movies & TV: one cached scan on the phone, plus signed playback links and poster bytes. */
+  function libraryRoute(p, s, method, b, req, res, url) {
+    const lib = p.library, action = s.join('/');
+    const itemById = id => lib.items.find(x => x.id === id);
+    const itemJson = item => F.libraryItemJson(lib, item);
+    if (method === 'GET' && !action) return send(res, F.libraryJson(p));
+    if (method === 'GET' && action === 'settings') return send(res, F.librarySettings(p));
+    if (method === 'POST' && action === 'settings') {
+      if ('folders' in b) {
+        const raw = Array.isArray(b.folders) ? b.folders : String(b.folders || '').split('\n');
+        const clean = [...new Set(raw.map(x => String(x).trim()).filter(Boolean))];
+        if (clean.length > 16) fail(400, 'Use at most 16 folders');
+        lib.folders = clean;
+      }
+      if ('streams' in b) lib.streams = String(b.streams || '');
+      if ('tmdbKey' in b) {
+        const key = String(b.tmdbKey || '').trim();
+        if (key && !/^[a-f0-9]{32}$/i.test(key)) fail(400, "That doesn't look like a TMDB API key");
+        lib.hasKey = !!key;
+      }
+      return send(res, F.librarySettings(p));
+    }
+    if (method === 'POST' && action === 'scan') {
+      lib.scanning = true;
+      later(() => { lib.scanning = false; lib.scannedAt = Date.now(); }, Math.max(20, Math.floor(delayMs / 4)));
+      return send(res, {ok: true, scanning: true});
+    }
+    if (method === 'POST' && action === 'match') {
+      const item = need(itemById(b.id), "That title isn't in the library any more");
+      if (!lib.hasKey) fail(400, 'Add a TMDB API key first');
+      const query = String(b.query || '').trim() || (item.kind === 'episode' ? (item.series || item.title) : item.title);
+      if (!query) fail(400, 'Enter a title to search for');
+      const type = b.type === 'tv' || b.type === 'movie' ? b.type : (item.kind === 'episode' ? 'tv' : 'movie');
+      item.meta = {...item.meta, tmdbId: 424242, type, title: query, year: (item.meta?.year || item.year) || 2024,
+        poster: F.posterName(query), rating: 7.2, runtime: type === 'tv' ? 50 : 105,
+        genres: ['Drama'], overview: `Matched ${query} in the demo TMDB cache.`};
+      return send(res, itemJson(item));
+    }
+    if (method === 'POST' && action === 'forget') {
+      const item = need(itemById(b.id), "That title isn't in the library any more");
+      delete item.meta;
+      return send(res, itemJson(item));
+    }
+    if (method === 'POST' && action === 'link') {
+      const item = need(itemById(b.id), "That title isn't in the library any more");
+      const expires = Math.floor(Date.now() / 1000) + 6 * 3600;
+      const signature = crypto.createHmac('sha256', 'demo-library').update(`${item.id}:${expires}`).digest('hex').slice(0, 32);
+      return send(res, {path: `/api/library/stream/${encodeURIComponent(item.id)}?e=${expires}&s=${signature}`,
+        title: item.title, mime: item.mime || 'video/mp4', expires});
+    }
+    if (method === 'POST' && action === 'progress') {
+      if (!b.id || String(b.id).length > 64) fail(400, 'Invalid item');
+      const seconds = Number(b.seconds) || 0, duration = Number(b.duration) || 0;
+      if (seconds < 5) delete lib.progress[b.id]; else lib.progress[b.id] = {seconds, duration};
+      return send(res, {ok: true});
+    }
+    if (method === 'POST' && action === 'test') {
+      const key = String(b.key || '').trim() || (lib.hasKey ? 'demo-key' : '');
+      if (!key) return send(res, {ok: false, error: 'Add a TMDB API key first'});
+      if (key === 'bad') return send(res, {ok: false, error: 'TMDB did not accept that key'});
+      return send(res, {ok: true});
+    }
+    if (method === 'GET' && s.length === 2 && s[0] === 'stream') {
+      const item = need(itemById(s[1]), "That title isn't in the library any more (rescan if you moved it)");
+      const data = Buffer.from(`demo stream for ${item.title}`);
+      const headers = {'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', 'Content-Type': item.mime || 'video/mp4',
+        'Content-Disposition': `${url.searchParams.get('download') === '1' ? 'attachment' : 'inline'}; filename*=UTF-8''${encodeURIComponent(item.title)}`};
+      // Same range handling as Download above, so a <video> can seek in the demo.
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      if (range) {
+        const start = range[1] ? +range[1] : Math.max(0, data.length - +range[2]);
+        const end = range[1] && range[2] ? Math.min(+range[2], data.length - 1) : data.length - 1;
+        if (start > end || start >= data.length) return send(res, Buffer.alloc(0), 416, {'Content-Range': `bytes */${data.length}`});
+        return send(res, data.subarray(start, end + 1), 206, {...headers, 'Content-Range': `bytes ${start}-${end}/${data.length}`});
+      }
+      return send(res, data, 200, headers);
+    }
+    if (method === 'GET' && s.length === 2 && s[0] === 'poster') {
+      if (!F.isPosterName(s[1])) fail(404, 'not found');
+      return send(res, F.frame(2), 200, {'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=604800, immutable'});
+    }
+    return false;
+  }
   async function route(req, res) {
     const url = new URL(req.url, 'http://localhost'), method = req.method;
     const shareAsset = S.ASSETS[url.pathname];
@@ -422,7 +505,9 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800} =
     }
     const {body: b, raw} = await readBody(req);
     if (url.pathname === '/api/login' && method === 'POST') { if (b.password !== cluster.self.password) fail(401, 'Wrong password'); return newSession(res); }
-    if (!authorized(req)) fail(401, 'Log in first');
+    // Signed playback links are for external players (VLC), so they skip the session check.
+    const signedStream = method === 'GET' && /^\/api\/library\/stream\/[^/]+$/.test(url.pathname) && url.searchParams.has('e') && url.searchParams.has('s');
+    if (!authorized(req) && !signedStream) fail(401, 'Log in first');
     let s = url.pathname.slice(5).split('/').filter(Boolean).map(decodeURIComponent), p = cluster.self;
     if (s[0] === 'nodes') { p = phoneById(s[1]); if (!p.online) fail(502, `${p.name} is offline or unreachable`); s = s.slice(2); }
     const action = s.join('/');
@@ -740,6 +825,7 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800} =
       later(() => { p.update.done = p.update.total; p.update.state = 'installing'; later(() => { p.version = p.update.latest.version; p.update.state = 'idle'; }); }); return send(res, ok);
     }
     if (s[0] === 'files' && filesRoute(p, s.slice(1), method, b, raw, req, res, url) !== false) return;
+    if (s[0] === 'library' && libraryRoute(p, s.slice(1), method, b, req, res, url) !== false) return;
     if (s[0] === 'camera' && await cameraRoute(p, s.slice(1), method, b, req, res, url) !== false) return;
     if (s[0] === 'ai' && aiRoute(p, s.slice(1), method, b, req, res) !== false) return;
     if (s[0] === 'network' && networkRoute(p, s.slice(1), method, b, res) !== false) return;

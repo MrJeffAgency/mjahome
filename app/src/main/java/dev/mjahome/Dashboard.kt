@@ -44,6 +44,7 @@ class Dashboard(private val ctx: Context) {
     private val ddns = Ddns(ctx)
     private val uiPrefs = UiPrefs(java.io.File(paths.root, "ui-prefs.json"))
     private val directShare = DirectShare(lanNetworks = ::shareNetworks)
+    private val library = Library(ctx, paths)
 
     fun start() {
         http.start()
@@ -123,6 +124,11 @@ class Dashboard(private val ctx: Context) {
             return Response.error(403, "Use the dashboard from its own address")
         }
         if (r.path == "/api/login" && r.method == "POST") return login(r)
+        // A signed, short-lived playback link lets an external player (VLC) stream a title
+        // without a dashboard session. The signature is checked before asking for one.
+        if (r.method == "GET" && r.path.startsWith("/api/library/stream/") && library.streamAllowed(r)) {
+            return library.handle(r, listOf("stream", r.path.removePrefix("/api/library/stream/")))
+        }
         authorized(r)?.let { return it }
         val seg = r.path.removePrefix("/api/").split('/')
         if (seg[0] == "nodes" && seg.size >= 3) return cluster.proxy(r, seg[1], seg.drop(2)) { sessionValid(r) }
@@ -226,6 +232,7 @@ class Dashboard(private val ctx: Context) {
                 Response.json(JSONObject().put("ok", true), headers = mapOf("Set-Cookie" to "$COOKIE=; Max-Age=0; Path=/; HttpOnly; SameSite=Strict"))
             }
             seg.firstOrNull() == "camera" -> cameraRoute(r, seg.drop(1))
+            seg.firstOrNull() == "library" -> library.handle(r, seg.drop(1))
             seg.firstOrNull() == "ai" && seg.getOrNull(1) in setOf("routines", "briefs", "speak") -> routines.handle(r, seg.drop(1))
             seg.firstOrNull() == "ai" -> ai.handle(r, seg.drop(1))
             seg.firstOrNull() == "wol" -> wol.handle(r, seg.drop(1))

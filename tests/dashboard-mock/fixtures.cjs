@@ -99,6 +99,68 @@ function walk(root, rel, parent = false) {
 }
 const treeSize = n => n.dir ? n.children.reduce((s, c) => s + treeSize(c), 0) : n.size;
 
+// ---- Movies & TV library ---------------------------------------------------------------------
+// Shapes mirror Library.kt: items carry their TMDB metadata and the progress saved on the phone.
+const LIBRARY_IDS = {
+  bunny: '6f1c2a9b8d7e5f4031223344',
+  sintel: '7a2d3b0c9e8f6172839405a6',
+  alps: '8b3e4c1daf90628374859607',
+  planet1: '9c4f5d2e0a81739485960718',
+  planet2: 'ad506e3f1b92840596a71829',
+};
+/** A 32-hex poster name plus ".jpg", as LibraryCore.posterName writes them. */
+const posterName = seed => crypto.createHash('sha256').update('poster:' + seed).digest('hex').slice(0, 32) + '.jpg';
+const isPosterName = name => /^[a-f0-9]{32}\.jpg$/.test(String(name || ''));
+
+/** One folder movie, one folder movie with no match yet, one stream, and a two-episode show. */
+function librarySeed() {
+  const bunny = now() - 40 * DAY, sintel = now() - 31 * DAY, alps = now() - 8 * DAY, planet = now() - 20 * DAY;
+  return [
+    {id: LIBRARY_IDS.bunny, title: 'Big Buck Bunny', series: '', kind: 'movie', season: null, episode: null, year: 2008,
+      source: 'folder', size: 1_442_118_656, modified: bunny, ext: 'mkv', mime: 'video/x-matroska',
+      meta: {tmdbId: 10378, type: 'movie', title: 'Big Buck Bunny', year: 2008, poster: posterName('Big Buck Bunny'),
+        rating: 6.5, runtime: 10, genres: ['Animation', 'Comedy', 'Family'],
+        overview: 'A giant rabbit takes revenge on three rodents who bully him, in the open-source short film from the Blender Foundation.'}},
+    {id: LIBRARY_IDS.sintel, title: 'Sintel', series: '', kind: 'movie', season: null, episode: null, year: 2010,
+      source: 'folder', size: 812_331_008, modified: sintel, ext: 'mp4', mime: 'video/mp4'},
+    {id: LIBRARY_IDS.alps, title: 'The Alps', series: '', kind: 'movie', season: null, episode: null, year: 2024,
+      source: 'stream', size: 0, modified: alps, ext: '', mime: 'video/mp4',
+      meta: {tmdbId: 55123, type: 'movie', title: 'The Alps', year: 2024, poster: posterName('The Alps'),
+        rating: 7.4, runtime: 96, genres: ['Documentary'], overview: 'A slow flight over the highest peaks of the Alps.'}},
+    {id: LIBRARY_IDS.planet1, title: 'From Pole to Pole', series: 'Planet Earth', kind: 'episode', season: 1, episode: 1, year: 2006,
+      source: 'folder', size: 734_003_200, modified: planet, ext: 'mkv', mime: 'video/x-matroska',
+      meta: {tmdbId: 4614, type: 'tv', title: 'Planet Earth', year: 2006, poster: posterName('Planet Earth'),
+        rating: 8.7, runtime: 58, genres: ['Documentary'], overview: 'The first episode follows the sun across the planet.'}},
+    {id: LIBRARY_IDS.planet2, title: 'Mountains', series: 'Planet Earth', kind: 'episode', season: 1, episode: 2, year: 2006,
+      source: 'folder', size: 719_847_424, modified: planet + 1000, ext: 'mkv', mime: 'video/x-matroska',
+      meta: {tmdbId: 4614, type: 'tv', title: 'Planet Earth', year: 2006, poster: posterName('Planet Earth'),
+        rating: 8.7, runtime: 58, genres: ['Documentary'], overview: 'Life at altitude, from snow leopards to flamingos.'}},
+  ];
+}
+function libraryItemJson(lib, item) {
+  const {meta: rawMeta, ...rest} = item;
+  const meta = rawMeta && !rawMeta.miss ? rawMeta : null;
+  const progress = lib.progress[item.id];
+  const out = {...rest, displayTitle: meta?.title || item.title, displayYear: (meta?.year || item.year) || null};
+  if (meta) out.meta = meta;
+  if (progress) {
+    out.position = progress.seconds;
+    out.duration = progress.duration;
+    out.watched = progress.duration > 0 && progress.seconds / progress.duration >= 0.95;
+  }
+  return out;
+}
+function libraryJson(p) {
+  const lib = p.library;
+  const items = lib.items.map(item => libraryItemJson(lib, item));
+  return {items, settings: librarySettings(p), scanning: lib.scanning, matching: lib.matching,
+    error: lib.error, total: items.length, scannedAt: lib.scannedAt};
+}
+function librarySettings(p) {
+  const lib = p.library;
+  return {folders: lib.folders, streams: lib.streams, hasKey: lib.hasKey, storage: lib.storage};
+}
+
 // ---- A phone -------------------------------------------------------------------------------
 /**
  * variant 'self' is the phone serving the dashboard; 'member' a phone in its cluster.
@@ -218,6 +280,15 @@ function createPhone({id, name, model, ips, variant = 'self', online = true, and
       {id: 'b2c3d4e5f6a1', name: 'NAS', mac: '00:11:32:aa:bb:cc', host: '192.168.1.10', broadcast: '192.168.1.255'},
       {id: 'c3d4e5f6a1b2', name: 'Office workstation', mac: 'd8:bb:c1:01:02:03', host: '', broadcast: ''},
     ] : [],
+    library: {
+      folders: self ? ['/storage/emulated/0/Movies', '/storage/emulated/0/TV Shows'] : [],
+      streams: self ? 'The Alps | https://example.com/movies/the-alps.mp4' : '',
+      hasKey: self,
+      storage: {access: self, volumes: self ? [{label: 'Internal storage', path: '/storage/emulated/0'}] : []},
+      scanning: false, matching: false, error: null, scannedAt: now() - 5 * 60_000,
+      items: self ? librarySeed() : [],
+      progress: self ? {[LIBRARY_IDS.bunny]: {seconds: 240, duration: 600}} : {},
+    },
     network: {enabled: self, installing: false, jobs: {}, discovery: {running: false, devices: [], started: 0}, serverUntil: 0},
     camera: {
       cameras: [
@@ -712,4 +783,5 @@ module.exports = {
   tailscaleServeRoutes, tailscaleRouteConflicts, saveAppRoutes, FUNNEL_PORTS,
   aiJson, aiModels, aiAlias, routinesJson, nextRun, wolJson, batteryGuardJson, maskUrl, networkJson, cameraJson, cameraState, updateJson,
   frame, pcm, wav, crc32, serviceNames,
+  LIBRARY_IDS, posterName, isPosterName, libraryJson, librarySettings, libraryItemJson,
 };

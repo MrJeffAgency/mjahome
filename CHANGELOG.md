@@ -5,6 +5,14 @@ What changed in each MjaHome release, newest first. Each release also has fuller
 
 ## Unreleased
 
+## 1.4.2
+
+- Fix RomM's database service (“mysql: not found”, exit 127): the 1.4.1 init script used the `mysql`/`mysqladmin` client names, which no longer exist in the MariaDB 11.4 image (only `mariadb`/`mariadb-admin`). The script now detects the client names that are present.
+- Update the pinned apps that had fallen behind upstream: Audiobookshelf 2.39.0, Immich server v3.4.2, n8n 3.5.6, Fireshare 1.10.0-lite, Sonarr develop 5.0.0.3119, Stalwart 1.2.4 / stalwart-cli 2.0.1, filex 0.68.2, and RomM's MariaDB 11.4.14. RomM 5.5.2, Seerr, Prowlarr and Radarr were already current.
+- Add a **PPSSPP** tile to the phone home screen: it opens the PPSSPP app (free or Gold) when installed on this phone, otherwise the official ppsspp.org download page. PPSSPP is a standalone Android app, so it is a launcher tile rather than a server module.
+
+See the [1.4.2 release notes](docs/releases/v1.4.2.md).
+
 ## 1.4.1
 
 - Fix RomM failing to start with “Host '127.0.0.1' is not allowed to connect to this MariaDB server”: its database service now runs an idempotent init script that ensures the `romm` database/user/grants on every start, so a half-initialized data directory (MariaDB entrypoint init interrupted under proot) repairs itself without losing data.

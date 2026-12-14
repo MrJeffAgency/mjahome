@@ -43,8 +43,8 @@ build() { # app arch -> "url sha256", empty if there is no build for this CPU
   radarr/aarch64)   v=7.0.3.10918; echo "https://github.com/Radarr/Radarr/releases/download/v$v/Radarr.master.$v.linux-musl-core-arm64.tar.gz 26eabc13de4b6179bbe0831992799e4d868ef3eb5f9503ea070fb5845054fdff" ;;
   radarr/armv7)     v=7.0.3.10918; echo "https://github.com/Radarr/Radarr/releases/download/v$v/Radarr.master.$v.linux-musl-core-arm.tar.gz ca236581cc39a8ce7da8342a57ac52ed7bd6982e845fbc3db4f35c0ca09fb14e" ;;
   radarr/x86_64)    v=7.0.3.10918; echo "https://github.com/Radarr/Radarr/releases/download/v$v/Radarr.master.$v.linux-musl-core-x64.tar.gz 14a1dc7737dd57955f1136a3fc90e0735f48c5eda7823ecb59eb00b5a9f8ecc7" ;;
-  sonarr/aarch64)   v=5.0.0.3041; echo "https://github.com/Sonarr/Sonarr/releases/download/v$v/Sonarr.develop.$v.linux-musl-arm64.tar.gz 04ee911be5bcc6cc4538d8e063fbcaa8789509a41301e59365d5b36436ff1e73" ;;
-  sonarr/x86_64)    v=5.0.0.3041; echo "https://github.com/Sonarr/Sonarr/releases/download/v$v/Sonarr.develop.$v.linux-musl-x64.tar.gz b408c83f3aa33c8616fe0ac9c479ac6036b6928d54d381c19cf4fd57158834d3" ;;
+  sonarr/aarch64)   v=5.0.0.3119; echo "https://github.com/Sonarr/Sonarr/releases/download/v$v/Sonarr.develop.$v.linux-musl-arm64.tar.gz b7ba7833962243f445102282b42e11594c27d0369ac45271021ce097290aed02" ;;
+  sonarr/x86_64)    v=5.0.0.3119; echo "https://github.com/Sonarr/Sonarr/releases/download/v$v/Sonarr.develop.$v.linux-musl-x64.tar.gz 6ac22766a6b9aa1424147bc58ef1de7f5962939909b679742f2cc573cc394a7e" ;;
   esac
 }
 

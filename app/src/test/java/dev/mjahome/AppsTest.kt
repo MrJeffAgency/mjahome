@@ -140,7 +140,7 @@ class AppsTest {
         assertEquals(5678, n8n.port)
         assertTrue(n8n.openable)
         assertEquals(listOf("arm64", "amd64"), n8n.arches)
-        assertEquals("n8nio/n8n:3.4.5", n8n.images["server"])
+        assertEquals("n8nio/n8n:3.5.6", n8n.images["server"])
         assertEquals("oci", n8n.update.kind)
         assertEquals("admin@mjahome.local", n8n.connection?.username)
         assertEquals("@data/n8n/.mjahome-password", n8n.connection?.passwordPath)
@@ -157,7 +157,7 @@ class AppsTest {
         assertTrue(romm.openable)
         assertEquals(listOf("arm64", "amd64"), romm.arches)
         assertEquals("rommapp/romm:5.5.2", romm.images["server"])
-        assertEquals("mariadb:11.4.8", romm.images["db"])
+        assertEquals("mariadb:11.4.14", romm.images["db"])
         assertEquals("oci", romm.update.kind)
         assertNull(romm.connection)
         assertEquals(listOf("db", "valkey", "api", "worker", "web"), romm.services.map { it.name })
@@ -166,6 +166,10 @@ class AppsTest {
         val rommDb = romm.services.single { it.name == "db" }
         assertEquals(listOf("@data/romm-db" to "/var/lib/mysql"), rommDb.binds)
         assertTrue("MariaDB must not use native AIO under proot", rommDb.run!!.joinToString(" ").contains("innodb-use-native-aio=0"))
+        // The mariadb image ships only mariadb/mariadb-admin (no mysql/mysqladmin symlinks);
+        // the init script must detect the client names instead of assuming them.
+        assertTrue("MariaDB init must detect the mariadb client", rommDb.run!!.joinToString(" ").contains("command -v mariadb || command -v mysql"))
+        assertTrue("MariaDB init must detect the mariadb-admin client", rommDb.run!!.joinToString(" ").contains("command -v mariadb-admin || command -v mysqladmin"))
         val rommApi = romm.services.single { it.name == "api" }
         assertEquals("3306", rommApi.env["DB_PORT"])
         assertEquals("6380", rommApi.env["REDIS_PORT"])
@@ -180,7 +184,7 @@ class AppsTest {
         val fireshare = byId.getValue("fireshare")
         assertEquals(8010, fireshare.port)
         assertEquals(listOf("arm64", "amd64"), fireshare.arches)
-        assertEquals("shaneisrael/fireshare:1.9.8-lite", fireshare.images["server"])
+        assertEquals("shaneisrael/fireshare:1.10.0-lite", fireshare.images["server"])
         assertEquals("oci", fireshare.update.kind)
         assertEquals("admin", fireshare.connection?.username)
         assertEquals("@data/fireshare/.mjahome-password", fireshare.connection?.passwordPath)

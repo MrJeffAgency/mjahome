@@ -79,6 +79,8 @@
     <string name="home_files_body">Explorar y subir</string>
     <string name="home_movies">Películas y TV</string>
     <string name="home_movies_body">Tus películas y series</string>
+    <string name="home_ppsspp">PPSSPP</string>
+    <string name="home_ppsspp_body">Juegos de PSP</string>
     <string name="gamepad_service_name">Mando MjaHome</string>
     <string name="gamepad_service_desc">Convierte las pulsaciones del mando web en un segundo teléfono en toques en este teléfono, para jugar en la TV. Nunca lee el contenido de la pantalla.</string>
     <string name="home_ai">IA y rutinas</string>

@@ -73,6 +73,8 @@
     <string name="home_files_body">Navegar e enviar</string>
     <string name="home_movies">Filmes e TV</string>
     <string name="home_movies_body">Seus filmes e séries</string>
+    <string name="home_ppsspp">PPSSPP</string>
+    <string name="home_ppsspp_body">Jogos de PSP</string>
     <string name="gamepad_service_name">Gamepad MjaHome</string>
     <string name="gamepad_service_desc">Converte toques do gamepad web em um segundo telefone em toques neste telefone, para jogar na TV. Nunca lê o conteúdo da tela.</string>
     <string name="home_ai">IA e rotinas</string>

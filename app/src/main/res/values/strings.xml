@@ -79,6 +79,8 @@
     <string name="home_files_body">Browse and upload</string>
     <string name="home_movies">Movies &amp; TV</string>
     <string name="home_movies_body">Your films and shows</string>
+    <string name="home_ppsspp">PPSSPP</string>
+    <string name="home_ppsspp_body">Play PSP games</string>
     <string name="gamepad_service_name">MjaHome Gamepad</string>
     <string name="gamepad_service_desc">Turns presses from the web gamepad on a second phone into touches on this phone, for playing phone games on a TV. It never reads screen content.</string>
     <string name="home_ai">AI &amp; routines</string>

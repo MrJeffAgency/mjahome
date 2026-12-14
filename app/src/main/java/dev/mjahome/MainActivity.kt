@@ -3,6 +3,7 @@ package dev.mjahome
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -124,6 +125,7 @@ class MainActivity : MobileActivity() {
             design.actionTile(Icon.Tune, getString(R.string.home_control_panel), getString(R.string.home_control_panel_body)) { DashboardActivity.open(this, "overview") },
             design.actionTile(Icon.Folder, getString(R.string.home_files), getString(R.string.home_files_body), tone = Tone.Primary) { DashboardActivity.open(this, "files") },
             design.actionTile(Icon.Play, getString(R.string.home_movies), getString(R.string.home_movies_body), tone = Tone.Primary) { DashboardActivity.open(this, "movies") },
+            design.actionTile(Icon.Gamepad, getString(R.string.home_ppsspp), getString(R.string.home_ppsspp_body), tone = Tone.Primary) { openPpsspp() },
             design.actionTile(Icon.Sparkle, getString(R.string.home_ai), getString(R.string.home_ai_body)) { DashboardActivity.open(this, "ai") },
             design.actionTile(Icon.Layers, getString(R.string.home_deploys), getString(R.string.home_deploys_body)) { DashboardActivity.open(this, "deploys") },
             design.actionTile(Icon.Nodes, getString(R.string.home_phones), getString(R.string.home_phones_body)) { DashboardActivity.open(this, "cluster") },
@@ -144,6 +146,21 @@ class MainActivity : MobileActivity() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         refresh()
+    }
+
+    /**
+     * PPSSPP is a standalone Android app, not a server module: open it when installed on this
+     * phone (free or Gold), otherwise open its official download page.
+     */
+    private fun openPpsspp() {
+        val intent = listOf("org.ppsspp.ppsspp", "org.ppsspp.ppssppgold")
+            .firstNotNullOfOrNull { packageManager.getLaunchIntentForPackage(it) }
+            ?: Intent(Intent.ACTION_VIEW, Uri.parse("https://www.ppsspp.org/download/"))
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            // Nothing on this phone can handle the intent; staying home beats crashing.
+        }
     }
 
     private fun buildHero(): LinearLayout {
